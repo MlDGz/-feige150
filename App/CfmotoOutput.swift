@@ -41,7 +41,7 @@ struct CfmotoProfile: Equatable {
 
     static let wuyangSizeTitles = [
         "自动（跟随车机）",
-        "480×624 竖屏 · NWF125",
+        "480×624 竖屏",
         "480×320 横屏",
         "800×480 横屏",
         "1024×600 横屏",
