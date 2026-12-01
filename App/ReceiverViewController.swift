@@ -2903,6 +2903,9 @@ extension ReceiverViewController {
                             .control(CWL("模式"), icon: ("rectangle.expand.vertical", .systemTeal), wuyangSizeControl),
                             .field(CWL("或自定义"), wuyangSizeField, placeholder: "留空则用上面的模式"),
                         ]),
+                        SettingsSection(footer: CWL("图标越小，仪表上能同时显示的内容越多。"), [
+                            .control(CWL("CarPlay 图标大小"), icon: ("square.grid.2x2.fill", .systemPurple), iconSizeControl)
+                        ]),
                         SettingsSection(CWL("探测"), probeRows)
                     ]
                 }
