@@ -1210,9 +1210,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         videoHeight.priority = .defaultLow
         videoHeight.isActive = true
     }
+    @objc private func verboseLogChanged() {
+        UserDefaults.standard.set(verboseLogSwitch.isOn, forKey: DiagnosticLog.defaultsKey)
+        log(verboseLogSwitch.isOn ? CWL("详细日志已开启") : CWL("详细日志已关闭"))
+    }
+
     @objc private func keepAliveChanged() {
         UserDefaults.standard.set(keepAliveSwitch.isOn, forKey: "backgroundKeepAlive")
-        UserDefaults.standard.set(verboseLogSwitch.isOn, forKey: DiagnosticLog.defaultsKey)
         if !keepAliveSwitch.isOn { keepAlive.stop() }
         else if running, UIApplication.shared.applicationState == .active { keepAlive.start() }
     }
@@ -2458,6 +2462,7 @@ extension ReceiverViewController {
         pictureInPictureTiming.addTarget(self, action: #selector(pictureInPictureTimingChanged), for: .valueChanged)
         keepAliveSwitch.isOn = defaults.object(forKey: "backgroundKeepAlive") as? Bool ?? true
         verboseLogSwitch.isOn = defaults.bool(forKey: DiagnosticLog.defaultsKey)
+        verboseLogSwitch.addTarget(self, action: #selector(verboseLogChanged), for: .valueChanged)
         keepAliveSwitch.addTarget(self, action: #selector(keepAliveChanged), for: .valueChanged)
         let savedOutput = defaults.object(forKey: "headUnitOutputV2") as? Int
         let previousOutput = defaults.object(forKey: "headUnitOutput") as? Int
