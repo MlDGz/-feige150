@@ -68,7 +68,7 @@ The app switches CarPlay to dark appearance accordingly.
 
 - Download `CarWithin-honda-adaptive-1.0.8.ipa` from [Releases](https://github.com/gcjer/CarWithin-wuyang/releases/latest)
 - Sideload with Sideloadly / AltStore — **the MFi accessory identity is already bundled**, no manual injection needed
-- Requires iOS / iPadOS 16.0+, arm64
+- Requires iOS / iPadOS 16.0 – 18.x, arm64. **iOS 26 is currently not supported** (the private CarPlay receive path stops working).
 - Trust the developer certificate after installing
 
 ## Usage (Honda dashboard)
@@ -93,6 +93,8 @@ Or after switching dashboards use **画面 → 探测 → 清除学习记录** a
 
 ## Known issues
 
+- **iOS 26 is not supported** — the private CarPlay receive path no longer works on iOS 26; please stay on iOS 16–18
+- **Some dashboards (e.g. SDH-C6FD90) never request frames** — they wait for the host to push, so the link times out after 10 s
 - **First launch after switching dashboards may reuse the old size** — clear the learned size first
 - **Bluetooth audio conflicts with mirroring** — start mirroring before playing music
 - **Dashboard IP other than `.1` must be entered manually**

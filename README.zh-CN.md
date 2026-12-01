@@ -70,7 +70,7 @@ App 收到后切换 CarPlay 的深色外观。
 
 - 从 [Releases](https://github.com/gcjer/CarWithin-wuyang/releases/latest) 下载 `CarWithin-honda-adaptive-1.0.8.ipa`
 - 用 Sideloadly / AltStore 等工具自签安装（**包内已内置 MFi 配件身份**，不需要自己注入）
-- 最低 iOS / iPadOS 16.0，arm64
+- 需要 iOS / iPadOS **16.0 – 18.x**，arm64。**iOS 26 目前不支持**（CarPlay 接收链路在 iOS 26 上失效）
 - 按设备提示完成开发者信任或开启开发者模式
 
 ## 使用（本田车机）
@@ -95,6 +95,8 @@ App 收到后切换 CarPlay 的深色外观。
 
 ## 已知问题
 
+- **iOS 26 不支持**：CarPlay 接收用的私有链路在 iOS 26 上失效，请使用 iOS 16–18
+- **部分车机不发逐帧请求**（如 SDH-C6FD90）：它等主机主动推帧，当前实现只处理「车机请求」模式，回 113 后 10 秒超时断开
 - **换车后第一次可能用旧尺寸**：学习值是全局的最近一条，换车请先「清除学习记录」
 - **蓝牙音乐与投屏冲突**：连着蓝牙耳机或车机 A2DP 放歌时 CarPlay 可能起不来，先投屏再放歌
 - **仪表 IP 不是 `.1` 时需要手填**：自动推断只覆盖网段的 `.1`
