@@ -295,8 +295,13 @@ final class PxcConnection: @unchecked Sendable {
             // 其余控制命令一律回 +1（空 payload）。
             // NWF125 会额外下发 0x104a0 / 0x10430 等，缺应答后约 10 秒停止拉帧
             // 并报「台铃等待超时：等待仪表逐帧拉取画面」。
-            log(String(format: "\(dashboard) 控制通道未命名命令 0x%08x（%d 字节），已回 +1",
-                       request.command, request.payload.count))
+            if DiagnosticLog.verbose {
+                let body = DiagnosticLog.text(request.payload).map { "text=\($0)" } ?? DiagnosticLog.hex(request.payload)
+                log(String(format: "\(dashboard) 控制 0x%08x（%d 字节）%@ → 回 +1", request.command, request.payload.count, body))
+            } else {
+                log(String(format: "\(dashboard) 控制通道未命名命令 0x%08x（%d 字节），已回 +1",
+                           request.command, request.payload.count))
+            }
             try reply(socket, request.command, payload: Data())
         }
     }
@@ -429,6 +434,9 @@ final class PxcConnection: @unchecked Sendable {
             let nx = min(max(Double(rawX) / Double(max(size.width, 1)), 0), 1)
             let ny = min(max(Double(rawY) / Double(max(size.height, 1)), 0), 1)
             let point = TouchPoint(id: 0, x: nx, y: ny)
+            if DiagnosticLog.verbose {
+                log(String(format: "触 action=%d (%d,%d)", action, rawX, rawY))
+            }
             if action == 1 {
                 // 车机一次点击可能连发两条 action=1。若每条都先"清手指"再按下，
                 // iOS 会看到 down→up→down→up 而判定为两次点击（输入时 a 变成 aa）。
@@ -446,8 +454,14 @@ final class PxcConnection: @unchecked Sendable {
             }
             scheduleTouchRelease()
         default:
-            log(String(format: "\(dashboard) 媒体通道 TCP%d 未命名命令 %d（%d 字节）",
-                       Int(port), Int(request.command), request.payload.count))
+            if DiagnosticLog.verbose {
+                let body = DiagnosticLog.text(request.payload).map { "text=\($0)" } ?? DiagnosticLog.hex(request.payload)
+                log(String(format: "\(dashboard) 媒体 TCP%d 命令 %d（%d 字节）%@",
+                           Int(port), Int(request.command), request.payload.count, body))
+            } else {
+                log(String(format: "\(dashboard) 媒体通道 TCP%d 未命名命令 %d（%d 字节）",
+                           Int(port), Int(request.command), request.payload.count))
+            }
         }
     }
 
