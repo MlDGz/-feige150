@@ -49,6 +49,8 @@ final class PxcConnection: @unchecked Sendable {
     private let sizeCap: InstrumentFrameSize?
     private let onTouch: (([TouchPoint]) -> Void)?
     private let onNightMode: ((Bool) -> Void)?
+    /// 手指按下/抬起时回调，用于请求关键帧（移动中不请求，避免带宽被大帧挤占）。
+    private let onTouchEdge: (() -> Void)?
     private var lastTouchPoint: TouchPoint?
     private let identityProvider: () throws -> TailingIdentity
     private let log: (String) -> Void
@@ -75,10 +77,12 @@ final class PxcConnection: @unchecked Sendable {
          discoversEasyConn: Bool = false,
          onTouch: (([TouchPoint]) -> Void)? = nil,
          onNightMode: ((Bool) -> Void)? = nil,
+         onTouchEdge: (() -> Void)? = nil,
          log: @escaping (String) -> Void) {
         self.discoversEasyConn = discoversEasyConn
         self.onTouch = onTouch
         self.onNightMode = onNightMode
+        self.onTouchEdge = onTouchEdge
         self.localIP = localIP
         self.targetIP = targetIP
         self.phone = phone
@@ -444,6 +448,7 @@ final class PxcConnection: @unchecked Sendable {
                 onTouch?([])                              // 清掉可能残留的手指
                 onTouch?([point])
                 lastTouchPoint = point
+                onTouchEdge?()                            // 按下时刷一帧；移动中不再请求，省带宽
             case 3:
                 if point != lastTouchPoint {
                     onTouch?([point])
@@ -452,6 +457,7 @@ final class PxcConnection: @unchecked Sendable {
             case 1:
                 onTouch?([])                              // 抬起：立即释放
                 lastTouchPoint = nil
+                onTouchEdge?()                            // 抬起时再刷一帧，定格最终画面
             default:
                 break
             }

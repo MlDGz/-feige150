@@ -1960,6 +1960,14 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
 
     private func refreshNetworkAddresses() {
         refreshBrowserAddressLabels()
+        // 仪表 IP 留空时按本机网段推断网关，这里把结果直接显示在输入框占位符上，
+        // 让用户看到 App 实际会连哪个地址（换车换网段也能一眼确认）。
+        if let local = ReceiverConfiguration.localIPv4Addresses().first,
+           let gateway = PxcConnection.gateway(for: local) {
+            cfmotoAddressField.placeholder = CWL("自动：{1}（本机 {2}）", [gateway, local])
+        } else {
+            cfmotoAddressField.placeholder = CWL("留空自动取网关")
+        }
     }
 
     private func waitForLocalNetwork(waitingForVehicle: Bool) {
@@ -2922,7 +2930,13 @@ extension ReceiverViewController {
                     }()
                     let capText = cfmoto.sizeCap.map { "\($0.width)×\($0.height)" } ?? CWL("自动（跟随车机）")
                     // 每台车机一条学习记录（按 HUID 分开存），方便多车用户确认/清理。
+                    let autoAddressText: String = {
+                        guard let local = ReceiverConfiguration.localIPv4Addresses().first,
+                              let gateway = PxcConnection.gateway(for: local) else { return CWL("未连接 Wi-Fi") }
+                        return CWL("{1}（本机 {2}）", [gateway, local])
+                    }()
                     var probeRows: [SettingsRow] = [
+                        .info(CWL("仪表地址"), autoAddressText),
                         .action(CWL("探测仪表尺寸"), icon: ("antenna.radiowaves.left.and.right", .systemBlue),
                                 detail: { CWL("读回仪表上报的分辨率；探测后需在仪表上重进投屏页再启动。") }) { [weak self] in
                             self?.probeDashboardSize()

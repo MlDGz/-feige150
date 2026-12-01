@@ -163,6 +163,7 @@ final class NativeReceiver {
                              },
                              onTouch: { [weak self] points in self?.touches(source: "pxc", points) },
                              onNightMode: { [weak self] night in self?.setNightMode(night) },
+                             onTouchEdge: { [weak self] in self?.requestKeyFrame(reason: "车机触摸") },
                              onSizeUpdate: { [weak self] dw, dh, rw, rh in self?.onCfmotoSizeUpdate?(dw, dh, rw, rh) })
             }
             if let profile = configuration.motorcycleProfile {
@@ -333,10 +334,6 @@ final class NativeReceiver {
                     down: entry.down)
             }
             self.activeMedia?.touch(contacts)
-            // 车机触摸时请求一帧关键帧，让画面尽快反映操作，减少手感延迟（250ms 节流）。
-            if source == "pxc" {
-                self.requestKeyFrameOnQueue(reason: "车机触摸")
-            }
         }
     }
     func press(_ control: CarPlayControl) {

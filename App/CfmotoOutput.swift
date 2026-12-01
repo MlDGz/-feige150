@@ -150,12 +150,14 @@ final class CfmotoOutput {
                onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
                requestKeyframe: @escaping () -> Void, onGiveUp: (() -> Void)? = nil,
                onTouch: (([TouchPoint]) -> Void)? = nil, onNightMode: ((Bool) -> Void)? = nil,
+               onTouchEdge: (() -> Void)? = nil,
                onSizeUpdate: ((Int, Int, Int, Int) -> Void)? = nil) {
         stop()
         let next = Session(queue: queue, localAddress: localAddress, targetAddress: targetAddress,
                            phone: phone, profile: profile,
                            onState: onState, onLog: onLog, requestKeyframe: requestKeyframe, onGiveUp: onGiveUp,
-                           onTouch: onTouch, onNightMode: onNightMode, onSizeUpdate: onSizeUpdate)
+                           onTouch: onTouch, onNightMode: onNightMode,
+                           onTouchEdge: onTouchEdge, onSizeUpdate: onSizeUpdate)
         session = next
         next.start()
     }
@@ -181,6 +183,7 @@ final class CfmotoOutput {
         let onGiveUp: (() -> Void)?
         let onTouch: (([TouchPoint]) -> Void)?
         let onNightMode: ((Bool) -> Void)?
+        let onTouchEdge: (() -> Void)?
         /// 仪表尺寸与本次渲染尺寸不一致时回调：(仪表宽, 仪表高, 渲染宽, 渲染高)。
         let onSizeUpdate: ((Int, Int, Int, Int) -> Void)?
         private let lock = NSLock()
@@ -219,6 +222,7 @@ final class CfmotoOutput {
              profile: CfmotoProfile, onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
              requestKeyframe: @escaping () -> Void, onGiveUp: (() -> Void)? = nil,
              onTouch: (([TouchPoint]) -> Void)? = nil, onNightMode: ((Bool) -> Void)? = nil,
+             onTouchEdge: (() -> Void)? = nil,
              onSizeUpdate: ((Int, Int, Int, Int) -> Void)? = nil) {
             self.queue = queue
             self.localAddress = localAddress
@@ -235,6 +239,7 @@ final class CfmotoOutput {
             self.onGiveUp = onGiveUp
             self.onTouch = onTouch
             self.onNightMode = onNightMode
+            self.onTouchEdge = onTouchEdge
             self.onSizeUpdate = onSizeUpdate
         }
 
@@ -261,7 +266,8 @@ final class CfmotoOutput {
                     }
                     let conn = PxcConnection(localIP: localAddress, targetIP: targetAddress,
                                              phone: phone, dashboard: profile.label, sizeCap: profile.sizeCap, discoversEasyConn: profile.discoversEasyConn,
-                                             onTouch: onTouch, onNightMode: onNightMode, log: onLog)
+                                             onTouch: onTouch, onNightMode: onNightMode,
+                                             onTouchEdge: onTouchEdge, log: onLog)
                     guard installConnection(conn) else { break }
                     do {
                         try conn.start()
