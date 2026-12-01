@@ -17,21 +17,21 @@ struct CfmotoProfile: Equatable {
     let fps: Int
     let bitrate: Int
     let label: String
-    /// 回给仪表的尺寸上限。仪表显示缓冲较小的机型（如 NWF125）需要它，nil 表示不限制。
+    /// 回给仪表的尺寸上限。仪表显示缓冲较小的机型（如五羊本田）需要它，nil 表示不限制。
     var sizeCap: InstrumentFrameSize? = nil
 
     var discoversEasyConn = false
 
     static let fiveInch = CfmotoProfile(width: 800, height: 386, fps: 25, bitrate: 2_500_000, label: "春风 5 寸")
     static let sixInch = CfmotoProfile(width: 1024, height: 515, fps: 30, bitrate: 4_500_000, label: "春风 6.2 寸")
-    /// 五羊本田 NWF125：仪表报 480x638（fps=0，需放开校验），PXC 尺寸对齐后 480x624。
+    /// 五羊本田：仪表报 480x638（fps=0，需放开校验），PXC 尺寸对齐后 480x624。
     /// 实测该仪表显示缓冲上限约 432x528，超过（如 480x624）会黑屏，所以把回包尺寸限死。
     /// 注意 width/height 是**给 iOS 的 CarPlay 渲染尺寸**，必须是 VideoToolbox 硬解友好的
     /// 标准尺寸；实测 432 宽会让 iPhone 解码报 -12911，因此这里用 480x640（3:4 竖屏）。
     /// 五羊本田尺寸选项。nil 表示"自动"：回包跟随仪表上报，渲染用上次学到的尺寸。
     static let wuyangSizeOptions: [InstrumentFrameSize?] = [
         nil,
-        InstrumentFrameSize(width: 480, height: 624),    // 竖屏 NWF125
+        InstrumentFrameSize(width: 480, height: 624),    // 竖屏
         InstrumentFrameSize(width: 480, height: 320),    // 横屏 3:2
         InstrumentFrameSize(width: 800, height: 480),    // 横屏 5:3
         InstrumentFrameSize(width: 1024, height: 600),   // 横屏 16:9
@@ -52,7 +52,7 @@ struct CfmotoProfile: Equatable {
     /// CarPlay 侧用 render（决定 UI 密度），PXC 回包用 cap（决定仪表显示尺寸）。
     /// cap 为 nil 表示"自动"：不限制，直接采用仪表上报的尺寸（换车型即插即用）。
     /// fps 可选 30 / 60；60 帧时码率提一档，避免每帧预算减半后画面变糊。
-    static func nwf125(cap: InstrumentFrameSize?, render: InstrumentFrameSize, fps: Int = 30) -> CfmotoProfile {
+    static func honda(cap: InstrumentFrameSize?, render: InstrumentFrameSize, fps: Int = 30) -> CfmotoProfile {
         let base = render.width * render.height > 640 * 854 ? 5_000_000 : 3_000_000
         let bitrate = fps >= 60 ? base * 3 / 2 : base
         return CfmotoProfile(width: render.width, height: render.height, fps: fps, bitrate: bitrate,

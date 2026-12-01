@@ -313,17 +313,17 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         switch outputMode {
         case .cfmoto5: return .fiveInch
         case .cfmoto62: return .sixInch
-        case .nwf125:
+        case .honda:
             let manual = parseFrameSize(wuyangSizeField.text)
             let options = CfmotoProfile.wuyangSizeOptions
             let index = min(options.count - 1, max(0, wuyangSizeControl.selectedSegmentIndex))
             if let chosen = manual ?? options[index] {
                 // 手动输入或预设档：回包与渲染用同一个尺寸（零缩放）。
-                return CfmotoProfile.nwf125(cap: chosen, render: chosen)
+                return CfmotoProfile.honda(cap: chosen, render: chosen)
             }
-            // 自动：回包跟随仪表上报；渲染用上次学到的尺寸，没有则按 NWF125 的 480×624。
+            // 自动：回包跟随仪表上报；渲染用上次学到的尺寸，没有则按 480×624。
             let render = CfmotoOutput.learnedSize() ?? InstrumentFrameSize(width: 480, height: 624)
-            return CfmotoProfile.nwf125(cap: nil, render: render)
+            return CfmotoProfile.honda(cap: nil, render: render)
         default: return nil
         }
     }
@@ -383,10 +383,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let headUnitOutput = ChoiceMenu(items: HeadUnitOutput.menuOrder.map(\.title))
     private enum HeadUnitOutput: Int {
         // Persisted in headUnitOutputV2. Append new modes after existing values.
-        // 五羊本田（nwf125）追加在末尾：枚举 raw value 会持久化到 headUnitOutputV2，不能插队改号。
-        case browser, carLife, airPlay, tailing, ninebot, zeeho, ninebotSeven, ninebot43, zeehoSEPlus, zeehoAE2, cfmoto5, cfmoto62, cfmoto700MT, cfmoto800MT, cfmoto675SRR, benelliTRK, vogeDS800X, zontes368E, zontes368G, zontes703RR, qjSRT550, kove625X, moriniXCape1200, kove450Rally, kove800X, shouqu, zeehoAE4i, koveInstrument, nwf125
+        // 本田（honda）追加在末尾：枚举 raw value 会持久化到 headUnitOutputV2，不能插队改号。
+        case browser, carLife, airPlay, tailing, ninebot, zeeho, ninebotSeven, ninebot43, zeehoSEPlus, zeehoAE2, cfmoto5, cfmoto62, cfmoto700MT, cfmoto800MT, cfmoto675SRR, benelliTRK, vogeDS800X, zontes368E, zontes368G, zontes703RR, qjSRT550, kove625X, moriniXCape1200, kove450Rally, kove800X, shouqu, zeehoAE4i, koveInstrument, honda = 28
         // Display order is independent of the persisted raw values above.
-        static let menuOrder: [Self] = [.browser, .carLife, .airPlay, .ninebot43, .ninebot, .ninebotSeven, .tailing, .zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i, .cfmoto5, .cfmoto62, .nwf125, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR, .shouqu, .benelliTRK, .vogeDS800X, .zontes368E, .zontes368G, .zontes703RR, .qjSRT550, .kove625X, .koveInstrument, .moriniXCape1200, .kove450Rally, .kove800X]
+        static let menuOrder: [Self] = [.browser, .carLife, .airPlay, .ninebot43, .ninebot, .ninebotSeven, .tailing, .zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i, .cfmoto5, .cfmoto62, .honda, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR, .shouqu, .benelliTRK, .vogeDS800X, .zontes368E, .zontes368G, .zontes703RR, .qjSRT550, .kove625X, .koveInstrument, .moriniXCape1200, .kove450Rally, .kove800X]
         var menuIndex: Int { Self.menuOrder.firstIndex(of: self)! }
         var title: String {
             switch self {
@@ -403,7 +403,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             case .zeehoAE2: return CWL("极核 AE2 Pro 5 寸")
             case .cfmoto5: return CWL("春风 5 寸")
             case .cfmoto62: return CWL("春风 6.2 寸")
-            case .nwf125: return CWL("五羊新大洲本田")
+            case .honda: return CWL("五羊新大洲本田")
             default: return motorcycleProfile?.menuTitle ?? ""
             }
         }
@@ -444,7 +444,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             default: return nil
             }
         }
-        var cfmoto: Bool { self == .cfmoto5 || self == .cfmoto62 || self == .nwf125 }
+        var cfmoto: Bool { self == .cfmoto5 || self == .cfmoto62 || self == .honda }
         var usesInstrumentWiFi: Bool { motorcycleProfile != nil || cfmoto || self == .tailing || zeehoProfile != nil || ninebotMode != nil }
     }
     private var airPlayStreamID: UUID?
@@ -476,7 +476,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
     private var outputMode: HeadUnitOutput {
         let index = headUnitOutput.selectedSegmentIndex
-        return HeadUnitOutput.menuOrder.indices.contains(index) ? HeadUnitOutput.menuOrder[index] : .nwf125
+        return HeadUnitOutput.menuOrder.indices.contains(index) ? HeadUnitOutput.menuOrder[index] : .honda
     }
     /// 仪表自己出画面时，本机预览只是额外负担：离开 App 后暂停解码，也不再开画中画。
     private var pausesLocalPreviewWhenInactive: Bool { outputMode == .zeehoSEPlus || outputMode == .zeehoAE4i }
@@ -2353,7 +2353,7 @@ extension ReceiverViewController {
             (CWL("台铃"), [.tailing]),
             (CWL("极核"), [.zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i]),
             (CWL("春风"), [.cfmoto5, .cfmoto62, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR]),
-            (CWL("本田"), [.nwf125]),
+            (CWL("本田"), [.honda]),
             (CWL("首驱"), [.shouqu]),
             (CWL("贝纳利"), [.benelliTRK]), (CWL("无极"), [.vogeDS800X]),
             (CWL("升仕"), [.zontes368E, .zontes368G, .zontes703RR]),
@@ -2420,7 +2420,7 @@ extension ReceiverViewController {
         keepAliveSwitch.addTarget(self, action: #selector(keepAliveChanged), for: .valueChanged)
         let savedOutput = defaults.object(forKey: "headUnitOutputV2") as? Int
         let previousOutput = defaults.object(forKey: "headUnitOutput") as? Int
-        let legacyOutput: HeadUnitOutput = defaults.bool(forKey: "carLifeEnabled") ? .carLife : .nwf125
+        let legacyOutput: HeadUnitOutput = defaults.bool(forKey: "carLifeEnabled") ? .carLife : .honda
         let migratedOutput = previousOutput.map { $0 == 1 ? HeadUnitOutput.carLife : .browser } ?? legacyOutput
         headUnitOutput.selectedSegmentIndex = (savedOutput.flatMap(HeadUnitOutput.init(rawValue:)) ?? migratedOutput).menuIndex
         headUnitOutput.addTarget(self, action: #selector(headUnitOutputChanged), for: .valueChanged)
@@ -2864,7 +2864,7 @@ extension ReceiverViewController {
             }
             if let cfmoto = cfmotoProfile {
                 let name = outputMode.title
-                if outputMode == .nwf125 {
+                if outputMode == .honda {
                     let learnedText: String = {
                         guard let learned = CfmotoOutput.learnedSize() else { return CWL("尚无记录") }
                         return "\(learned.width)×\(learned.height)"
@@ -3275,7 +3275,7 @@ extension ReceiverViewController {
                 }
                 rows.append(.note(zeehoStatus))
                 return [SettingsSection(name, footer: CWL("先在 CarWithin 点“启动本机 CarPlay”。若仪表没出画，保持 CarWithin 运行，再去极核 APP 打开仪表投屏导航。仪表出画后立刻切回或划掉极核 APP。声音由 iPhone 或蓝牙输出。"), rows)]
-            case .cfmoto5, .cfmoto62, .nwf125:
+            case .cfmoto5, .cfmoto62, .honda:
                 return [SettingsSection(headUnitOutput.selectedTitle, footer: "iPhone 加入春风仪表 Wi-Fi 并开启仪表投屏，TCP 10920/10921/10922，探测 10930。留空 IP 时尝试同网段 .1，失败请填写实际仪表 IP。", [
                     .field(CWL("仪表 IP 地址"), cfmotoAddressField, placeholder: CWL("留空自动取网关，如 192.168.49.1")),
                     .note(cfmotoStatus)
