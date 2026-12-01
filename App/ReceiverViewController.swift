@@ -386,6 +386,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let verboseLogSwitch = UISwitch()
     /// 首次连接前的自动探测进行中（防重入）。
     private var probingBeforeStart = false
+    /// 本次启动已经尝试过自动探测（无论成败），避免探测失败后立即重试造成递归。
+    private var probeSkipped = false
     private let headUnitOutput = ChoiceMenu(items: HeadUnitOutput.menuOrder.map(\.title))
     private enum HeadUnitOutput: Int {
         // Persisted in headUnitOutputV2. Append new modes after existing values.
@@ -1794,11 +1796,12 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         // 首次连接（还没有学习值）先探测一次仪表尺寸，避免用默认 480×624 渲染导致全程缩放。
         // 探测最多 6 秒就强制释放 10921（probeDashboardSizeCore 里做了超时），
         // 失败则回退到默认尺寸直接启动，不会卡死。
-        if outputMode == .honda, !probingBeforeStart,
+        if outputMode == .honda, !probingBeforeStart, !probeSkipped,
            CfmotoOutput.learnedSize() == nil,
            wuyangSizeControl.selectedSegmentIndex == 0,
            parseFrameSize(wuyangSizeField.text) == nil {
             probingBeforeStart = true
+            probeSkipped = true
             statusLabel.text = CWL("首次连接，正在探测仪表尺寸…")
             probeDashboardSizeCore(onSuccess: { [weak self] width, height in
                 guard let self else { return }
@@ -2019,6 +2022,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
 
     private func stop(keepVehicleNavigation: Bool = false) {
+        // 用户主动停止后，允许下次启动重新尝试自动探测。
+        probeSkipped = false
         instrumentAutoStartGeneration = UUID()
         instrumentAutoStartSuppressed = instrumentAutoStartEndpoint()?.key
         if !keepVehicleNavigation {
