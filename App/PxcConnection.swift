@@ -49,9 +49,7 @@ final class PxcConnection: @unchecked Sendable {
     private let sizeCap: InstrumentFrameSize?
     private let onTouch: (([TouchPoint]) -> Void)?
     private let onNightMode: ((Bool) -> Void)?
-    private var touchReleaseItem: DispatchWorkItem?
     private var lastTouchPoint: TouchPoint?
-    private var lastTouchDownAt: TimeInterval = 0
     private let identityProvider: () throws -> TailingIdentity
     private let log: (String) -> Void
 
@@ -425,7 +423,7 @@ final class PxcConnection: @unchecked Sendable {
         case 32:
             // 带触摸的本田车机（如 NWZ150）在媒体通道上报触摸：
             // u16 action + u16 x + u16 y + u16 保留 + u32 时间戳 + 6B 填充
-            // action: 1 = 按下，2/3 = 移动（实测滑动只发 3 且坐标持续变化，没有独立的抬起码）。
+            // 动作编码见下方 switch 的说明。
             guard request.payload.count >= 6 else { break }
             let action = Int(request.payload.uint16LE(0))
             let rawX = Int(request.payload.uint16LE(2))
@@ -437,22 +435,26 @@ final class PxcConnection: @unchecked Sendable {
             if DiagnosticLog.verbose {
                 log(String(format: "触 action=%d (%d,%d)", action, rawX, rawY))
             }
-            if action == 1 {
-                // 车机一次点击可能连发两条 action=1。若每条都先"清手指"再按下，
-                // iOS 会看到 down→up→down→up 而判定为两次点击（输入时 a 变成 aa）。
-                // 这里 100ms 内的重复按下只算一次。
-                let now = ProcessInfo.processInfo.systemUptime
-                if now - lastTouchDownAt > 0.1 {
+            // 实测 NWZ150 的编码（抓日志确认）：
+            //   2 = 按下，3 = 移动（坐标连续变化），1 = 抬起（坐标停在最后位置）。
+            // 一次点击是「2 → 1」，一次滑动是「2 → 3 × N → 1」。
+            // 车机会明确发抬起码，所以不需要超时猜测。
+            switch action {
+            case 2:
+                onTouch?([])                              // 清掉可能残留的手指
+                onTouch?([point])
+                lastTouchPoint = point
+            case 3:
+                if point != lastTouchPoint {
                     onTouch?([point])
                     lastTouchPoint = point
                 }
-                lastTouchDownAt = now
-            } else if point != lastTouchPoint {
-                // 位置没变就不重发，否则 iOS 会把"按下+重复按下"当成长按，点不进去。
-                onTouch?([point])
-                lastTouchPoint = point
+            case 1:
+                onTouch?([])                              // 抬起：立即释放
+                lastTouchPoint = nil
+            default:
+                break
             }
-            scheduleTouchRelease()
         default:
             if DiagnosticLog.verbose {
                 let body = DiagnosticLog.text(request.payload).map { "text=\($0)" } ?? DiagnosticLog.hex(request.payload)
@@ -466,18 +468,6 @@ final class PxcConnection: @unchecked Sendable {
     }
 
     // MARK: - 逐帧发送
-
-    /// 触摸事件后 50ms 内没有新事件就释放手指（车机不发独立的抬起码）。
-    private func scheduleTouchRelease() {
-        guard onTouch != nil else { return }
-        touchReleaseItem?.cancel()
-        let item = DispatchWorkItem { [weak self] in
-            self?.onTouch?([])
-            self?.lastTouchPoint = nil
-        }
-        touchReleaseItem = item
-        DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 0.05, execute: item)
-    }
 
     func waitForH264Request() throws {
         condition.lock()
@@ -562,8 +552,6 @@ final class PxcConnection: @unchecked Sendable {
         resources.removeAll()
         condition.broadcast()
         condition.unlock()
-        touchReleaseItem?.cancel()
-        touchReleaseItem = nil
         sockets.forEach { $0.close() }
     }
 }
