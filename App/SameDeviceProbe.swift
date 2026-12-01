@@ -31,7 +31,7 @@ final class SameDeviceProbe {
         do {
             // 测试：改用传输类型 8（非 Wi-Fi 端点），避免 iOS 按「无线 CarPlay」重置 Wi-Fi。
             // 原值 2 = Wi-Fi 配件，实测在无互联网 Wi-Fi（iOS 26）上会导致系统断开该网络。
-            try transport.start(withIdentifier: configuration.deviceID, transportType: 8)
+            try transport.start(withIdentifier: configuration.deviceID, transportType: 2)
             stage(CWL("已创建本机配件端点（传输类型 8），正在建立 iAP2"))
             try transport.send(IAP2Packet.presence)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
