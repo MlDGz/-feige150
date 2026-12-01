@@ -318,8 +318,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             let options = CfmotoProfile.wuyangSizeOptions
             let index = min(options.count - 1, max(0, wuyangSizeControl.selectedSegmentIndex))
             if let chosen = manual ?? options[index] {
-                // 手动输入或预设档：回包与渲染用同一个尺寸（零缩放）。
-                return CfmotoProfile.honda(cap: chosen, render: chosen)
+                // 预设/自定义只决定 CarPlay 渲染尺寸，回包永远跟随仪表上报。
+                // 之前把 chosen 当作 sizeCap 上限，会逐维截断回包（例如仪表要 480×638、
+                // 用户填 816×480 → 回 480×480），导致画面变形甚至仪表不接受。
+                return CfmotoProfile.honda(cap: nil, render: chosen)
             }
             // 自动：回包跟随仪表上报；渲染用上次学到的尺寸，没有则按 480×624。
             let render = CfmotoOutput.learnedSize() ?? InstrumentFrameSize(width: 480, height: 624)
@@ -382,6 +384,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let keepAliveSwitch = UISwitch()
     /// 详细日志：打开后协议层记录触摸、命令与 payload，便于用户自己导出反馈。
     private let verboseLogSwitch = UISwitch()
+    /// 首次连接前的自动探测进行中（防重入）。
+    private var probingBeforeStart = false
     private let headUnitOutput = ChoiceMenu(items: HeadUnitOutput.menuOrder.map(\.title))
     private enum HeadUnitOutput: Int {
         // Persisted in headUnitOutputV2. Append new modes after existing values.
@@ -906,6 +910,17 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         receiver.onCfmotoState = { [weak self] message in
             guard let self, self.running, self.outputMode.cfmoto else { return }
             self.updateCfmotoStatus(message)
+        }
+        receiver.onCfmotoSizeUpdate = { [weak self] dashW, dashH, renderW, renderH in
+            guard let self, self.running, self.outputMode == .honda else { return }
+            DispatchQueue.main.async {
+                // CarPlay 的渲染尺寸在请求启动那一刻就固定了，会话中途无法更改。
+                // 学习值已写入，提示用户断开重连即可零缩放。
+                guard self.presentedViewController == nil else { return }
+                self.alert(CWL("仪表尺寸已更新"),
+                           CWL("仪表上报 {1}×{2}，本次渲染是 {3}×{4}，画面会缩放。\n\n断开重连一次后即可完全匹配（零缩放）。",
+                               ["\(dashW)", "\(dashH)", "\(renderW)", "\(renderH)"]))
+            }
         }
         receiver.onNinebotState = { [weak self] message in
             guard let self, self.running, self.outputMode.ninebotMode != nil else { return }
@@ -1772,10 +1787,29 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
     @objc private func toggleReceiver() {
         if running || waitingForNetwork { stop(); return }
-        // 不做"启动前自动探测"：探测用的 listener 会占用 10921，
-        // 而 accept 无超时，仪表不在等待时会永久占用端口导致启动失败（48）。
-        // 尺寸改为连接成功后自动学习（CfmotoOutput.recordLearnedSize），
-        // 需要提前获知时用手动「探测仪表尺寸」按钮。
+        // 首次连接（还没有学习值）先探测一次仪表尺寸，避免用默认 480×624 渲染导致全程缩放。
+        // 探测最多 6 秒就强制释放 10921（probeDashboardSizeCore 里做了超时），
+        // 失败则回退到默认尺寸直接启动，不会卡死。
+        if outputMode == .honda, !probingBeforeStart,
+           CfmotoOutput.learnedSize() == nil,
+           wuyangSizeControl.selectedSegmentIndex == 0,
+           parseFrameSize(wuyangSizeField.text) == nil {
+            probingBeforeStart = true
+            statusLabel.text = CWL("首次连接，正在探测仪表尺寸…")
+            probeDashboardSizeCore(onSuccess: { [weak self] width, height in
+                guard let self else { return }
+                self.probingBeforeStart = false
+                CfmotoOutput.recordLearnedSize(PxcConnection.MediaSize(width: width, height: height, fps: 30))
+                self.reloadVisibleSettings()
+                self.toggleReceiver()
+            }, onFailure: { [weak self] error in
+                guard let self else { return }
+                self.probingBeforeStart = false
+                self.log(CWL("首次探测未成功（{1}），改用默认尺寸启动", [error.localizedDescription]))
+                self.toggleReceiver()
+            })
+            return
+        }
         if !restartingAutomatically { networkRestartCount = 0 }
         clearStartupHint()
         updateCheckTask?.cancel()

@@ -149,12 +149,13 @@ final class CfmotoOutput {
     func start(localAddress: String, targetAddress: String, phone: TailingPhoneInfo, profile: CfmotoProfile,
                onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
                requestKeyframe: @escaping () -> Void, onGiveUp: (() -> Void)? = nil,
-               onTouch: (([TouchPoint]) -> Void)? = nil, onNightMode: ((Bool) -> Void)? = nil) {
+               onTouch: (([TouchPoint]) -> Void)? = nil, onNightMode: ((Bool) -> Void)? = nil,
+               onSizeUpdate: ((Int, Int, Int, Int) -> Void)? = nil) {
         stop()
         let next = Session(queue: queue, localAddress: localAddress, targetAddress: targetAddress,
                            phone: phone, profile: profile,
                            onState: onState, onLog: onLog, requestKeyframe: requestKeyframe, onGiveUp: onGiveUp,
-                           onTouch: onTouch, onNightMode: onNightMode)
+                           onTouch: onTouch, onNightMode: onNightMode, onSizeUpdate: onSizeUpdate)
         session = next
         next.start()
     }
@@ -180,6 +181,8 @@ final class CfmotoOutput {
         let onGiveUp: (() -> Void)?
         let onTouch: (([TouchPoint]) -> Void)?
         let onNightMode: ((Bool) -> Void)?
+        /// 仪表尺寸与本次渲染尺寸不一致时回调：(仪表宽, 仪表高, 渲染宽, 渲染高)。
+        let onSizeUpdate: ((Int, Int, Int, Int) -> Void)?
         private let lock = NSLock()
         private var cancelled = false
         private var acceptingFrames = true
@@ -215,7 +218,8 @@ final class CfmotoOutput {
         init(queue: DispatchQueue, localAddress: String, targetAddress: String, phone: TailingPhoneInfo,
              profile: CfmotoProfile, onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
              requestKeyframe: @escaping () -> Void, onGiveUp: (() -> Void)? = nil,
-             onTouch: (([TouchPoint]) -> Void)? = nil, onNightMode: ((Bool) -> Void)? = nil) {
+             onTouch: (([TouchPoint]) -> Void)? = nil, onNightMode: ((Bool) -> Void)? = nil,
+             onSizeUpdate: ((Int, Int, Int, Int) -> Void)? = nil) {
             self.queue = queue
             self.localAddress = localAddress
             self.targetAddress = targetAddress
@@ -231,6 +235,7 @@ final class CfmotoOutput {
             self.onGiveUp = onGiveUp
             self.onTouch = onTouch
             self.onNightMode = onNightMode
+            self.onSizeUpdate = onSizeUpdate
         }
 
         func start() {
@@ -262,7 +267,10 @@ final class CfmotoOutput {
                         try conn.start()
                         guard active else { break }
                         let size = conn.mediaSize
+                        var previous = (width: 0, height: 0)
                         queue.sync {
+                            // 记录协商前的渲染尺寸，用于判断是否需要提示用户重启。
+                            previous = (encodeWidth, encodeHeight)
                             encodeWidth = size.width
                             encodeHeight = size.height
                             // 极核逻辑：用仪表报的 fps，码率按 2.5 Mbit/s @25 FPS 线性换算。
@@ -274,6 +282,13 @@ final class CfmotoOutput {
                             lastKeyframe = -.infinity
                         }
                         onLog("\(profile.label)协商尺寸 \(size.width)×\(size.height)@\(size.fps)，编码 \(effectiveFps) FPS / \(String(format: "%.1f", Double(effectiveBitrate) / 1_000_000)) Mbit/s")
+                        // 仪表实际尺寸与本次 CarPlay 渲染尺寸不一致时，提示用户断开重连。
+                        // CarPlay 的渲染尺寸在请求启动那一刻就定死了，无法在会话中途更改，
+                        // 但学习值已经写入，重连后就会用正确尺寸渲染（零缩放）。
+                        if previous.width > 0, previous.height > 0,
+                           abs(previous.width - size.width) > 8 || abs(previous.height - size.height) > 8 {
+                            onSizeUpdate?(size.width, size.height, previous.width, previous.height)
+                        }
                         // 五羊版尺寸学习：记住这台仪表最终协商出的尺寸（已经过 sizeCap 与偶数对齐），
                         // 下次启动时若用户没有手动指定，就按这个尺寸渲染 CarPlay，保持零缩放开销。
                         CfmotoOutput.recordLearnedSize(size, huid: conn.dashboardHUID, name: conn.dashboardHUName)

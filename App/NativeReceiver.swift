@@ -67,6 +67,8 @@ final class NativeReceiver {
     private let cfmoto5 = CfmotoOutput(name: "cfmoto5")
     private let cfmoto62 = CfmotoOutput(name: "cfmoto62")
     var onCfmotoState: ((String) -> Void)?
+    /// 仪表协商尺寸与本次渲染尺寸不一致：(仪表宽, 仪表高, 渲染宽, 渲染高)。
+    var onCfmotoSizeUpdate: ((Int, Int, Int, Int) -> Void)?
     private let tailing = TailingOutput()
     var onTailingState: ((String) -> Void)?
     private lazy var carLink = CarLinkRelay(queue: queue)
@@ -160,7 +162,8 @@ final class NativeReceiver {
                                  self?.queue.async { [weak self] in self?.fail("春风仪表持续连接失败超过 3 分钟，已停止 CarPlay") }
                              },
                              onTouch: { [weak self] points in self?.touches(source: "pxc", points) },
-                             onNightMode: { [weak self] night in self?.setNightMode(night) })
+                             onNightMode: { [weak self] night in self?.setNightMode(night) },
+                             onSizeUpdate: { [weak self] dw, dh, rw, rh in self?.onCfmotoSizeUpdate?(dw, dh, rw, rh) })
             }
             if let profile = configuration.motorcycleProfile {
                 let address = configuration.motorcycleAddress ?? ""
