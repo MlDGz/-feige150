@@ -29,9 +29,10 @@ final class SameDeviceProbe {
         let run = generation
         transport.onData = { [weak self] data in self?.receive(data) }
         do {
-            // Use transport type 2 for a Wi-Fi accessory connection.
-            try transport.start(withIdentifier: configuration.deviceID, transportType: 2)
-            stage(CWL("已创建本机配件端点（传输类型 2），正在建立 iAP2"))
+            // 测试：改用传输类型 8（非 Wi-Fi 端点），避免 iOS 按「无线 CarPlay」重置 Wi-Fi。
+            // 原值 2 = Wi-Fi 配件，实测在无互联网 Wi-Fi（iOS 26）上会导致系统断开该网络。
+            try transport.start(withIdentifier: configuration.deviceID, transportType: 8)
+            stage(CWL("已创建本机配件端点（传输类型 8），正在建立 iAP2"))
             try transport.send(IAP2Packet.presence)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
                 guard let self, self.active, self.generation == run else { return }
