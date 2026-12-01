@@ -648,7 +648,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
 
         // 首页作者信息（二次开发署名，保留原项目在「关于」页）
         let creditLabel = UILabel()
-        creditLabel.text = "二次开发 by gcjer ｜ 抖音 贝贝南瓜狗"
+        creditLabel.text = "基于 CarWithin 二次开发 · gcjer ｜ 抖音：贝贝南瓜狗"
         creditLabel.font = .preferredFont(forTextStyle: .caption2)
         creditLabel.textColor = .tertiaryLabel
         creditLabel.textAlignment = .center
@@ -732,7 +732,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         stack.addArrangedSubview(zeehoCard)
 
         configureConnectionCard(cfmotoCard, title: CWL("仪表连接"), symbol: "scooter", color: .systemBlue,
-            instructions: CWL("让 iPhone 加入仪表 Wi-Fi，在仪表上打开投屏页面后启动 CarPlay。春风、极核、五羊本田共用同一套 PXC 协议（TCP 10920/10921/10922 + 10930 探测），由仪表回连后再逐帧拉取画面。"), status: cfmotoCardStatus)
+            instructions: CWL("让 iPhone 加入仪表 Wi-Fi，在仪表上打开投屏页面后启动 CarPlay。春风、极核、五羊本田 / 新大洲本田共用同一套 PXC 协议（TCP 10920/10921/10922 + 10930 探测），由仪表回连后再逐帧拉取画面。"), status: cfmotoCardStatus)
         let cfmotoSettings = UIButton(type: .system)
         cfmotoSettings.configuration = .tinted()
         cfmotoSettings.configuration?.title = CWL("连接设置")
@@ -2353,6 +2353,7 @@ extension ReceiverViewController {
             (CWL("台铃"), [.tailing]),
             (CWL("极核"), [.zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i]),
             (CWL("春风"), [.cfmoto5, .cfmoto62, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR]),
+            (CWL("本田"), [.nwf125]),
             (CWL("首驱"), [.shouqu]),
             (CWL("贝纳利"), [.benelliTRK]), (CWL("无极"), [.vogeDS800X]),
             (CWL("升仕"), [.zontes368E, .zontes368G, .zontes703RR]),
@@ -3333,7 +3334,7 @@ extension ReceiverViewController {
     private func prepareExternalOutput(configuration: ReceiverConfiguration) {
         if configuration.zeehoAddress != nil { updateZeehoStatus(CWL("正在连接极核仪表…")) }
         if configuration.motorcycleProfile != nil { updateMotorcycleStatus(CWL("正在连接摩托车仪表…")) }
-        if configuration.cfmotoProfile != nil { updateCfmotoStatus("正在推流到春风仪表…") }
+        if let profile = configuration.cfmotoProfile { updateCfmotoStatus(CWL("正在推流到 {1} 仪表…", [profile.label])) }
         if configuration.ninebotAddress != nil { updateNinebotStatus(CWL("正在连接九号仪表…")) }
         if configuration.tailingAddress != nil { updateTailingStatus(CWL("正在连接台铃仪表…")) }
         if configuration.carLifeEnabled {
@@ -3681,9 +3682,9 @@ extension ReceiverViewController {
             [
                 SettingsSection([.view(self.aboutIdentityCard())]),
                 SettingsSection(CWL("本分支"), [
-                    .info(CWL("作者"), "gcjer"),
-                    .info(CWL("抖音"), CWL("贝贝南瓜狗")),
-                    .info(CWL("适配"), CWL("五羊本田 / 新大洲本田（PXC / EasyConn）"))
+                    .info(CWL("作者"), "gcjer ｜ 抖音：贝贝南瓜狗"),
+                    .info(CWL("适配"), CWL("本田系仪表（五羊 / 新大洲 / 其他 PXC 车机）")),
+                    .info(CWL("更新"), "github.com/gcjer/CarWithin-wuyang")
                 ]),
                 SettingsSection(CWL("原项目"), [
                     .info(CWL("基于"), "xmz28/CarWithin v1.0.6"),

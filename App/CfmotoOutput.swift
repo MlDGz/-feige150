@@ -130,6 +130,13 @@ final class CfmotoOutput {
         return InstrumentFrameSize(width: w, height: h)
     }
 
+    /// 判断两个 IPv4 是否在同一 /24 网段（用于挑选与仪表同网段的本机地址）。
+    static func sameSubnet(_ a: String, _ b: String) -> Bool {
+        let pa = a.split(separator: ".").prefix(3)
+        let pb = b.split(separator: ".").prefix(3)
+        return pa.count == 3 && pa == pb
+    }
+
     private let queue: DispatchQueue
     private var session: Session?
 
@@ -182,7 +189,7 @@ final class CfmotoOutput {
         private var decodeError: Error?
         private var encoded: Result<H264EncodedFrame, Error>?
 
-        private let localAddress: String
+        private var localAddress: String
         private let targetAddress: String
         private let phone: TailingPhoneInfo
         private var encodeWidth: Int
@@ -234,6 +241,19 @@ final class CfmotoOutput {
                 var disconnectedSince: TimeInterval?
                 let maxReconnectDuration: TimeInterval = 180
                 while active {
+                    // 熄火/切换 Wi-Fi 后本机 IP 会变，必须每次重连前重新取；
+                    // 否则会一直绑定已经不存在的旧地址，报 49 (EADDRNOTAVAIL) 无限重连。
+                    // 只接受与仪表同网段的地址：手机连错 Wi-Fi 时宁可等待，也不绑错网卡。
+                    let locals = ReceiverConfiguration.localIPv4Addresses()
+                    guard let fresh = locals.first(where: { Self.sameSubnet($0, targetAddress) }) else {
+                        onLog("\(profile.label) 未找到与仪表 \(targetAddress) 同网段的本机地址，等待 Wi-Fi…")
+                        Thread.sleep(forTimeInterval: 1.0)
+                        continue
+                    }
+                    if fresh != localAddress {
+                        onLog("\(profile.label) 本机地址已更新为 \(fresh)")
+                        localAddress = fresh
+                    }
                     let conn = PxcConnection(localIP: localAddress, targetIP: targetAddress,
                                              phone: phone, dashboard: profile.label, sizeCap: profile.sizeCap, discoversEasyConn: profile.discoversEasyConn,
                                              onTouch: onTouch, onNightMode: onNightMode, log: onLog)
