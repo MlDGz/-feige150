@@ -245,7 +245,7 @@ final class CfmotoOutput {
                     // 否则会一直绑定已经不存在的旧地址，报 49 (EADDRNOTAVAIL) 无限重连。
                     // 只接受与仪表同网段的地址：手机连错 Wi-Fi 时宁可等待，也不绑错网卡。
                     let locals = ReceiverConfiguration.localIPv4Addresses()
-                    guard let fresh = locals.first(where: { Self.sameSubnet($0, targetAddress) }) else {
+                    guard let fresh = locals.first(where: { CfmotoOutput.sameSubnet($0, targetAddress) }) else {
                         onLog("\(profile.label) 未找到与仪表 \(targetAddress) 同网段的本机地址，等待 Wi-Fi…")
                         Thread.sleep(forTimeInterval: 1.0)
                         continue
