@@ -4,7 +4,7 @@
 >
 > - Author: **gcjer** ｜ Douyin: **贝贝南瓜狗**
 > - Bundle ID: `com.gcjer.CarWithinWuyang`
-> - Version: **1.0.8 (build 23)**
+> - Version: **1.0.13 (build 28)**
 > - Upstream: https://github.com/xmz28/CarWithin
 
 [English](README.en.md) · **简体中文**
@@ -14,6 +14,20 @@
 CarWithin starts, displays and mirrors CarPlay on the same iPhone. With this fork you can see and control your iPhone's CarPlay apps on a Honda motorcycle dashboard.
 
 This fork focuses on **Honda dashboards**: Wuyang-Honda, Sundiro Honda, and other units speaking the same PXC / EasyConn protocol.
+
+## Verified dashboards
+
+All Wuyang-Honda and Sundiro Honda models that ship phone mirroring are supported. Confirmed on real bikes:
+
+| Brand | Models | Touch |
+|---|---|---|
+| Wuyang-Honda | NWF, NWT, NWG | — |
+| Wuyang-Honda | **NWZ** | ✅ touchscreen |
+| Sundiro Honda | 小拉 (Xiaola), 大拉 (Dala) | — |
+| Sundiro Honda | NS150ES, NS150XC | — |
+| Sundiro Honda | SDH-C6FD90 / SDH-CNFDN | — |
+
+Other PXC / EasyConn dashboards generally work too — the size is read from the dashboard report, so no per-model config is needed.
 
 ## What this fork adds
 
