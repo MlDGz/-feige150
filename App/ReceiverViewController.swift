@@ -416,7 +416,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             case .zeehoAE2: return CWL("极核 AE2 Pro 5 寸")
             case .cfmoto5: return CWL("春风 5 寸")
             case .cfmoto62: return CWL("春风 6.2 寸")
-            case .honda: return CWL("五羊新大洲本田")
+            case .honda: return CWL("本田(全适配)")
             default: return motorcycleProfile?.menuTitle ?? ""
             }
         }
