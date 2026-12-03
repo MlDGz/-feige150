@@ -321,7 +321,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 // 预设/自定义只决定 CarPlay 渲染尺寸，回包永远跟随仪表上报。
                 // 之前把 chosen 当作 sizeCap 上限，会逐维截断回包（例如仪表要 480×638、
                 // 用户填 816×480 → 回 480×480），导致画面变形甚至仪表不接受。
-                return CfmotoProfile.honda(cap: nil, render: chosen)
+                return CfmotoProfile.honda(cap: chosen, render: chosen)
             }
             // 自动：回包跟随仪表上报；渲染用上次学到的尺寸，没有则按 480×624。
             let render = CfmotoOutput.learnedSize() ?? InstrumentFrameSize(width: 480, height: 624)
