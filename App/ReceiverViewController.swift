@@ -489,7 +489,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
     private var outputMode: HeadUnitOutput {
         let index = headUnitOutput.selectedSegmentIndex
-        return HeadUnitOutput.menuOrder.indices.contains(index) ? HeadUnitOutput.menuOrder[index] : .honda
+        return HeadUnitOutput.visibleModes.indices.contains(index) ? HeadUnitOutput.visibleModes[index] : .honda
     }
     /// 仪表自己出画面时，本机预览只是额外负担：离开 App 后暂停解码，也不再开画中画。
     private var pausesLocalPreviewWhenInactive: Bool { outputMode == .zeehoSEPlus || outputMode == .zeehoAE4i }
@@ -637,9 +637,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         startupHint.numberOfLines = 0
         startupHint.adjustsFontForContentSizeCategory = true
         startupHint.isHidden = true
-        // 首页只保留核心：标题、状态、Wi-Fi 预设、启动按钮、署名。
-        // 说明 / 连接帮助 / 网络摘要改为在「设置 → 使用说明」查看，减少首页视觉噪音。
-        let heroStack = UIStackView(arrangedSubviews: [titleStack, statusRow, startupHint, receiverPicker])
+        // 首页：标题、状态、启动提示、Wi-Fi 预设信息。
+        // （远程投送目标 receiverPicker 只在「投送到 iPad」模式显示，由 refreshRemoteTargets 控制）
+        let heroStack = UIStackView(arrangedSubviews: [titleStack, statusRow, startupHint, networkSummary])
         heroStack.axis = .vertical; heroStack.spacing = 18
         heroStack.isLayoutMarginsRelativeArrangement = true
         heroStack.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 22, leading: 20, bottom: 22, trailing: 20)
@@ -2183,7 +2183,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         refreshVideoOutputSummary()
         startButton.isEnabled = identity != nil
         startButton.configuration?.image = UIImage(systemName: "play.fill")
-        startButton.setTitle(remote ? CWL("连接到 iPad") : local ? CWL("启动本机 CarPlay") : CWL("启动 CarPlay 接收屏"), for: .normal)
+        startButton.setTitle(remote ? CWL("连接到 iPad") : local ? CWL("启动本田 CarPlay") : CWL("启动 CarPlay 接收屏"), for: .normal)
         statusLabel.text = identity == nil ? CWL("需要导入 MFi 身份") : remote ? CWL("请选择接收端") : CWL("准备就绪")
         refreshCurrentNetwork(requestPermission: false)
     }
