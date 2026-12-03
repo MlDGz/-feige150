@@ -632,8 +632,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         startupHint.numberOfLines = 0
         startupHint.adjustsFontForContentSizeCategory = true
         startupHint.isHidden = true
-        let heroStack = UIStackView(arrangedSubviews: [titleStack, explanation, statusRow, startupHint, connectionHelp, receiverPicker, networkSummary])
-        heroStack.axis = .vertical; heroStack.spacing = 14
+        // 首页只保留核心：标题、状态、Wi-Fi 预设、启动按钮、署名。
+        // 说明 / 连接帮助 / 网络摘要改为在「设置 → 使用说明」查看，减少首页视觉噪音。
+        let heroStack = UIStackView(arrangedSubviews: [titleStack, statusRow, startupHint, receiverPicker])
+        heroStack.axis = .vertical; heroStack.spacing = 18
         heroStack.isLayoutMarginsRelativeArrangement = true
         heroStack.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 22, leading: 20, bottom: 22, trailing: 20)
         heroStack.backgroundColor = .secondarySystemGroupedBackground
@@ -2857,9 +2859,7 @@ extension ReceiverViewController {
 
     fileprivate func rootSettingsPage() -> SettingsPageController {
         page(CWL("设置")) { [unowned self] in
-            var connection: [SettingsRow] = [
-                .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() }
-            ]
+            var connection: [SettingsRow] = []
             if needsNetworkDetails {
                 connection.append(.page(CWL("Wi-Fi 与网络"), icon: ("wifi", .systemBlue), detail: { [unowned self] in
                     self.running || self.waitingForNetwork ? nil : CWL("添加")
@@ -2896,11 +2896,12 @@ extension ReceiverViewController {
                     .control(CWL("锁屏与后台继续运行"), icon: ("lock.fill", .systemPurple), keepAliveSwitch),
                     .control(CWL("画中画开启时机"), icon: ("pip.fill", .systemIndigo), pictureInPictureTiming)
                 ]),
-                SettingsSection(CWL("支持"), [
+                SettingsSection(CWL("帮助与支持"), [
+                    .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() },
+                    .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() },
                     .externalLink(CWL("关注作者"), icon: ("heart.fill", .systemRed), detail: CWL("抖音")) {
                         UIApplication.shared.open(Self.authorURL)
                     },
-                    .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() },
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
                     .externalLink(CWL("反馈与建议"), icon: ("bubble.left.and.bubble.right.fill", .systemBlue)) {
                         UIApplication.shared.open(URL(string: "https://v.wjx.cn/vm/e5IX6eZ.aspx")!)
