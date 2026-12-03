@@ -555,7 +555,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 "tailing": { [unowned self] in self.headUnitOutput.selectedSegmentIndex = HeadUnitOutput.tailing.menuIndex; self.refreshVideoOutputSummary(); return self.headUnitPage() },
                 "web": headUnitPage, "log": logPage, "lab": diagnosticsPage, "about": aboutPage,
                 "usage": usagePage, "updates": aboutPage, "https": httpsSettingsPage,
-                "thanks": { ContributionsViewController() }, "support": { DeveloperSupportViewController(openAlipayOnEntry: false) }, "support-auto": { DeveloperSupportViewController() },
+                "thanks": { DonateViewController() }, "support": { DonateViewController() }, "support-auto": { DonateViewController() },
                 "support-info": { SupportInformationViewController() }]
             if arguments.indices.contains(index + 1), let make = pages[arguments[index + 1]] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
@@ -2728,8 +2728,7 @@ extension ReceiverViewController {
             .action(CWL("版本记录"), icon: ("clock.arrow.circlepath", .systemPurple)) { [unowned self] in
                 self.showVersionHistory()
             },
-            .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() },
-            .page(CWL("赞赏与支持"), icon: ("hands.sparkles.fill", .systemOrange)) { ContributionsViewController() }
+            .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() }
         ]
     }
 
@@ -2901,9 +2900,7 @@ extension ReceiverViewController {
                     .externalLink(CWL("关注作者"), icon: ("heart.fill", .systemRed), detail: CWL("抖音")) {
                         UIApplication.shared.open(Self.authorURL)
                     },
-                    .page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemOrange)) {
-                        DeveloperSupportViewController()
-                    },
+                    .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() },
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
                     .externalLink(CWL("反馈与建议"), icon: ("bubble.left.and.bubble.right.fill", .systemBlue)) {
                         UIApplication.shared.open(URL(string: "https://v.wjx.cn/vm/e5IX6eZ.aspx")!)
