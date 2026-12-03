@@ -1895,7 +1895,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             if !restartingAutomatically { autoRestarts = 0; lightLevel = 0; reportedScreen = nil; primaryViewer = nil }
             configureDisplay(&config)
             do { try config.validate(requiresWiFiCredentials: requiresWiFiCredentials) } catch {
-                    log(CWL("无法启动本机 CarPlay：{1}", [String(describing: error.localizedDescription)]))
+                    log(CWL("无法启动本田 CarPlay：{1}", [String(describing: error.localizedDescription)]))
                 revealSettings(); statusLabel.text = error.localizedDescription; return
             }
             liveDisplay = DisplayPlan(width: config.width, height: config.height, fps: config.maxFPS,
@@ -1912,7 +1912,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             antBMS.setReceiving(true)
             startButton.setTitle(CWL("停止 CarPlay"), for: .normal)
             startButton.configuration?.image = UIImage(systemName: "stop.fill")
-            statusLabel.text = CWL("正在启动本机 CarPlay…")
+            statusLabel.text = CWL("正在启动本田 CarPlay…")
             UIApplication.shared.isIdleTimerDisabled = true
             let startupID = UUID()
             localStartupID = startupID
@@ -2164,7 +2164,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             receiverPicker.setTitle(CWL("正在搜索 iPad 接收端…"), for: .normal)
             receiverBrowser.start()
         }
-        let title = remote ? CWL("连接到 iPad") : local ? CWL("本机 CarPlay") : CWL("CarPlay 接收屏")
+        let title = remote ? CWL("连接到 iPad") : local ? CWL("本田 CarPlay") : CWL("CarPlay 接收屏")
         let headingText = NSMutableAttributedString(string: title)
         if local, let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
             headingText.append(NSAttributedString(string: "（\(version)）", attributes: [
