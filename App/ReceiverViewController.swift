@@ -2728,6 +2728,7 @@ extension ReceiverViewController {
             .action(CWL("版本记录"), icon: ("clock.arrow.circlepath", .systemPurple)) { [unowned self] in
                 self.showVersionHistory()
             },
+            .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() },
             .page(CWL("赞赏与支持"), icon: ("hands.sparkles.fill", .systemOrange)) { ContributionsViewController() }
         ]
     }
