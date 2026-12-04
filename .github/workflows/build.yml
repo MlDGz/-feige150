@@ -31,6 +31,11 @@ jobs:
           echo "exec: $EXEC"
           ls -lh "$APP/$EXEC"
           test -x "$APP/$EXEC"
+          # MFi 虚拟配件身份：缺一个 CarPlay 就起不来
+          for f in certificate.p7b leaf.cer private.x963; do
+            test -s "$APP/$f" || { echo "::error::缺少 MFi 身份文件 $f"; exit 1; }
+            ls -l "$APP/$f"
+          done
 
       - name: 打包 ipa
         run: |
