@@ -127,6 +127,10 @@ See the upstream documentation for details.
 
 ## FAQ
 
+**CarPlay never starts (0x4301 retries, no SETUP)**
+
+The iPhone may still hold a stale pairing for this virtual accessory. Go to **Settings → General → CarPlay → My Cars**, swipe-delete any entry that looks like this app, then tap start again. The test dashboard reappears on the next launch.
+
 **App crashes on launch**
 Signing or trust is incomplete. Re-sideload, or trust the certificate under Settings → General → VPN & Device Management.
 
