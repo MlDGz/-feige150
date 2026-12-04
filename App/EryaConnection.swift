@@ -9,6 +9,7 @@ final class EryaConnection: @unchecked Sendable {
     private var failure: Error?
     private var parameters: EryaProtocol.Parameters?
     private var permit = false
+    private var requiresFrameACK = true
     private var lastReply = ProcessInfo.processInfo.systemUptime
     private var began = ProcessInfo.processInfo.systemUptime
     private var frames = 0
@@ -132,6 +133,8 @@ final class EryaConnection: @unchecked Sendable {
                         // OK 参数包本身就是首帧发送许可；飞戈不会再单独补一条 ACK。
                         // 若继续等待 JSON ack，占位帧永远发不出去，车机 8 秒后主动断开。
                         permit = true
+                        // 飞戈 OK 的 field9=3000 表示码率；实测不回逐帧 ACK，不能等待。
+                        if p.encoding >= 1000 { requiresFrameACK = false }
                         lastReply = ProcessInfo.processInfo.systemUptime
                         if p.encoding != 420 {
                             log("Erya OK field9=\(p.encoding) 按码率处理，继续 JPEG 420")
@@ -168,7 +171,7 @@ final class EryaConnection: @unchecked Sendable {
         condition.lock()
         do { try checkLocked() } catch { condition.unlock(); throw error }
         guard permit, let socket = video else { condition.unlock(); throw TailingError.protocolFailure("Erya 未取得发送许可") }
-        permit = false
+        permit = requiresFrameACK ? false : true
         let elapsed = UInt32(truncatingIfNeeded: UInt64(max(0, ProcessInfo.processInfo.systemUptime - began) * 1000))
         frames += 1; let count = frames
         condition.unlock()
