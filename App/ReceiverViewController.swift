@@ -2153,7 +2153,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                       UIApplication.shared.applicationState == .active, self.presentedViewController == nil,
                       self.instrumentAutoStartEndpoint()?.key == endpoint.key else { return }
                 self.instrumentAutoStartSuppressed = endpoint.key
-                self.log("实验自动启动：已核对春风 PXC 探测应答，启动本机 CarPlay")
+                self.log("自动启动：已核对 PXC 探测应答，启动 CarPlay")
                 self.toggleReceiver()
             }
         }
@@ -2433,7 +2433,7 @@ extension ReceiverViewController {
         ]
         // 只保留两个输出项，不再需要品牌分组菜单。
 
-        instrumentAutoStartSwitch.isOn = UserDefaults.standard.bool(forKey: "experimentalInstrumentAutoStart")
+        instrumentAutoStartSwitch.isOn = UserDefaults.standard.object(forKey: "experimentalInstrumentAutoStart") as? Bool ?? true
         instrumentAutoStartSwitch.addTarget(self, action: #selector(instrumentAutoStartChanged), for: .valueChanged)
         let defaults = UserDefaults.standard
         if !defaults.bool(forKey: "didApplyLeftHandDefaultV2") {
@@ -3729,8 +3729,8 @@ extension ReceiverViewController {
     }
 
     private func experimentSections() -> [SettingsSection] {
-        let automatic = SettingsSection(CWL("仪表自动启动（实验）"), footer: CWL("默认关闭。当前仅支持春风 5/6.2 寸：App 在前台、未运行且不在设置页面时，核对 PXC 投屏探测应答后启动。需先加入仪表 Wi-Fi 并填好本机 CarPlay 网络设置；不是后台唤醒。手动停止后，当前地址不再自动启动，可关闭再开启此开关重试。"), [
-            .control(CWL("检测到春风仪表自动启动"), icon: ("bolt.car.fill", .systemOrange), instrumentAutoStartSwitch)
+        let automatic = SettingsSection(CWL("车机自动启动"), footer: CWL("默认开启。支持春风与本田：App 在前台、未运行时每 3 秒核对一次 PXC 投屏探测应答，确认是车机后自动启动 CarPlay，无需手动点启动。需先加入车机 Wi-Fi；这不是后台唤醒。手动停止后同一地址不再自动启动，可关闭再开启此开关重试。"), [
+            .control(CWL("检测到车机自动启动"), icon: ("bolt.car.fill", .systemOrange), instrumentAutoStartSwitch)
         ])
         var sections = [automatic, SettingsSection(CWL("实验性功能"), footer: CWL("检查这台 iPhone 是否允许 App 发布本机 iAP2 配件端点（本机 CarPlay 的前提）。CarPlay 运行中不能测试。"), [
             .action(CWL("测试本机传输能力"), icon: ("checkmark.shield.fill", .systemPink), detail: { [unowned self] in self.statusLabel.text }) { [unowned self] in
