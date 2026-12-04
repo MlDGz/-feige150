@@ -155,7 +155,8 @@ final class EryaConnection: @unchecked Sendable {
     private func checkLocked() throws {
         if closed { throw TailingError.closed }
         if let failure { throw failure }
-        if ProcessInfo.processInfo.systemUptime - lastReply > 12 { throw TailingError.timeout("Erya 等待仪表心跳或 ACK") }
+        // 飞戈不回逐帧 ACK/心跳；发送持续进行时不能用接收超时判定断线。
+        if requiresFrameACK && ProcessInfo.processInfo.systemUptime - lastReply > 12 { throw TailingError.timeout("Erya 等待仪表心跳或 ACK") }
     }
     func checkHealth() throws { condition.lock(); defer { condition.unlock() }; try checkLocked() }
     func waitWritable() throws {
