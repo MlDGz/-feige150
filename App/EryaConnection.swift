@@ -44,23 +44,34 @@ final class EryaConnection: @unchecked Sendable {
     }
     private func connect(local: String, target: String, port: UInt16, isControl: Bool) throws -> TailingSocket {
         let channel = isControl ? "control" : "video"
-        for attempt in 1...3 {
+        var bindAddress = local
+        var triedSystemRoute = false
+        for attempt in 1...4 {
             let socket = try TailingSocket.create()
             condition.lock()
             if closed { condition.unlock(); socket.close(); throw TailingError.closed }
             if isControl { control = socket } else { video = socket }
             condition.unlock()
-            log("Erya \(channel) TCP \(local) → \(target):\(port) attempt=\(attempt)/3")
+            log("Erya \(channel) TCP \(bindAddress) → \(target):\(port) attempt=\(attempt)")
             do {
-                try socket.connect(localIP: local, remoteIP: target, port: port)
+                try socket.connect(localIP: bindAddress, remoteIP: target, port: port)
                 log("Erya \(channel) connected")
                 return socket
             } catch {
                 socket.close()
+                guard case TailingError.system(_, let code) = error else { throw error }
+                // 65 = EHOSTUNREACH：本地网络权限被拒、选错网卡、或被 VPN 抢走 192.168.x 时都会出现。
+                // 先不绑定源地址、交给系统默认路由再试一次，排除“绑错网卡”。
+                if code == 65, !triedSystemRoute {
+                    triedSystemRoute = true
+                    bindAddress = "0.0.0.0"
+                    log("Erya \(channel) TCP\(port) 不可达(65)，改用系统默认路由重试")
+                    continue
+                }
                 // Only retry an explicitly refused connection; preserve other network errors.
-                guard case TailingError.system(_, let code) = error, code == 61 else { throw error }
+                guard code == 61 else { throw error }
                 log("Erya \(channel) TCP\(port) refused (61)")
-                if attempt == 3 {
+                if attempt >= 4 {
                     throw TailingError.protocolFailure("Erya \(isControl ? "控制" : "画面")端口 \(port) 拒绝连接；请核对仪表二维码端口、互联页面及官方 App 是否仍占用连接")
                 }
                 condition.lock()

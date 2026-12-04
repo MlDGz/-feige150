@@ -56,7 +56,10 @@ final class TailingSocket: @unchecked Sendable {
     func connect(localIP: String, remoteIP: String, port: UInt16, timeout: TimeInterval = 3) throws {
         let fd = try duplicate()
         defer { release(fd) }
-        try Self.bind(fd, ip: localIP, port: 0)
+        // "0.0.0.0" 表示不绑定源地址，交给系统按路由选网卡。
+        if !localIP.isEmpty && localIP != "0.0.0.0" {
+            try Self.bind(fd, ip: localIP, port: 0)
+        }
         var address = try Self.address(remoteIP, port)
         let result = withUnsafePointer(to: &address) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {

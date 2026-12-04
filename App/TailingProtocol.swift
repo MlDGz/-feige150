@@ -139,7 +139,12 @@ enum TailingError: LocalizedError {
         case .timeout(let text): return CWL("仪表连接超时：{1}", [text])
         case .closed: return CWL("仪表会话已关闭")
         case .channel(let name, let error): return "\(name)：\(error.localizedDescription)"
-        case .system(let text, let code): return CWL("仪表{1}失败（{2}）", [String(describing: text), String(describing: code)])
+        case .system(let text, let code):
+            switch code {
+            case 65: return CWL("仪表网络不可达（65）：检查「本地网络」权限、Wi-Fi 网段和 VPN")
+            case 61: return CWL("仪表端口拒绝连接（61）：确认车机停在投屏页、端口正确")
+            default: return CWL("仪表{1}失败（{2}）", [String(describing: text), String(describing: code)])
+            }
         }
     }
 }
