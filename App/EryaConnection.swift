@@ -129,6 +129,10 @@ final class EryaConnection: @unchecked Sendable {
                         failure = TailingError.protocolFailure("Erya 参数改变，请重新连接")
                     } else {
                         parameters = p
+                        // OK 参数包本身就是首帧发送许可；飞戈不会再单独补一条 ACK。
+                        // 若继续等待 JSON ack，占位帧永远发不出去，车机 8 秒后主动断开。
+                        permit = true
+                        lastReply = ProcessInfo.processInfo.systemUptime
                         if p.encoding != 420 {
                             log("Erya OK field9=\(p.encoding) 按码率处理，继续 JPEG 420")
                         }

@@ -124,6 +124,7 @@ final class MotorcycleOutput {
                             if let placeholderJPEG {
                                 try erya.waitWritable()
                                 try erya.send(placeholderJPEG)
+                                onLog("已发送 CarPlay 占位帧保活 · \(encodeWidth)×\(encodeHeight) · \(placeholderJPEG.count) bytes")
                                 report("等待 CarPlay 画面 · 占位帧保活 · \(encodeWidth)×\(encodeHeight)")
                             }
                             continue
