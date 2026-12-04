@@ -64,6 +64,9 @@ final class SameDeviceProbe {
     }
     private func requestSession(_ configuration: ReceiverConfiguration) throws {
         let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: configuration.password, channel: configuration.wifiChannel)
+        // iOS 会按这里下发的 SSID 去关联网络；名字和车机热点对不上就直接不出 CarPlay，先把实际值写进日志。
+        onLog?(CWL("下发给 iOS 的 Wi-Fi 参数：SSID={1}，信道={2}，配件地址 {3}:{4}", [String(describing: configuration.ssid),
+            String(describing: configuration.wifiChannel), String(describing: configuration.address), String(describing: configuration.port)]))
         try send(AccessoryMessages.startSession(address: configuration.address, port: configuration.port,
             deviceID: configuration.deviceID, wifi: wifi))
     }

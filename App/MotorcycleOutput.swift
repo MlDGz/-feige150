@@ -106,10 +106,28 @@ final class MotorcycleOutput {
                     report("仪表已连接，等待 CarPlay 画面…")
                     var first = true
                     var nextFrame = ProcessInfo.processInfo.systemUptime
+                    var placeholderJPEG: Data?
+                    var nextPlaceholder = ProcessInfo.processInfo.systemUptime
                     while active {
                         try erya?.checkHealth(); try yunmo?.checkHealth(); try thinker?.checkHealth(); try shouqu?.checkHealth()
                         let ready = queue.sync { latest != nil }
-                        if !ready { Thread.sleep(forTimeInterval: 0.05); continue }
+                        if !ready {
+                            // CarPlay 从认证到出画要 3–8 秒，飞戈这类车机 3 秒收不到帧就主动断开，
+                            // 出画之前按 2 FPS 补发同尺寸占位帧保活（等 ACK 再发下一帧）。
+                            guard let erya else { Thread.sleep(forTimeInterval: 0.05); continue }
+                            let now = ProcessInfo.processInfo.systemUptime
+                            guard now >= nextPlaceholder else { Thread.sleep(forTimeInterval: 0.05); continue }
+                            nextPlaceholder = now + 0.5
+                            if placeholderJPEG == nil {
+                                placeholderJPEG = try Session.placeholderFrame(width: encodeWidth, height: encodeHeight)
+                            }
+                            if let placeholderJPEG {
+                                try erya.waitWritable()
+                                try erya.send(placeholderJPEG)
+                                report("等待 CarPlay 画面 · 占位帧保活 · \(encodeWidth)×\(encodeHeight)")
+                            }
+                            continue
+                        }
                         let remaining = nextFrame - ProcessInfo.processInfo.systemUptime
                         if remaining > 0 { Thread.sleep(forTimeInterval: min(remaining, 0.04)); continue }
                         nextFrame = ProcessInfo.processInfo.systemUptime + 1.0 / Double(profile.fps)
@@ -165,6 +183,17 @@ final class MotorcycleOutput {
                 erya?.close(); yunmo?.close(); thinker?.close(); shouqu?.close()
                 queue.async { [self] in close() }
             }
+        }
+
+        private static func placeholderFrame(width: Int, height: Int) throws -> Data {
+            let bounds = CGRect(x: 0, y: 0, width: max(width, 1), height: max(height, 1))
+            let image = CIImage(color: CIColor(red: 0.05, green: 0.05, blue: 0.06)).cropped(to: bounds)
+            let context = CIContext(options: [.useSoftwareRenderer: true])
+            guard let data = context.jpegRepresentation(of: image, colorSpace: CGColorSpaceCreateDeviceRGB(),
+                options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.3]) else {
+                throw TailingError.protocolFailure(CWL("无法生成占位帧"))
+            }
+            return data
         }
 
         private var active: Bool { lock.withLock { !cancelled } }
