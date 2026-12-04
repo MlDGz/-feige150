@@ -291,6 +291,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let motorcycleAddressField = UITextField()
     private let eryaVideoPortField = UITextField()
     private let eryaControlPortField = UITextField()
+    /// 第三条 Erya 通道（南方智行 ClientSocket 同时使用 11111 与 11114）。仅用于端口自检。
+    private let eryaAuxPortField = UITextField()
     private var motorcycleLoadedAddressKey: String?
     private var motorcycleScanner: ThinkerRideBLE?
     private var motorcycleScanGeneration = 0
@@ -393,13 +395,15 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         // Persisted in headUnitOutputV2. Append new modes after existing values.
         // 本田（honda）追加在末尾：枚举 raw value 会持久化到 headUnitOutputV2，不能插队改号。
         case browser, carLife, airPlay, tailing, ninebot, zeeho, ninebotSeven, ninebot43, zeehoSEPlus, zeehoAE2, cfmoto5, cfmoto62, cfmoto700MT, cfmoto800MT, cfmoto675SRR, benelliTRK, vogeDS800X, zontes368E, zontes368G, zontes703RR, qjSRT550, kove625X, moriniXCape1200, kove450Rally, kove800X, shouqu, zeehoAE4i, koveInstrument, honda = 28
+        /// 南方飞戈 150（Erya）。追加在末尾，旧设置的 raw value 不受影响。
+        case feige150 = 29
         // Display order is independent of the persisted raw values above.
-        /// 输出菜单实际显示的模式：只保留「浏览器」和「本田」。
-    /// 浏览器用于让用户先验证 iPhone 本身能否正常开启 CarPlay，
-    /// 其余车型是上游适配，本分支不暴露（枚举与 menuOrder 保留，避免旧设置反序列化失败）。
-    static let visibleModes: [Self] = [.browser, .honda]
+        /// 输出菜单实际显示的模式：本分支只保留「飞戈」和「浏览器」。
+        /// 浏览器用于让用户先验证 iPhone 本身能否正常开启 CarPlay，
+        /// 其余车型是上游适配，本分支不暴露（枚举与 menuOrder 保留，避免旧设置反序列化失败）。
+        static let visibleModes: [Self] = [.feige150, .browser]
 
-    static let menuOrder: [Self] = [.browser, .carLife, .airPlay, .ninebot43, .ninebot, .ninebotSeven, .tailing, .zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i, .cfmoto5, .cfmoto62, .honda, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR, .shouqu, .benelliTRK, .vogeDS800X, .zontes368E, .zontes368G, .zontes703RR, .qjSRT550, .kove625X, .koveInstrument, .moriniXCape1200, .kove450Rally, .kove800X]
+    static let menuOrder: [Self] = [.browser, .carLife, .airPlay, .ninebot43, .ninebot, .ninebotSeven, .tailing, .zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i, .cfmoto5, .cfmoto62, .feige150, .honda, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR, .shouqu, .benelliTRK, .vogeDS800X, .zontes368E, .zontes368G, .zontes703RR, .qjSRT550, .kove625X, .koveInstrument, .moriniXCape1200, .kove450Rally, .kove800X]
         var menuIndex: Int { Self.menuOrder.firstIndex(of: self)! }
         var title: String {
             switch self {
@@ -417,6 +421,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             case .cfmoto5: return CWL("春风 5 寸")
             case .cfmoto62: return CWL("春风 6.2 寸")
             case .honda: return CWL("本田(全适配)")
+            case .feige150: return CWL("南方飞戈 150")
             default: return motorcycleProfile?.menuTitle ?? ""
             }
         }
@@ -454,6 +459,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             case .kove800X: return .kove800X
             case .koveInstrument: return .koveInstrument
             case .shouqu: return .shouqu
+            case .feige150: return .feige150
             default: return nil
             }
         }
@@ -489,7 +495,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
     private var outputMode: HeadUnitOutput {
         let index = headUnitOutput.selectedSegmentIndex
-        return HeadUnitOutput.visibleModes.indices.contains(index) ? HeadUnitOutput.visibleModes[index] : .honda
+        return HeadUnitOutput.visibleModes.indices.contains(index) ? HeadUnitOutput.visibleModes[index] : .feige150
     }
     /// 仪表自己出画面时，本机预览只是额外负担：离开 App 后暂停解码，也不再开画中画。
     private var pausesLocalPreviewWhenInactive: Bool { outputMode == .zeehoSEPlus || outputMode == .zeehoAE4i }
@@ -525,7 +531,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var updateTimer: Timer?
     private weak var updateSheet: UIViewController?
     private var updateSheetAutomatic = false
-    private static let projectURL = URL(string: "https://github.com/gcjer/CarWithin-wuyang")!
+    private static let projectURL = URL(string: "https://github.com/dabaodejian/CarWithin-feige150")!
     private static let releasesURL = projectURL.appendingPathComponent("releases")
     private static let authorURL = URL(string: "https://www.douyin.com/search/%E8%B4%9D%E8%B4%9D%E5%8D%97%E7%93%9C%E7%8B%97")!
 
@@ -557,7 +563,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             let pages: [String: () -> UIViewController] = [
                 "display": displayPage, "screens": screensPage, "wifi": wifiPage, "presets": presetsPage,
                 "vehicle": vehiclePage, "sound": soundPage, "output": headUnitPage,
-                "tailing": { [unowned self] in self.headUnitOutput.selectedSegmentIndex = HeadUnitOutput.visibleModes.firstIndex(of: .honda) ?? 1; self.refreshVideoOutputSummary(); return self.headUnitPage() },
+                "tailing": { [unowned self] in self.headUnitOutput.selectedSegmentIndex = HeadUnitOutput.visibleModes.firstIndex(of: .feige150) ?? 0; self.refreshVideoOutputSummary(); return self.headUnitPage() },
                 "web": headUnitPage, "log": logPage, "lab": diagnosticsPage, "about": aboutPage,
                 "usage": usagePage, "updates": aboutPage, "https": httpsSettingsPage,
                 "thanks": { DonateViewController() }, "support": { DonateViewController() }, "support-auto": { DonateViewController() },
@@ -2425,6 +2431,7 @@ extension ReceiverViewController {
             (CWL("极核"), [.zeeho, .zeehoSEPlus, .zeehoAE2, .zeehoAE4i]),
             (CWL("春风"), [.cfmoto5, .cfmoto62, .cfmoto700MT, .cfmoto800MT, .cfmoto675SRR]),
             (CWL("本田"), [.honda]),
+            (CWL("南方"), [.feige150]),
             (CWL("首驱"), [.shouqu]),
             (CWL("贝纳利"), [.benelliTRK]), (CWL("无极"), [.vogeDS800X]),
             (CWL("升仕"), [.zontes368E, .zontes368G, .zontes703RR]),
@@ -2495,15 +2502,15 @@ extension ReceiverViewController {
         keepAliveSwitch.addTarget(self, action: #selector(keepAliveChanged), for: .valueChanged)
         let savedOutput = defaults.object(forKey: "headUnitOutputV2") as? Int
         let previousOutput = defaults.object(forKey: "headUnitOutput") as? Int
-        let legacyOutput: HeadUnitOutput = defaults.bool(forKey: "carLifeEnabled") ? .carLife : .honda
+        let legacyOutput: HeadUnitOutput = defaults.bool(forKey: "carLifeEnabled") ? .carLife : .feige150
         let migratedOutput = previousOutput.map { $0 == 1 ? HeadUnitOutput.carLife : .browser } ?? legacyOutput
         let resolvedOutput: HeadUnitOutput = {
             if let saved = savedOutput.flatMap(HeadUnitOutput.init(rawValue:)),
                HeadUnitOutput.visibleModes.contains(saved) { return saved }
             if HeadUnitOutput.visibleModes.contains(migratedOutput) { return migratedOutput }
-            return .honda
+            return .feige150
         }()
-        headUnitOutput.selectedSegmentIndex = HeadUnitOutput.visibleModes.firstIndex(of: resolvedOutput) ?? 1
+        headUnitOutput.selectedSegmentIndex = HeadUnitOutput.visibleModes.firstIndex(of: resolvedOutput) ?? 0
         headUnitOutput.addTarget(self, action: #selector(headUnitOutputChanged), for: .valueChanged)
         for (field, key) in [(zeehoAddressField, "zeehoAddress"), (zeehoSEPlusAddressField, "zeehoSEPlusAddress")] {
             field.text = defaults.string(forKey: key) ?? "192.168.0.1"
@@ -2530,7 +2537,7 @@ extension ReceiverViewController {
         zeehoAE4iEncodeProfileControl.selectedSegmentIndex = ZeehoEncodeProfile.allCases.firstIndex(of: savedAE4iProfile) ?? 0
         zeehoAE4iEncodeProfileControl.addTarget(self, action: #selector(zeehoAE4iSettingsChanged), for: .valueChanged)
         zeehoSEPlusVideoModeControl.addTarget(self, action: #selector(zeehoVideoSettingsChanged), for: .valueChanged)
-        for field in [eryaVideoPortField, eryaControlPortField] {
+        for field in [eryaVideoPortField, eryaControlPortField, eryaAuxPortField] {
             field.keyboardType = .numberPad
             field.addTarget(self, action: #selector(saveMotorcycleAddress), for: .editingDidEnd)
         }
@@ -2629,16 +2636,51 @@ extension ReceiverViewController {
     }
     private func loadMotorcycleAddress() {
         motorcycleLoadedAddressKey = motorcycleAddressKey
-        eryaVideoPortField.text = UserDefaults.standard.string(forKey: motorcycleAddressKey + "-videoPort") ?? "11111"
-        eryaControlPortField.text = UserDefaults.standard.string(forKey: motorcycleAddressKey + "-controlPort") ?? "11113"
-        motorcycleAddressField.text = UserDefaults.standard.string(forKey: motorcycleAddressKey) ?? outputMode.motorcycleProfile?.defaultAddress ?? ""
-        updateMotorcycleStatus(CWL("新增车型待实测。"))
+        let profile = outputMode.motorcycleProfile
+        let defaults = UserDefaults.standard
+        eryaVideoPortField.text = defaults.string(forKey: motorcycleAddressKey + "-videoPort") ?? String(profile?.eryaVideoPort ?? 11111)
+        eryaControlPortField.text = defaults.string(forKey: motorcycleAddressKey + "-controlPort") ?? String(profile?.eryaControlPort ?? 11113)
+        eryaAuxPortField.text = defaults.string(forKey: motorcycleAddressKey + "-auxPort") ?? String(profile?.eryaAuxPort ?? 11114)
+        motorcycleAddressField.text = defaults.string(forKey: motorcycleAddressKey) ?? profile?.defaultAddress ?? ""
+        updateMotorcycleStatus(profile == .feige150 ? CWL("飞戈：先开仪表投屏页，再启动；端口不确定时点「端口自检」。") : CWL("新增车型待实测。"))
     }
     @objc private func saveMotorcycleAddress() {
         guard let key = motorcycleLoadedAddressKey else { return }
-        UserDefaults.standard.set(motorcycleAddressField.text ?? "", forKey: key)
-        UserDefaults.standard.set(eryaVideoPortField.text ?? "", forKey: key + "-videoPort")
-        UserDefaults.standard.set(eryaControlPortField.text ?? "", forKey: key + "-controlPort")
+        let defaults = UserDefaults.standard
+        defaults.set(motorcycleAddressField.text ?? "", forKey: key)
+        defaults.set(eryaVideoPortField.text ?? "", forKey: key + "-videoPort")
+        defaults.set(eryaControlPortField.text ?? "", forKey: key + "-controlPort")
+        defaults.set(eryaAuxPortField.text ?? "", forKey: key + "-auxPort")
+    }
+    /// 仅做 TCP 连通性判断：画面通道要先过 Erya 的 MIRROR_START 握手才出画，
+    /// 但哪条端口敢接受连接已经能排除大半问题。
+    private func probeEryaPorts() {
+        guard !running else { updateMotorcycleStatus(CWL("请先停止投屏再自检。")); return }
+        let host = (motorcycleAddressField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !host.isEmpty else { updateMotorcycleStatus(CWL("请先填写仪表 IP。")); return }
+        let ports: [(String, UInt16)] = [
+            (CWL("画面"), UInt16(eryaVideoPortField.text ?? "") ?? 11111),
+            (CWL("控制"), UInt16(eryaControlPortField.text ?? "") ?? 11113),
+            (CWL("辅助"), UInt16(eryaAuxPortField.text ?? "") ?? 11114)
+        ]
+        let local = ReceiverConfiguration.localIPv4Addresses().first ?? "0.0.0.0"
+        updateMotorcycleStatus(CWL("正在自检 {1}…", [host]))
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            var results: [String] = []
+            for (name, port) in ports {
+                let started = ProcessInfo.processInfo.systemUptime
+                do {
+                    let socket = try TailingSocket.create()
+                    defer { socket.close() }
+                    try socket.connect(localIP: local, remoteIP: host, port: port, timeout: 1.5)
+                    let milliseconds = Int((ProcessInfo.processInfo.systemUptime - started) * 1000)
+                    results.append("\(name) \(port) 开放 \(milliseconds)ms")
+                } catch {
+                    results.append("\(name) \(port) 关闭/拒绝")
+                }
+            }
+            DispatchQueue.main.async { self?.updateMotorcycleStatus(results.joined(separator: " · ")) }
+        }
     }
     private func scanMotorcycleBluetooth() {
         guard !running, outputMode.motorcycleProfile?.transport == .thinkerRide else { return }
@@ -3396,6 +3438,10 @@ extension ReceiverViewController {
                 if profile.transport == .erya {
                     rows.append(.field(CWL("画面 TCP 端口"), eryaVideoPortField, placeholder: "11111"))
                     rows.append(.field(CWL("控制 TCP 端口"), eryaControlPortField, placeholder: "11113"))
+                    rows.append(.field(CWL("辅助 TCP 端口"), eryaAuxPortField, placeholder: "11114"))
+                    rows.append(.action(CWL("端口自检"), icon: ("stethoscope", .systemTeal)) { [unowned self] in
+                        self.probeEryaPorts()
+                    })
                 }
                 if profile.transport == .thinkerRide {
                     let name = UserDefaults.standard.string(forKey: motorcycleBluetoothKey + "-name") ?? CWL("尚未选择")
@@ -3774,7 +3820,7 @@ extension ReceiverViewController {
                 SettingsSection(CWL("本分支"), [
                     .info(CWL("作者"), "gcjer ｜ 抖音：贝贝南瓜狗"),
                     .info(CWL("适配"), CWL("本田系仪表（五羊 / 新大洲 / 其他 PXC 车机）")),
-                    .info(CWL("更新"), "github.com/gcjer/CarWithin-wuyang")
+                    .info(CWL("更新"), "github.com/dabaodejian/CarWithin-feige150")
                 ]),
                 SettingsSection(CWL("原项目"), [
                     .info(CWL("基于"), "xmz28/CarWithin v1.0.6"),

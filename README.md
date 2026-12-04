@@ -1,19 +1,40 @@
-# CarWithin · 本田自适应
+# CarWithin · 南方飞戈 150（Erya）
 
-> **本仓库是 [xmz28/CarWithin](https://github.com/xmz28/CarWithin) v1.0.6 的二次开发分支**，在原项目基础上加入本田系摩托车仪表投屏。
+> 本仓库 fork 自 [gcjer/CarWithin-wuyang](https://github.com/gcjer/CarWithin-wuyang)，其上游是 [xmz28/CarWithin](https://github.com/xmz28/CarWithin)。
+> 目标：把 iPhone 上的 CarPlay 投到**南方飞戈 150** 的安卓车机，走 Erya（与凯越 / 官方「南方智行」同源）JPEG 通道。
 >
-> - 作者：**gcjer** ｜ 抖音：**贝贝南瓜狗**
-> - 包名：`com.gcjer.CarWithinWuyang`
-> - 当前版本：**1.0.13（构建 28）**
-> - 原项目：https://github.com/xmz28/CarWithin
+> - 包名：`com.dabaodejian.CarWithinFeige150`
+> - 当前版本：**1.2.0（构建 43）**
+> - 车机：`192.168.1.1`；画面 `11111`、控制 `11113`、辅助 `11114`
 
 [English](README.en.md) · **简体中文**
 
-[![Platform: iOS 16.0+](https://img.shields.io/badge/iOS-16.0%2B-blue)](#下载与安装) [![Release](https://img.shields.io/github/v/release/gcjer/CarWithin-wuyang?label=release)](https://github.com/gcjer/CarWithin-wuyang/releases/latest)
+[![Platform: iOS 16.0+](https://img.shields.io/badge/iOS-16.0%2B-blue)](#下载与安装) [![Release](https://img.shields.io/github/v/release/dabaodejian/CarWithin-feige150?label=release)](https://github.com/dabaodejian/CarWithin-feige150/releases/latest)
 
 CarWithin 在同一台 iPhone 上启动、显示和投送本机 CarPlay。装上后可以在摩托车的仪表屏上看到并操作 iPhone 的导航、音乐等 CarPlay 应用。
 
-本分支重点做了**本田系仪表**：五羊本田、新大洲本田，以及其他走 PXC / EasyConn 协议的同款车机。
+## 南方飞戈 150（本分支）
+
+| 项目 | 值 |
+|---|---|
+| 车机 | `192.168.1.1`（安卓，AP 模式） |
+| 协议 | Erya（官方「南方智行」内置 `com.eryanet.ite` SDK） |
+| 画面 | TCP `11111`，JPEG 420；先发 `AA BB CC 04` MIRROR_START，车机回 `OK` + 宽高 |
+| 控制 | TCP `11113`，`EY` 开头的 JSON 帧 |
+| 辅助 | TCP `11114`（官方 ClientSocket 与 11111 同时使用；本分支只做端口自检，不参与投屏） |
+
+App 里「当前输出」默认选中**南方飞戈 150**，IP 默认 `192.168.1.1`。端口不确定时：
+
+1. 电脑连车机 Wi-Fi，运行 `python Tools/feige_probe.py scan`，再运行 `python Tools/feige_probe.py mirror`；
+2. 或在 App「设置 → 输出设置 → 南方飞戈 150 → 端口自检」看三个端口通不通。
+
+协议细节、排查表和构建方法见 [docs/飞戈150适配.md](docs/飞戈150适配.md)。
+
+> Erya 实现来自社区对官方 App 的协议还原，飞戈 150 尚未实车验证；车机固件升级可能改变握手字段。
+
+## 上游本田分支说明（保留）
+
+本分支同时保留 gcjer 分支的本田 PXC / EasyConn 适配代码（默认菜单里不显示）。
 
 ## 实测车型
 
