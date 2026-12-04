@@ -21,12 +21,16 @@ public enum AccessoryMessages {
     private static func group(_ id: UInt16, _ values: [IAP2Parameter]) throws -> IAP2Parameter {
         IAP2Parameter(id: id, value: try values.reduce(into: Data()) { $0.append(try $1.encoded()) })
     }
+    private static func messageList(_ ids: [UInt16]) -> Data {
+        Data(ids.flatMap { [UInt8($0 >> 8), UInt8($0 & 0xFF)] })
+    }
     public static func identification(name: String, deviceID: String) throws -> IAP2Message {
         let mac = deviceID.split(separator: ":").compactMap { UInt8($0, radix: 16) }
         guard mac.count == 6 else { throw ProtocolError.malformed("accessory device ID") }
         var fields = [string(0, name), string(1, "CP-Receiver-1"), string(2, "OEM"), string(3, "SN000001"),
             string(4, "1.0.0"), string(5, "1.0.0"),
-            IAP2Parameter(id: 6, value: Data([0x43, 1])), IAP2Parameter(id: 7, value: Data([0x43, 0])),
+            IAP2Parameter(id: 6, value: messageList([0xAA01, 0xAA03, 0x4301, 0x5703])),
+            IAP2Parameter(id: 7, value: messageList([0xAA00, 0xAA02, 0xAA04, 0xAA05, 0x4300, 0x4E0D, 0x4E0E, 0x5702])),
             IAP2Parameter(id: 8, value: Data([0])), IAP2Parameter(id: 9, value: Data([0, 0])),
             string(12, "en"), string(13, "en")]
         fields.append(try group(16, [IAP2Parameter(id: 0, value: Data([0, 1])), string(1, "USBHost"),
@@ -37,7 +41,7 @@ public enum AccessoryMessages {
             IAP2Parameter(id: 2, value: Data()), IAP2Parameter(id: 4, value: Data())]))
         return IAP2Message(id: 0x1d01, parameters: fields)
     }
-    public static func startSession(address: String, port: UInt16, deviceID: String, wifi: WiFi? = nil) throws -> IAP2Message {
+    public static func startSession(address: String, port: UInt16, deviceID: String, publicKeyHex: String, wifi: WiFi? = nil) throws -> IAP2Message {
         // sendCarPlayStartSessionManual calls appendU32TLV for parameter 2.
         let portBytes = Data([0, 0, UInt8(truncatingIfNeeded: port >> 8), UInt8(truncatingIfNeeded: port)])
         var fields = [try group(0, [string(0, address)])]
@@ -47,7 +51,14 @@ public enum AccessoryMessages {
                 IAP2Parameter(id: 2, value: Data([wifi.channel])), string(3, address),
                 IAP2Parameter(id: 4, value: Data([wifi.password.isEmpty ? 0 : 2]))]))
         }
-        fields += [IAP2Parameter(id: 2, value: portBytes), string(3, deviceID), string(4, ""), string(5, "509.11")]
+        fields += [IAP2Parameter(id: 2, value: portBytes), string(3, deviceID), string(4, publicKeyHex), string(5, "509.11")]
         return IAP2Message(id: 0x4301, parameters: fields)
+    }
+    public static func wifiConfiguration(wifi: WiFi) throws -> IAP2Message {
+        IAP2Message(id: 0x5703, parameters: [
+            string(1, wifi.ssid), string(2, wifi.password),
+            IAP2Parameter(id: 3, value: Data([wifi.password.isEmpty ? 0 : 2])),
+            IAP2Parameter(id: 4, value: Data([wifi.channel]))
+        ])
     }
 }

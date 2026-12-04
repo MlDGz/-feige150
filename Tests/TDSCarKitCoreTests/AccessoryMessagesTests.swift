@@ -4,7 +4,7 @@ import XCTest
 final class AccessoryMessagesTests: XCTestCase {
     func testWirelessSessionFieldsPreserveSSID() throws {
         let wifi = try AccessoryMessages.WiFi(ssid: "Test Network", password: "test-passphrase", channel: 44)
-        let message = try AccessoryMessages.startSession(address: "10.0.2.126", port: 7000, deviceID: "02:03:04:05:06:07", wifi: wifi)
+        let message = try AccessoryMessages.startSession(address: "10.0.2.126", port: 7000, deviceID: "02:03:04:05:06:07", publicKeyHex: String(repeating: "a", count: 64), wifi: wifi)
         let decoded = try IAP2Message.parse(message.encoded())
         let wireless = try IAP2Parameter.parse(XCTUnwrap(decoded.parameters.first { $0.id == 1 }).value)
         XCTAssertEqual(wireless, [
@@ -15,7 +15,7 @@ final class AccessoryMessagesTests: XCTestCase {
             .init(id: 4, value: Data([2]))])
     }
     func testOpenNetworkAndInvalidCredentials() throws {
-        let message = try AccessoryMessages.startSession(address: "10.0.2.126", port: 7000, deviceID: "02:03:04:05:06:07",
+        let message = try AccessoryMessages.startSession(address: "10.0.2.126", port: 7000, deviceID: "02:03:04:05:06:07", publicKeyHex: String(repeating: "a", count: 64),
             wifi: .init(ssid: "Open", password: ""))
         let wireless = try IAP2Parameter.parse(XCTUnwrap(message.parameters.first { $0.id == 1 }).value)
         XCTAssertEqual(wireless.first { $0.id == 4 }?.value, Data([0]))
@@ -26,7 +26,7 @@ final class AccessoryMessagesTests: XCTestCase {
         XCTAssertThrowsError(try AccessoryMessages.WiFi(ssid: "Test", password: "", channel: 0))
     }
     func testSessionPortUsesUInt32EncodingAndNestedAddress() throws {
-        let message = try AccessoryMessages.startSession(address: "127.0.0.1", port: 51962, deviceID: "02:03:04:05:06:07")
+        let message = try AccessoryMessages.startSession(address: "127.0.0.1", port: 51962, deviceID: "02:03:04:05:06:07", publicKeyHex: String(repeating: "a", count: 64))
         let decoded = try IAP2Message.parse(message.encoded())
         XCTAssertEqual(decoded.id, 0x4301)
         let port = try XCTUnwrap(decoded.parameters.first { $0.id == 2 })
