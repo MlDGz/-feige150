@@ -1501,6 +1501,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         config.carLifeAddress = !config.carLifeEnabled || carLifeAddress.isEmpty ? nil : carLifeAddress
     }
     @objc private func toggleSettings() { revealSettings() }
+    @objc private func iconSizeChanged() {
+        saveDisplaySettings()
+        let size = ReceiverConfiguration.iconSizes[max(0, iconSizeControl.selectedSegmentIndex)]
+        log(CWL("图标大小已设为 {1}（{2} mm），重启投屏后生效", [size.title, "\(size.widthMM)"]))
+        statusLabel.text = CWL("图标大小已保存，重启投屏后生效")
+    }
+
     @objc private func driveChanged() {
         UserDefaults.standard.set(driveControl.selectedSegmentIndex == 1, forKey: "rightHandDrive")
     }
@@ -2438,6 +2445,8 @@ extension ReceiverViewController {
         }
         driveControl.selectedSegmentIndex = defaults.bool(forKey: "rightHandDrive") ? 1 : 0
         driveControl.addTarget(self, action: #selector(driveChanged), for: .valueChanged)
+        // 图标大小改完立即保存；CarPlay 的 widthPhysical 只在会话建立时读取，所以需要重启投屏。
+        iconSizeControl.addTarget(self, action: #selector(iconSizeChanged), for: .valueChanged)
         orientationControl.selectedSegmentIndex = defaults.bool(forKey: "portraitDisplay") ? 1 : 0
         orientationControl.addTarget(self, action: #selector(orientationChanged), for: .valueChanged)
         resolutionControl.selectedSegmentIndex = min(ReceiverConfiguration.resolutions.count - 1, max(0,
