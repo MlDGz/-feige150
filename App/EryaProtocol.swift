@@ -7,6 +7,8 @@ enum EryaProtocol {
         let width: Int
         let height: Int
         let encoding: Int
+        /// 车机 OK 包的原始 11 字节，飞戈的字段布局和凯越不一样，留着排查。
+        let raw: [UInt8]
     }
     enum Reply { case parameters(Parameters), event([String: Any]) }
     static func packet(_ function: UInt8, payload: Data = Data()) -> Data {
@@ -38,7 +40,7 @@ enum EryaProtocol {
             guard (16...2560).contains(w), (16...2560).contains(h), w * h <= 4_194_304 else {
                 throw TailingError.protocolFailure("Erya 仪表尺寸异常")
             }
-            return .parameters(Parameters(width: w, height: h, encoding: u16(9)))
+            return .parameters(Parameters(width: w, height: h, encoding: u16(9), raw: b))
         }
         guard prefix == [0xaa, 0xbb] else { throw TailingError.protocolFailure("Erya 响应帧头不匹配（需要 OK 或 AA BB CC）") }
         let header = [UInt8](try read(10))

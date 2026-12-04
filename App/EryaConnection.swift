@@ -35,7 +35,8 @@ final class EryaConnection: @unchecked Sendable {
                 if stopped { throw TailingError.closed }
                 if let error { throw error }
                 if let ready {
-                    log("Erya negotiated \(ready.width)×\(ready.height) encoding=\(ready.encoding); JPEG ACK pacing")
+                    let hex = ready.raw.map { String(format: "%02X", $0) }.joined(separator: " ")
+                    log("Erya negotiated \(ready.width)×\(ready.height) field9=\(ready.encoding); OK raw=[\(hex)]")
                     return (ready.width, ready.height)
                 }
             }
@@ -99,10 +100,13 @@ final class EryaConnection: @unchecked Sendable {
                     }
                     return try socket.readExactly(count, timeout: 5)
                 }
+                let details = ["type", "ack", "ver", "state", "code"].compactMap { key in
+                    event[key].map { "\(key)=\($0)" }
+                }.joined(separator: " ")
                 if let fun = event["fun"] as? String,
                    ["mirrorControl", "closeHeart", "funSwitch", "active"].contains(fun) {
-                    log("Erya control event=\(fun)")
-                } else { log("Erya control message received (content omitted)") }
+                    log("Erya control event=\(fun) \(details)")
+                } else { log("Erya control message \(details.isEmpty ? "received (content omitted)" : details)") }
                 // Never log raw JSON: it may contain user, location or authentication data.
                 if event["fun"] as? String == "mirrorControl", String(describing: event["type"] ?? "") == "0" {
                     throw TailingError.protocolFailure("Erya 仪表请求停止投屏")
@@ -117,9 +121,18 @@ final class EryaConnection: @unchecked Sendable {
                 condition.lock()
                 switch reply {
                 case .parameters(let p):
-                    if p.encoding != 420 { failure = TailingError.protocolFailure("Erya 当前实验仅支持 JPEG 420，仪表返回 \(p.encoding)") }
-                    else if let old = parameters, old != p { failure = TailingError.protocolFailure("Erya 参数改变，请重新连接") }
-                    else { parameters = p }
+                    // 凯越的 OK 包 offset 9 是编码（420）；飞戈同一位置是码率（3000）。
+                    // 超过 1000 的值按码率处理，仍然走 JPEG 420。
+                    if p.encoding != 420 && p.encoding < 1000 {
+                        failure = TailingError.protocolFailure("Erya 当前实验仅支持 JPEG 420，仪表返回 \(p.encoding)")
+                    } else if let old = parameters, old != p {
+                        failure = TailingError.protocolFailure("Erya 参数改变，请重新连接")
+                    } else {
+                        parameters = p
+                        if p.encoding != 420 {
+                            log("Erya OK field9=\(p.encoding) 按码率处理，继续 JPEG 420")
+                        }
+                    }
                 case .event(let json):
                     if json["ack"] != nil { permit = true }
                     if json["ack"] != nil || json["ver"] != nil { lastReply = ProcessInfo.processInfo.systemUptime }
