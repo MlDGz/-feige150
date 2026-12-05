@@ -250,6 +250,13 @@ final class NativeReceiver {
         let generation = self.generation
         do {
             let candidate = try NWListener(using: .tcp, on: port.flatMap(NWEndpoint.Port.init(rawValue:)) ?? .any)
+            // iOS may keep the previous CarPlay session cached under the same Bonjour name.
+            // Rotate only the advertised service name so every start is rediscovered, while
+            // keeping the MFi device ID and AirPlay pairing key stable.
+            let sessionSuffix = String(UUID().uuidString.prefix(4))
+            let maxNameBytes = 63 - sessionSuffix.utf8.count - 1
+            let serviceName = String(decoding: Data(configuration.name.utf8).prefix(maxNameBytes), as: UTF8.self) + " " + sessionSuffix
+            self.log(CWL("CarPlay 会话标识：{1}", [sessionSuffix]))
             let readyLock = NSLock()
             var readyNotified = false
             let notifyReady: (UInt16) -> Bool = { actualPort in
@@ -266,7 +273,7 @@ final class NativeReceiver {
                     "features": String(format: "0x%x,0x%x", UInt32(truncatingIfNeeded: features), UInt32(truncatingIfNeeded: features >> 32)),
                     "flags": "0x4", "model": "TDSCarKit1,1", "srcvers": "509.11", "protovers": "1.1",
                     "pi": airPlayIdentity.identifier, "pk": airPlayIdentity.signingKey.publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined()]
-                candidate.service = NWListener.Service(name: configuration.name, type: "_airplay._tcp", txtRecord: NWTXTRecord(txt))
+                candidate.service = NWListener.Service(name: serviceName, type: "_airplay._tcp", txtRecord: NWTXTRecord(txt))
                 candidate.serviceRegistrationUpdateHandler = { [weak self, weak candidate] change in
                     guard let self, let candidate, self.generation == generation, self.listener === candidate else { return }
                     self.log(CWL("Bonjour 注册状态：{1}", [String(describing: change)]))
