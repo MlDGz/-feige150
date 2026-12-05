@@ -86,6 +86,22 @@ final class ThinkerRideBLE {
         try expect(EryaProtocol.start() == Data([0xaa,0xbb,0xcc,4,0,0,0,0,4,0,0,0,0xe0,1,0x80,2]), "Erya independent start fixture")
         let wire = try EryaProtocol.jpeg(Data([255,216,255,217]), milliseconds: 0x12345678)
         try expect(wire == Data([0xaa,0xbb,0xcc,7,0,0,0,0,8,0,0,0,0x78,0x56,0x34,0x12,255,216,255,217]), "Erya JPEG fixture")
+        let okBytes = Box(Data([0x4f,0x4b,0xe0,1,0x80,2,0xe0,1,0x80,2,0x1e,0xb8,0x0b]))
+        let okReply = try EryaProtocol.read { n in
+            let b = okBytes.get(); okBytes.set(Data(b.dropFirst(n))); return Data(b.prefix(n))
+        }
+        guard case .parameters(let negotiated) = okReply else { throw Failure.failed("Erya OK reply") }
+        try expect(negotiated.width == 480 && negotiated.height == 640, "Erya portrait OK dimensions")
+        try expect(negotiated.landscapeWidth == 480 && negotiated.landscapeHeight == 640, "Erya landscape OK dimensions")
+        try expect(negotiated.frameRate == 30 && negotiated.bitrate == 3000 && !negotiated.isJPEG, "Feige field9=3000 selects H.264")
+        let h264Sample = Data([0,0,0,1,0x65,0x88])
+        let h264Wire = EryaProtocol.h264(h264Sample, milliseconds: 0x12345678, index: 0x1234)
+        try expect(Array(h264Wire[0..<4]) == [0xaa,0xbb,0xcc,0], "Erya H.264 function")
+        try expect(Array(h264Wire[4..<6]) == [0x34,0x12], "Erya H.264 index little endian")
+        try expect(Array(h264Wire[6..<8]) == [UInt8(EryaProtocol.checksum16(h264Sample) & 0xff), UInt8(EryaProtocol.checksum16(h264Sample) >> 8)], "Erya H.264 checksum")
+        try expect(Array(h264Wire[8..<12]) == [10,0,0,0], "Erya H.264 payload length includes timestamp")
+        try expect(h264Wire.suffix(6) == h264Sample, "Erya H.264 Annex-B payload")
+        try expect(EryaProtocol.widthHeight(width: 480, height: 640) == Data([0xaa,0xbb,0xcc,6,0,0,0,0,4,0,0,0,0xe0,1,0x80,2]), "Erya width/height heartbeat")
         let malformed = Box(Data([0xaa,0xbb,0xcc,15,0,0,0,0,255,255,255,255]))
         var rejected = false
         do { _ = try EryaProtocol.read { n in
@@ -163,7 +179,7 @@ final class ThinkerRideBLE {
         defer { connection.close(); control.close(); video.close() }
         let done = DispatchSemaphore(value: 0)
         let peerError = Box<Error?>(nil)
-        let sample = Data([0xff, 0xd8, 0xff, 0xd9])
+        let sample = Data([0,0,0,1,0x65,0x88])
         DispatchQueue.global().async {
             defer { done.signal() }
             do {
@@ -175,13 +191,18 @@ final class ThinkerRideBLE {
                 defer { v.close() }
                 try expect(v.readExactly(16) == EryaProtocol.start(width: 480, height: 640), "Feige start canvas")
                 print("feige peer: send OK")
-                // field9=3000 is the observed Feige bitrate, not an unsupported JPEG encoding.
+                // 官方 RecordParams：portrait 480×640、landscape 480×640、30 FPS、bitrate 3000 => H.264。
                 try v.write(Data([0x4f, 0x4b, 0xe0, 1, 0x80, 2, 0xe0, 1, 0x80, 2, 0x1e, 0xb8, 0x0b]))
-                print("feige peer: wait JPEG")
+                print("feige peer: wait width/height")
+                try expect(v.readExactly(16, timeout: 3) == EryaProtocol.widthHeight(width: 480, height: 640), "Feige width/height heartbeat")
+                print("feige peer: wait H.264")
                 let header = try v.readExactly(12, timeout: 20)
-                try expect(header.prefix(4) == Data([0xaa, 0xbb, 0xcc, 7]), "Feige JPEG stays writable without ACK")
+                try expect(header.prefix(4) == Data([0xaa, 0xbb, 0xcc, 0]), "Feige H.264 function")
+                try expect(Array(header[4..<6]) == [1,0], "Feige H.264 first index")
+                let checksum = EryaProtocol.checksum16(sample)
+                try expect(Array(header[6..<8]) == [UInt8(checksum & 0xff), UInt8(checksum >> 8)], "Feige H.264 checksum")
                 let length = Int(header[8]) | Int(header[9]) << 8 | Int(header[10]) << 16 | Int(header[11]) << 24
-                try expect(v.readExactly(length, timeout: 3).suffix(4) == sample, "Feige JPEG payload after idle period")
+                try expect(v.readExactly(length, timeout: 3).suffix(sample.count) == sample, "Feige H.264 payload after idle period")
                 try expect(v.readExactly(12) == EryaProtocol.packet(5), "Feige stop packet")
             } catch { peerError.set(error) }
         }
@@ -191,16 +212,17 @@ final class ThinkerRideBLE {
         print("feige: start returned \(size)")
         try expect(size == (480, 640), "Feige OK dimensions")
         try connection.waitWritable()
+        try connection.sendWidthHeight(width: 480, height: 640)
         print("feige: negotiated, idle 16.2s")
-        // Regression: diagnostics failed at 15 seconds even while placeholder JPEGs were sent.
+        // Regression: diagnostics failed at 15 seconds even while placeholder frames were sent.
         Thread.sleep(forTimeInterval: 16.2)
         print("feige: idle done, check health")
         try connection.checkHealth()
-        print("feige: healthy, send")
-        try connection.send(sample)
+        print("feige: healthy, send H.264")
+        try connection.sendH264(sample)
         print("feige: sent, close")
         connection.close()
-        try expect(done.wait(timeout: .now() + 4) == .success && peerError.get() == nil, "Feige no-ACK session survives the old 15-second timeout")
+        try expect(done.wait(timeout: .now() + 4) == .success && peerError.get() == nil, "Feige no-ACK H.264 session survives the old 15-second timeout")
     }
     static func thinkerFlow() throws {
         let connection = ThinkerRideConnection(profile: .kove450Rally, log: { _ in })

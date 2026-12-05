@@ -4,11 +4,20 @@ import Foundation
 enum EryaProtocol {
     static let maximumPayload = 2 * 1024 * 1024
     struct Parameters: Equatable {
-        let width: Int
-        let height: Int
-        let encoding: Int
-        /// 车机 OK 包的原始 11 字节，飞戈的字段布局和凯越不一样，留着排查。
+        let portraitWidth: Int
+        let portraitHeight: Int
+        let landscapeWidth: Int
+        let landscapeHeight: Int
+        let frameRate: Int
+        let bitrate: Int
+        /// 车机 OK 包的原始 11 字节，保留用于固件差异诊断。
         let raw: [UInt8]
+
+        var width: Int { portraitWidth }
+        var height: Int { portraitHeight }
+        /// 官方南方智行：bitRate 为 420/422 时使用 JPEG，其余值按 H.264 码率处理。
+        var isJPEG: Bool { bitrate == 420 || bitrate == 422 }
+        var bitrateBPS: Int { max(bitrate, 0) * 1_000 }
     }
     enum Reply { case parameters(Parameters), event([String: Any]) }
     static func packet(_ function: UInt8, payload: Data = Data()) -> Data {
@@ -31,16 +40,54 @@ enum EryaProtocol {
         var body = Data(); appendLE(milliseconds, to: &body); body.append(jpeg)
         return packet(7, payload: body)
     }
+    /// 官方 TcpMirrorSendThread：功能 0，videoIndex + checksum16(H.264) + 长度 + 时间戳 + Annex-B。
+    static func h264(_ data: Data, milliseconds: UInt32, index: UInt16) -> Data {
+        precondition(!data.isEmpty && data.count <= maximumPayload - 4)
+        let body = le(milliseconds) + data
+        return Data([0xaa, 0xbb, 0xcc, 0]) + le(index) + le(checksum16(data)) + le(UInt32(body.count)) + body
+    }
+    /// 官方 ScreenRecorder 首帧后每 2 秒发送 WIDTH_HEIGHT（功能 6），飞戈 H.264 也需要。
+    static func widthHeight(width: Int, height: Int) -> Data {
+        Data([0xaa, 0xbb, 0xcc, 6, 0, 0, 0, 0, 4, 0, 0, 0])
+            + le(UInt16(truncatingIfNeeded: width)) + le(UInt16(truncatingIfNeeded: height))
+    }
+    static func checksum16(_ data: Data) -> UInt16 {
+        var sum: UInt64 = 0
+        var index = 0
+        while index + 3 < data.count {
+            let word = UInt64(data[index]) | (UInt64(data[index + 1]) << 8)
+                | (UInt64(data[index + 2]) << 16) | (UInt64(data[index + 3]) << 24)
+            sum += word
+            index += 4
+        }
+        while index < data.count { sum += UInt64(data[index]); index += 1 }
+        var folded = (sum & 0xffff) + (sum >> 16)
+        if folded > 0xffff { folded -= 0x10000 }
+        return UInt16(folded)
+    }
+    private static func le(_ value: UInt16) -> Data {
+        Data([UInt8(truncatingIfNeeded: value), UInt8(truncatingIfNeeded: value >> 8)])
+    }
+    private static func le(_ value: UInt32) -> Data {
+        Data([UInt8(truncatingIfNeeded: value), UInt8(truncatingIfNeeded: value >> 8),
+              UInt8(truncatingIfNeeded: value >> 16), UInt8(truncatingIfNeeded: value >> 24)])
+    }
     static func read(_ read: (Int) throws -> Data) throws -> Reply {
         let prefix = [UInt8](try read(2))
         if prefix == [0x4f, 0x4b] {
             let b = [UInt8](try read(11))
             func u16(_ i: Int) -> Int { Int(b[i]) | Int(b[i + 1]) << 8 }
-            let w = (u16(4) + 1) & ~1, h = (u16(6) + 1) & ~1
-            guard (16...2560).contains(w), (16...2560).contains(h), w * h <= 4_194_304 else {
+            let portraitWidth = (u16(0) + 1) & ~1, portraitHeight = (u16(2) + 1) & ~1
+            let landscapeWidth = (u16(4) + 1) & ~1, landscapeHeight = (u16(6) + 1) & ~1
+            let sizes = [portraitWidth, portraitHeight, landscapeWidth, landscapeHeight]
+            guard sizes.allSatisfy({ (16...2560).contains($0) }), portraitWidth * portraitHeight <= 4_194_304,
+                 landscapeWidth * landscapeHeight <= 4_194_304 else {
                 throw TailingError.protocolFailure("Erya 仪表尺寸异常")
             }
-            return .parameters(Parameters(width: w, height: h, encoding: u16(9), raw: b))
+            let parameters = Parameters(portraitWidth: portraitWidth, portraitHeight: portraitHeight,
+                                        landscapeWidth: landscapeWidth, landscapeHeight: landscapeHeight,
+                                        frameRate: Int(b[8]), bitrate: u16(9), raw: b)
+            return .parameters(parameters)
         }
         guard prefix == [0xaa, 0xbb] else { throw TailingError.protocolFailure("Erya 响应帧头不匹配（需要 OK 或 AA BB CC）") }
         let header = [UInt8](try read(10))

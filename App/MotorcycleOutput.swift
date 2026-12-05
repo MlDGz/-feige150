@@ -54,7 +54,10 @@ final class MotorcycleOutput {
 
         private var encodeWidth: Int
         private var encodeHeight: Int
-        private let erya: EryaConnection?
+        private var encodeBitrate: Int
+        private var outputFPS: Int
+        private var eryaH264 = false
+        private var erya: EryaConnection?
         private let eryaVideoPort: UInt16
         private let eryaControlPort: UInt16
         private let yunmo: YunmoConnection?
@@ -72,6 +75,8 @@ final class MotorcycleOutput {
         private var lastKeyframe = -Double.infinity
         private var lastCodecFailure = -Double.infinity
         private var realJPEGFrames = 0
+        private var realH264Frames = 0
+        private var placeholderPixelBuffer: CVPixelBuffer?
         private var status = ""
 
         init(queue: DispatchQueue, localAddress: String, targetAddress: String, device: UUID?,
@@ -83,6 +88,8 @@ final class MotorcycleOutput {
             self.profile = profile
             self.encodeWidth = profile.width
             self.encodeHeight = profile.height
+            self.encodeBitrate = profile.width * profile.height * 3
+            self.outputFPS = profile.fps
             self.localAddress = localAddress; self.targetAddress = targetAddress; self.device = device
             self.yunmo = profile.transport == .yunmo ? YunmoConnection(log: onLog) : nil
             self.thinker = profile.transport == .thinkerRide ? ThinkerRideConnection(profile: profile, log: onLog) : nil
@@ -104,36 +111,79 @@ final class MotorcycleOutput {
                     else { throw ConfigurationError(CWL("请先扫描并选择仪表蓝牙。")) }
                     guard active else { return }
                     encodeWidth = size.0; encodeHeight = size.1
-                    report("仪表已连接，等待 CarPlay 画面…")
                     var first = true
                     var nextFrame = ProcessInfo.processInfo.systemUptime
                     var placeholderJPEG: Data?
                     var nextPlaceholder = ProcessInfo.processInfo.systemUptime
+                    var nextHeartbeat = ProcessInfo.processInfo.systemUptime
+                    if let erya, let negotiated = erya.mediaParameters() {
+                        eryaH264 = !negotiated.isJPEG
+                        if eryaH264 {
+                            encodeBitrate = negotiated.bitrateBPS > 0 ? negotiated.bitrateBPS : 3_000_000
+                            outputFPS = max(1, negotiated.frameRate)
+                            try erya.sendWidthHeight(width: size.0, height: size.1)
+                            nextHeartbeat = ProcessInfo.processInfo.systemUptime + 2
+                            onLog("Erya 按仪表协商切换 H.264 · \(size.0)×\(size.1) · \(outputFPS) FPS · \(encodeBitrate / 1000) kbps")
+                        } else {
+                            outputFPS = 10
+                        }
+                    }
+                    nextFrame = ProcessInfo.processInfo.systemUptime + 1.0 / Double(outputFPS)
+                    report("仪表已连接，等待 CarPlay 画面…")
                     while active {
                         try erya?.checkHealth(); try yunmo?.checkHealth(); try thinker?.checkHealth(); try shouqu?.checkHealth()
+                        let now = ProcessInfo.processInfo.systemUptime
+                        if let erya, eryaH264, now >= nextHeartbeat {
+                            try erya.sendWidthHeight(width: encodeWidth, height: encodeHeight)
+                            nextHeartbeat = now + 2
+                        }
                         let ready = queue.sync { latest != nil }
                         if !ready {
-                            // CarPlay 从认证到出画要 3–8 秒，飞戈这类车机 3 秒收不到帧就主动断开，
-                            // 出画之前按 2 FPS 补发同尺寸占位帧保活（等 ACK 再发下一帧）。
+                            // CarPlay 从认证到出画要 3–8 秒，飞戈这类车机 3 秒收不到帧就主动断开。
+                            // 出画之前按 2 FPS 补发同尺寸、同编码的占位帧保活。
                             guard let erya else { Thread.sleep(forTimeInterval: 0.05); continue }
-                            let now = ProcessInfo.processInfo.systemUptime
                             guard now >= nextPlaceholder else { Thread.sleep(forTimeInterval: 0.05); continue }
                             nextPlaceholder = now + 0.5
-                            if placeholderJPEG == nil {
-                                placeholderJPEG = try Session.placeholderFrame(width: encodeWidth, height: encodeHeight)
-                            }
-                            if let placeholderJPEG {
+                            if eryaH264 {
+                                guard let data = try queue.sync({ try placeholderH264(at: now) }) else { continue }
                                 try erya.waitWritable()
-                                try erya.send(placeholderJPEG)
-                                onLog("已发送 CarPlay 占位帧保活 · \(encodeWidth)×\(encodeHeight) · \(placeholderJPEG.count) bytes")
-                                report("等待 CarPlay 画面 · 占位帧保活 · \(encodeWidth)×\(encodeHeight)")
+                                try erya.sendH264(data)
+                                onLog("已发送 CarPlay H.264 占位帧保活 · \(encodeWidth)×\(encodeHeight) · \(data.count) bytes")
+                                report("等待 CarPlay 画面 · H.264 占位帧保活 · \(encodeWidth)×\(encodeHeight)")
+                            } else {
+                                if placeholderJPEG == nil {
+                                    placeholderJPEG = try Session.placeholderFrame(width: encodeWidth, height: encodeHeight)
+                                }
+                                if let placeholderJPEG {
+                                    try erya.waitWritable()
+                                    try erya.send(placeholderJPEG)
+                                    onLog("已发送 CarPlay 占位帧保活 · \(encodeWidth)×\(encodeHeight) · \(placeholderJPEG.count) bytes")
+                                    report("等待 CarPlay 画面 · 占位帧保活 · \(encodeWidth)×\(encodeHeight)")
+                                }
                             }
                             continue
                         }
                         let remaining = nextFrame - ProcessInfo.processInfo.systemUptime
                         if remaining > 0 { Thread.sleep(forTimeInterval: min(remaining, 0.04)); continue }
-                        nextFrame = ProcessInfo.processInfo.systemUptime + 1.0 / Double(profile.fps)
+                        nextFrame = ProcessInfo.processInfo.systemUptime + 1.0 / Double(outputFPS)
                         guard active else { break }
+                        if let erya, eryaH264 {
+                            try erya.waitWritable()
+                            let result = queue.sync { () -> H264EncodedFrame? in
+                                guard active, let image = latest else { return nil }
+                                return encode(image, at: ProcessInfo.processInfo.systemUptime,
+                                              forceKeyframe: first || ProcessInfo.processInfo.systemUptime - lastKeyframe >= 1)
+                            }
+                            guard let result else { continue }
+                            try erya.sendH264(result.data)
+                            first = false
+                            realH264Frames += 1
+                            if realH264Frames == 1 || realH264Frames % 100 == 0 {
+                                onLog("飞戈已发送真实 CarPlay H.264 画面 frame=\(realH264Frames) bytes=\(result.data.count)")
+                            }
+                            report("正在投屏 · \(encodeWidth)×\(encodeHeight) · H.264 · \(outputFPS) FPS")
+                            continue
+                        }
                         if yunmo != nil || shouqu != nil || erya != nil {
                             try yunmo?.waitWritable(); try erya?.waitWritable()
                             var sentQuality: Double?
@@ -141,7 +191,7 @@ final class MotorcycleOutput {
                                 guard active, let image = latest else { return nil }
                                 let fitted = try fittedImage(image)
                                 if profile == .feige150 {
-                                    // 飞戈车机对大 JPEG 较敏感；按 48 KiB 软上限逐档降质量，68 KiB 硬上限兜底。
+                                    // 飞戈 JPEG 固件按 48 KiB 软上限逐档降质量，68 KiB 硬上限兜底。
                                     var fallback: Data?
                                     for quality in [0.6, 0.55, 0.5, 0.45, 0.42] {
                                         guard let data = compositor.jpegRepresentation(of: CIImage(cvPixelBuffer: fitted),
@@ -169,7 +219,7 @@ final class MotorcycleOutput {
                                     onLog("飞戈已发送真实 CarPlay JPEG 画面 frame=\(realJPEGFrames) bytes=\(jpeg.count) q=\(sentQuality.map { String(format: "%.2f", $0) } ?? "?")")
                                 }
                             }
-                            report("正在投屏 · \(encodeWidth)×\(encodeHeight) · JPEG · \(profile.fps) FPS")
+                            report("正在投屏 · \(encodeWidth)×\(encodeHeight) · JPEG · \(outputFPS) FPS")
                             continue
                         }
                         let result = queue.sync { () -> H264EncodedFrame? in
@@ -216,6 +266,23 @@ final class MotorcycleOutput {
                 throw TailingError.protocolFailure(CWL("无法生成占位帧"))
             }
             return data
+        }
+
+        private func placeholderH264(at now: Double) throws -> Data? {
+            if placeholderPixelBuffer == nil {
+                var buffer: CVPixelBuffer?
+                let status = CVPixelBufferCreate(kCFAllocatorDefault, encodeWidth, encodeHeight, kCVPixelFormatType_32BGRA,
+                                                 [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &buffer)
+                guard status == kCVReturnSuccess, let buffer else {
+                    throw TailingError.protocolFailure("无法分配 H.264 占位帧（\(status)）")
+                }
+                let bounds = CGRect(x: 0, y: 0, width: encodeWidth, height: encodeHeight)
+                compositor.render(CIImage(color: .black).cropped(to: bounds), to: buffer,
+                                  bounds: bounds, colorSpace: CGColorSpaceCreateDeviceRGB())
+                placeholderPixelBuffer = buffer
+            }
+            guard let buffer = placeholderPixelBuffer else { return nil }
+            return encode(buffer, at: now, forceKeyframe: true)?.data
         }
 
         private var active: Bool { lock.withLock { !cancelled } }
@@ -294,7 +361,7 @@ final class MotorcycleOutput {
                 if encoder == nil {
                     guard now - lastCodecFailure >= 0.5 else { return nil }
                     encoder = try H264Encoder(width: encodeWidth, height: encodeHeight,
-                                              fps: profile.fps, bitrate: profile.width * profile.height * 3) { [weak self] result in
+                                              fps: outputFPS, bitrate: encodeBitrate) { [weak self] result in
                         guard let self else { return }
                         self.lock.withLock { self.encoded = result }
                     }
@@ -368,6 +435,7 @@ final class MotorcycleOutput {
             encoder?.invalidate()
             encoder = nil
             latest = nil
+            placeholderPixelBuffer = nil
         }
     }
 }

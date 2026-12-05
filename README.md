@@ -1,10 +1,10 @@
 # CarWithin · 南方飞戈 150（Erya）
 
 > 本仓库 fork 自 [gcjer/CarWithin-wuyang](https://github.com/gcjer/CarWithin-wuyang)，其上游是 [xmz28/CarWithin](https://github.com/xmz28/CarWithin)。
-> 目标：把 iPhone 上的 CarPlay 投到**南方飞戈 150** 的安卓车机，走 Erya（与凯越 / 官方「南方智行」同源）JPEG 通道。
+> 目标：把 iPhone 上的 CarPlay 投到**南方飞戈 150** 的安卓车机，走 Erya（与凯越 / 官方「南方智行」同源）通道，按仪表协商自动选择 H.264 或 JPEG。
 >
 > - 包名：`com.dabaodejian.CarWithinFeige150`
-> - 当前版本：**1.2.13（构建 56）**
+> - 当前版本：**1.2.17（构建 60）**
 > - 车机：`192.168.1.1`；画面 `11111`、控制 `11113`、辅助 `11114`
 
 [English](README.en.md) · **简体中文**
@@ -19,7 +19,7 @@ CarWithin 在同一台 iPhone 上启动、显示和投送本机 CarPlay。装上
 |---|---|
 | 车机 | `192.168.1.1`（安卓，AP 模式） |
 | 协议 | Erya（官方「南方智行」内置 `com.eryanet.ite` SDK） |
-| 画面 | TCP `11111`，JPEG 420；先发 `AA BB CC 04` MIRROR_START，车机回 `OK` + 宽高 |
+| 画面 | TCP `11111`，按 OK 参数选择 H.264 / JPEG；飞戈返回 `bitRate=3000`，使用 H.264 |
 | 控制 | TCP `11113`，`EY` 开头的 JSON 帧 |
 | 辅助 | TCP `11114`（官方 ClientSocket 与 11111 同时使用；本分支只做端口自检，不参与投屏） |
 

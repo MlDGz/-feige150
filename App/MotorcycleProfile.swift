@@ -47,7 +47,7 @@ enum MotorcycleProfile: String, CaseIterable {
     var detail: String {
         switch transport {
         case .erya:
-            if self == .feige150 { return CWL("Erya · JPEG · 480×640 · TCP 11111 / 11113") }
+            if self == .feige150 { return CWL("Erya · H.264 · 480×640 · TCP 11111 / 11113") }
             return CWL("Erya · JPEG · 目标 10 FPS · 尺寸由仪表协商")
         case .shouqu: return CWL("480×208 · JPEG · 目标 5 FPS · 仪表逐帧拉取")
         case .easyConn: return CWL("EasyConn / PXC · H.264 · 尺寸由仪表协商")
