@@ -1,0 +1,2511 @@
+02:19:04  已从内置资源载入 MFi 身份，ECDSA 自检通过
+02:19:04  正在 iPhone/iPad 真机上运行
+02:22:32  已从内置资源载入 MFi 身份，ECDSA 自检通过
+02:22:32  正在 iPhone/iPad 真机上运行
+02:23:35  已从内置资源载入 MFi 身份，ECDSA 自检通过
+02:23:35  正在 iPhone/iPad 真机上运行
+02:23:38  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+02:23:38  后台保持准备：类别 AVAudioSessionCategorySoloAmbient，模式 AVAudioSessionModeDefault，选项 0，路由 Speaker
+02:23:38  后台保持已开启
+02:23:38  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+02:23:38  Erya control connected
+02:23:38  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+02:23:38  Erya video connected
+02:23:38  Erya start request 1; awaiting OK parameters
+02:23:38  请求 480×640 @ 30 FPS，H.264；音频已关闭
+02:23:38  Erya control event=funSwitch 
+02:23:38  Erya control message type=1
+02:23:38  原生 RTSP 监听器已在端口 7000 就绪
+02:23:38  正在通过 _tds-carkit._tcp. 发布 CarWithin
+02:23:38  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+02:23:38  已创建本机配件端点（传输类型 2），正在建立 iAP2
+02:23:38  Erya control message received (content omitted)
+02:23:38  本机 iOS 服务已响应 iAP2 在线探测
+02:23:38  本机 iAP2 链路已连接，正在等待配件认证
+02:23:38  收到 iAP2 消息 0xAA00
+02:23:38  发送 iAP2 消息 0xAA01
+02:23:38  收到 iAP2 消息 0xAA02
+02:23:38  发送 iAP2 消息 0xAA03
+02:23:38  收到 iAP2 消息 0xAA05
+02:23:38  iOS 已接受配件认证
+02:23:38  收到 iAP2 消息 0x1D00
+02:23:38  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+02:23:38  发送 iAP2 消息 0x1D01
+02:23:38  收到 iAP2 消息 0x1D02
+02:23:38  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+02:23:38  收到 iAP2 消息 0x5702
+02:23:38  发送 iAP2 消息 0x5703
+02:23:38  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+02:23:38  收到 iAP2 消息 0x4E0D
+02:23:38  iOS 无线 CarPlay 状态：已启用
+02:23:39  Erya start request 2; awaiting OK parameters
+02:23:39  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+02:23:39  Erya start request 3; awaiting OK parameters
+02:23:39  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:23:39  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:23:39  Erya negotiated 480×640 30 FPS bitrate=3000 mode=H.264; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+02:23:39  Erya 按仪表协商切换 H.264 · 480×640 · 30 FPS · 3000 kbps
+02:23:39  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:23:40  Erya H.264 sent frame=1 bytes=974 index=1
+02:23:40  已发送 CarPlay H.264 占位帧保活 · 480×640 · 974 bytes
+02:23:40  收到 iAP2 消息 0x4E0E
+02:23:40  iOS 设备传输标识：08:c7:b5:15:36:e6
+02:23:40  收到 iAP2 消息 0x4300
+02:23:40  CarPlay 可用传输 0：1
+02:23:40  CarPlay 可用传输 1：1
+02:23:40  CarPlay 可用传输 2：0
+02:23:40  开始 7000 本机自连测试：192.168.1.2:7000
+02:23:40  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4=AirPlay 公钥（64 字节）
+02:23:40  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+02:23:40  发送 iAP2 消息 0x4301
+02:23:40  7000 本机自连测试：成功，监听端口可达
+02:23:40  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+02:23:40  控制 TCP 已接受，等待 RTSP 数据
+02:23:40  控制 TCP 已接受，等待 RTSP 数据
+02:23:40  收到控制连接
+02:23:40  CarPlay 控制连接已建立，正在协商会话
+02:23:40  POST /pair-setup [6 字节]
+02:23:40  Pair-Setup 状态 1，方法 0
+02:23:40  POST /pair-setup [457 字节]
+02:23:40  Pair-Setup 状态 3，方法 缺失
+02:23:40  已发送 CarPlay H.264 占位帧保活 · 480×640 · 940 bytes
+02:23:40  POST /pair-setup [159 字节]
+02:23:40  Pair-Setup 状态 5，方法 缺失
+02:23:40  Pair-Setup 已完成，已保存通过验证的控制端
+02:23:40  POST /pair-verify [37 字节]
+02:23:40  POST /pair-verify [125 字节]
+02:23:40  Pair-Verify 已通过，已启用加密控制
+02:23:40  POST /auth-setup [33 字节]
+02:23:40  已生成 MFiSAP 响应，正在等待 iPhone 接受
+02:23:40  SETUP rtsp://192.168.1.2/17652156823431300079 [522 字节]
+02:23:40  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+02:23:40  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+02:23:40  事件/时钟同步监听器已就绪：49458/63027
+02:23:40  加密事件通道已连接
+02:23:40  已通知 iPhone 切换为夜间外观
+02:23:40  GET /info [0 字节]
+02:23:40  RECORD rtsp://192.168.1.2/17652156823431300079 [0 字节]
+02:23:40  已接受 CarPlay RECORD，正在等待视频
+02:23:40  POST /command [287 字节]
+02:23:40  CarPlay 命令：modesChanged；字段：params, type
+02:23:40  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:23:40  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:23:40  POST /command [115 字节]
+02:23:40  CarPlay 命令：disableBluetooth；字段：params, type
+02:23:40  已发送 CarPlay H.264 占位帧保活 · 480×640 · 937 bytes
+02:23:41  POST /command [287 字节]
+02:23:41  CarPlay 命令：modesChanged；字段：params, type
+02:23:41  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:23:41  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:23:41  SETUP rtsp://192.168.1.2/17652156823431300079 [167 字节]
+02:23:41  SETUP 字段：streams
+02:23:41  已请求媒体流 110，音频格式 无
+02:23:41  视频监听器已在端口 49460 就绪
+02:23:41  视频 TCP 通道已连接
+02:23:41  已解码 H.264 访问单元 1（32 字节）
+02:23:41  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+02:23:41  本机显示层使用 H.264
+02:23:41  视频已送入本机显示层
+02:23:41  已解码 H.264 访问单元 2（102 字节）
+02:23:41  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，102 bytes
+02:23:41  浏览器视频格式：avc1.64001E（H.264）
+02:23:41  浏览器输出收到视频：总计 1，关键帧 1，H.264，102 bytes
+02:23:41  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，48 bytes
+02:23:41  浏览器输出收到视频：总计 2，关键帧 1，H.264，48 bytes
+02:23:41  飞戈已发送真实 CarPlay H.264 画面 frame=1 bytes=938
+02:23:41  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，118 bytes
+02:23:41  浏览器输出收到视频：总计 3，关键帧 1，H.264，118 bytes
+02:23:41  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，375 bytes
+02:23:41  浏览器输出收到视频：总计 4，关键帧 1，H.264，375 bytes
+02:23:41  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，681 bytes
+02:23:41  浏览器输出收到视频：总计 5，关键帧 1，H.264，681 bytes
+02:23:41  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，1557 bytes
+02:23:41  浏览器输出收到视频：总计 6，关键帧 1，H.264，1557 bytes
+02:23:41  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，3190 bytes
+02:23:41  浏览器输出收到视频：总计 7，关键帧 1，H.264，3190 bytes
+02:23:41  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，5926 bytes
+02:23:41  浏览器输出收到视频：总计 8，关键帧 1，H.264，5926 bytes
+02:23:41  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，11636 bytes
+02:23:41  浏览器输出收到视频：总计 9，关键帧 1，H.264，11636 bytes
+02:23:41  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，19328 bytes
+02:23:41  浏览器输出收到视频：总计 10，关键帧 1，H.264，19328 bytes
+02:23:41  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，25023 bytes
+02:23:41  浏览器输出收到视频：总计 11，关键帧 1，H.264，25023 bytes
+02:23:41  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，32379 bytes
+02:23:41  浏览器输出收到视频：总计 12，关键帧 1，H.264，32379 bytes
+02:23:41  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，33798 bytes
+02:23:41  浏览器输出收到视频：总计 13，关键帧 1，H.264，33798 bytes
+02:23:41  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，27414 bytes
+02:23:41  浏览器输出收到视频：总计 14，关键帧 1，H.264，27414 bytes
+02:23:41  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，24970 bytes
+02:23:41  浏览器输出收到视频：总计 15，关键帧 1，H.264，24970 bytes
+02:23:41  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，25717 bytes
+02:23:41  浏览器输出收到视频：总计 16，关键帧 1，H.264，25717 bytes
+02:23:41  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，26687 bytes
+02:23:41  浏览器输出收到视频：总计 17，关键帧 1，H.264，26687 bytes
+02:23:41  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，22395 bytes
+02:23:41  浏览器输出收到视频：总计 18，关键帧 1，H.264，22395 bytes
+02:23:41  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，24654 bytes
+02:23:41  浏览器输出收到视频：总计 19，关键帧 1，H.264，24654 bytes
+02:23:41  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，23774 bytes
+02:23:41  浏览器输出收到视频：总计 20，关键帧 1，H.264，23774 bytes
+02:23:41  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，23802 bytes
+02:23:41  浏览器输出收到视频：总计 21，关键帧 1，H.264，23802 bytes
+02:23:42  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，23082 bytes
+02:23:42  浏览器输出收到视频：总计 22，关键帧 1，H.264，23082 bytes
+02:23:42  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，25691 bytes
+02:23:42  浏览器输出收到视频：总计 23，关键帧 1，H.264，25691 bytes
+02:23:42  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，21645 bytes
+02:23:42  浏览器输出收到视频：总计 24，关键帧 1，H.264，21645 bytes
+02:23:42  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，22768 bytes
+02:23:42  浏览器输出收到视频：总计 25，关键帧 1，H.264，22768 bytes
+02:23:42  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，19582 bytes
+02:23:42  浏览器输出收到视频：总计 26，关键帧 1，H.264，19582 bytes
+02:23:42  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，22842 bytes
+02:23:42  浏览器输出收到视频：总计 27，关键帧 1，H.264，22842 bytes
+02:23:42  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，15922 bytes
+02:23:42  浏览器输出收到视频：总计 28，关键帧 1，H.264，15922 bytes
+02:23:42  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，19116 bytes
+02:23:42  浏览器输出收到视频：总计 29，关键帧 1，H.264，19116 bytes
+02:23:42  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，16924 bytes
+02:23:42  浏览器输出收到视频：总计 30，关键帧 1，H.264，16924 bytes
+02:23:42  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，20183 bytes
+02:23:42  浏览器输出收到视频：总计 31，关键帧 1，H.264，20183 bytes
+02:23:42  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，17647 bytes
+02:23:42  浏览器输出收到视频：总计 32，关键帧 1，H.264，17647 bytes
+02:23:42  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，17923 bytes
+02:23:42  浏览器输出收到视频：总计 33，关键帧 1，H.264，17923 bytes
+02:23:42  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，14653 bytes
+02:23:42  浏览器输出收到视频：总计 34，关键帧 1，H.264，14653 bytes
+02:23:42  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，11565 bytes
+02:23:42  浏览器输出收到视频：总计 35，关键帧 1，H.264，11565 bytes
+02:23:42  POST /feedback [0 字节]
+02:23:42  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，8773 bytes
+02:23:42  浏览器输出收到视频：总计 36，关键帧 1，H.264，8773 bytes
+02:23:42  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，4370 bytes
+02:23:42  浏览器输出收到视频：总计 37，关键帧 1，H.264，4370 bytes
+02:23:42  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，7088 bytes
+02:23:42  浏览器输出收到视频：总计 38，关键帧 1，H.264，7088 bytes
+02:23:42  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，8460 bytes
+02:23:42  浏览器输出收到视频：总计 39，关键帧 1，H.264，8460 bytes
+02:23:42  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，11918 bytes
+02:23:42  浏览器输出收到视频：总计 40，关键帧 1，H.264，11918 bytes
+02:23:42  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，4427 bytes
+02:23:42  浏览器输出收到视频：总计 41，关键帧 1，H.264，4427 bytes
+02:23:42  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，4085 bytes
+02:23:42  浏览器输出收到视频：总计 42，关键帧 1，H.264，4085 bytes
+02:23:42  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3612 bytes
+02:23:42  浏览器输出收到视频：总计 43，关键帧 1，H.264，3612 bytes
+02:23:42  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3485 bytes
+02:23:42  浏览器输出收到视频：总计 44，关键帧 1，H.264，3485 bytes
+02:23:42  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3453 bytes
+02:23:42  浏览器输出收到视频：总计 45，关键帧 1，H.264，3453 bytes
+02:23:44  POST /feedback [0 字节]
+02:23:44  Erya H.264 sent frame=100 bytes=509 index=100
+02:23:44  飞戈已发送真实 CarPlay H.264 画面 frame=100 bytes=509
+02:23:46  POST /feedback [0 字节]
+02:23:48  POST /feedback [0 字节]
+02:23:48  Erya H.264 sent frame=200 bytes=509 index=200
+02:23:48  飞戈已发送真实 CarPlay H.264 画面 frame=200 bytes=509
+02:23:50  POST /feedback [0 字节]
+02:23:51  POST /command [287 字节]
+02:23:51  CarPlay 命令：modesChanged；字段：params, type
+02:23:51  CarPlay 资源：resourceID=2, entity=1, permanentEntity=2
+02:23:51  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:23:51  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，3469 bytes
+02:23:51  浏览器输出收到视频：总计 46，关键帧 1，H.264，3469 bytes
+02:23:51  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，3455 bytes
+02:23:51  浏览器输出收到视频：总计 47，关键帧 1，H.264，3455 bytes
+02:23:51  POST /command [287 字节]
+02:23:51  CarPlay 命令：modesChanged；字段：params, type
+02:23:51  CarPlay 资源：resourceID=2, entity=1, permanentEntity=2
+02:23:51  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:23:51  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，3467 bytes
+02:23:51  浏览器输出收到视频：总计 48，关键帧 1，H.264，3467 bytes
+02:23:51  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，3957 bytes
+02:23:51  浏览器输出收到视频：总计 49，关键帧 1，H.264，3957 bytes
+02:23:51  CarPlay 媒体帧：总计 51，关键帧 1，编码 H.264，4007 bytes
+02:23:51  浏览器输出收到视频：总计 50，关键帧 1，H.264，4007 bytes
+02:23:51  系统画中画已开启
+02:23:51  App 已进入后台，CarPlay 继续运行
+02:23:51  CarPlay 媒体帧：总计 52，关键帧 1，编码 H.264，4108 bytes
+02:23:51  浏览器输出收到视频：总计 51，关键帧 1，H.264，4108 bytes
+02:23:51  CarPlay 媒体帧：总计 53，关键帧 1，编码 H.264，4204 bytes
+02:23:51  浏览器输出收到视频：总计 52，关键帧 1，H.264，4204 bytes
+02:23:51  CarPlay 媒体帧：总计 54，关键帧 1，编码 H.264，4218 bytes
+02:23:51  浏览器输出收到视频：总计 53，关键帧 1，H.264，4218 bytes
+02:23:51  CarPlay 媒体帧：总计 55，关键帧 1，编码 H.264，4174 bytes
+02:23:51  浏览器输出收到视频：总计 54，关键帧 1，H.264，4174 bytes
+02:23:51  CarPlay 媒体帧：总计 56，关键帧 1，编码 H.264，4080 bytes
+02:23:51  浏览器输出收到视频：总计 55，关键帧 1，H.264，4080 bytes
+02:23:51  CarPlay 媒体帧：总计 57，关键帧 1，编码 H.264，3523 bytes
+02:23:51  浏览器输出收到视频：总计 56，关键帧 1，H.264，3523 bytes
+02:23:51  CarPlay 媒体帧：总计 58，关键帧 1，编码 H.264，3470 bytes
+02:23:51  浏览器输出收到视频：总计 57，关键帧 1，H.264，3470 bytes
+02:23:51  CarPlay 媒体帧：总计 59，关键帧 1，编码 H.264，3474 bytes
+02:23:51  浏览器输出收到视频：总计 58，关键帧 1，H.264，3474 bytes
+02:23:51  南方飞戈 150编码恢复：提交 H.264 帧失败（-12903）
+02:23:51  已请求关键帧（摩托车仪表解码恢复）
+02:23:51  CarPlay 媒体帧：总计 60，关键帧 1，编码 H.264，32 bytes
+02:23:52  CarPlay 媒体帧：总计 61，关键帧 1，编码 H.264，32 bytes
+02:23:52  关键帧已到达（69 ms，1 次请求）
+02:23:52  POST /feedback [0 字节]
+02:23:52  Erya H.264 sent frame=300 bytes=621 index=300
+02:23:52  飞戈已发送真实 CarPlay H.264 画面 frame=300 bytes=481
+02:23:53  已请求关键帧（摩托车仪表解码恢复）
+02:23:53  关键帧已到达（1066 ms，1 次请求）
+02:23:54  POST /feedback [0 字节]
+02:23:56  Erya H.264 sent frame=400 bytes=1157 index=400
+02:23:56  POST /command [287 字节]
+02:23:56  CarPlay 命令：modesChanged；字段：params, type
+02:23:56  CarPlay 资源：resourceID=2, entity=1, permanentEntity=2
+02:23:56  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:23:56  POST /command [287 字节]
+02:23:56  CarPlay 命令：modesChanged；字段：params, type
+02:23:56  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:23:56  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:23:56  飞戈已发送真实 CarPlay H.264 画面 frame=400 bytes=764
+02:23:56  POST /feedback [0 字节]
+02:23:58  POST /feedback [0 字节]
+02:23:58  POST /command [287 字节]
+02:23:58  CarPlay 命令：modesChanged；字段：params, type
+02:23:58  CarPlay 资源：resourceID=2, entity=1, permanentEntity=2
+02:23:58  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:23:58  POST /command [287 字节]
+02:23:58  CarPlay 命令：modesChanged；字段：params, type
+02:23:58  CarPlay 资源：resourceID=2, entity=1, permanentEntity=2
+02:23:58  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:24:00  Erya H.264 sent frame=500 bytes=490 index=500
+02:24:00  飞戈已发送真实 CarPlay H.264 画面 frame=500 bytes=489
+02:24:00  POST /feedback [0 字节]
+02:24:01  视频渲染器将在下一个关键帧恢复：系统要求恢复视频解码
+02:24:01  已请求关键帧（系统要求恢复视频解码）
+02:24:02  关键帧已到达（89 ms，1 次请求）
+02:24:02  POST /feedback [0 字节]
+02:24:03  Erya H.264 sent frame=600 bytes=508 index=600
+02:24:03  飞戈已发送真实 CarPlay H.264 画面 frame=600 bytes=508
+02:24:04  POST /feedback [0 字节]
+02:24:06  POST /feedback [0 字节]
+02:24:07  Erya H.264 sent frame=700 bytes=508 index=700
+02:24:07  飞戈已发送真实 CarPlay H.264 画面 frame=700 bytes=508
+02:24:08  POST /feedback [0 字节]
+02:24:10  POST /feedback [0 字节]
+02:24:11  Erya H.264 sent frame=800 bytes=485 index=800
+02:24:11  飞戈已发送真实 CarPlay H.264 画面 frame=800 bytes=485
+02:24:11  POST /command [287 字节]
+02:24:11  CarPlay 命令：modesChanged；字段：params, type
+02:24:11  CarPlay 资源：resourceID=2, entity=1, permanentEntity=2
+02:24:11  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:24:11  POST /command [287 字节]
+02:24:11  CarPlay 命令：modesChanged；字段：params, type
+02:24:11  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:24:11  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:24:12  POST /feedback [0 字节]
+02:24:14  POST /feedback [0 字节]
+02:24:14  Erya H.264 sent frame=900 bytes=483 index=900
+02:24:15  飞戈已发送真实 CarPlay H.264 画面 frame=900 bytes=707
+02:24:15  系统画中画已关闭
+02:24:16  POST /feedback [0 字节]
+02:24:18  Erya H.264 sent frame=1000 bytes=483 index=1000
+02:24:18  POST /feedback [0 字节]
+02:24:18  飞戈已发送真实 CarPlay H.264 画面 frame=1000 bytes=483
+02:24:20  POST /feedback [0 字节]
+02:24:22  Erya H.264 sent frame=1100 bytes=479 index=1100
+02:24:22  飞戈已发送真实 CarPlay H.264 画面 frame=1100 bytes=479
+02:24:22  POST /feedback [0 字节]
+02:24:24  POST /feedback [0 字节]
+02:24:26  Erya H.264 sent frame=1200 bytes=479 index=1200
+02:24:26  飞戈已发送真实 CarPlay H.264 画面 frame=1200 bytes=479
+02:24:26  POST /feedback [0 字节]
+02:24:28  POST /feedback [0 字节]
+02:24:29  Erya H.264 sent frame=1300 bytes=479 index=1300
+02:24:29  飞戈已发送真实 CarPlay H.264 画面 frame=1300 bytes=479
+02:24:30  POST /feedback [0 字节]
+02:24:32  POST /feedback [0 字节]
+02:24:33  Erya H.264 sent frame=1400 bytes=1740 index=1400
+02:24:33  飞戈已发送真实 CarPlay H.264 画面 frame=1400 bytes=479
+02:24:34  后台保持已关闭
+02:24:34  CarPlay 接收已停止
+02:24:49  图标大小已设为 较小（250 mm），重启投屏后生效
+02:24:50  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+02:24:50  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+02:24:51  后台保持已开启
+02:24:51  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+02:24:51  请求 480×640 @ 30 FPS，H.264；音频已关闭
+02:24:51  原生 RTSP 监听器已在端口 7000 就绪
+02:24:51  正在通过 _tds-carkit._tcp. 发布 CarWithin
+02:24:51  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+02:24:51  已创建本机配件端点（传输类型 2），正在建立 iAP2
+02:24:51  Erya control connected
+02:24:51  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+02:24:51  Erya video connected
+02:24:51  Erya start request 1; awaiting OK parameters
+02:24:51  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:24:51  Erya negotiated 480×640 30 FPS bitrate=3000 mode=H.264; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+02:24:51  Erya 按仪表协商切换 H.264 · 480×640 · 30 FPS · 3000 kbps
+02:24:51  Erya control event=funSwitch 
+02:24:51  Erya control message type=1
+02:24:51  Erya control message received (content omitted)
+02:24:51  本机 iOS 服务已响应 iAP2 在线探测
+02:24:51  Erya H.264 sent frame=1 bytes=974 index=1
+02:24:51  已发送 CarPlay H.264 占位帧保活 · 480×640 · 974 bytes
+02:24:51  本机 iAP2 链路已连接，正在等待配件认证
+02:24:51  收到 iAP2 消息 0xAA00
+02:24:51  发送 iAP2 消息 0xAA01
+02:24:51  收到 iAP2 消息 0xAA02
+02:24:51  发送 iAP2 消息 0xAA03
+02:24:51  收到 iAP2 消息 0xAA05
+02:24:51  iOS 已接受配件认证
+02:24:51  收到 iAP2 消息 0x1D00
+02:24:51  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+02:24:51  发送 iAP2 消息 0x1D01
+02:24:51  收到 iAP2 消息 0x1D02
+02:24:51  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+02:24:51  收到 iAP2 消息 0x5702
+02:24:51  发送 iAP2 消息 0x5703
+02:24:51  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+02:24:51  收到 iAP2 消息 0x4E0D
+02:24:51  iOS 无线 CarPlay 状态：已启用
+02:24:51  收到 iAP2 消息 0x4E0E
+02:24:51  iOS 设备传输标识：08:c7:b5:15:36:e6
+02:24:51  收到 iAP2 消息 0x4300
+02:24:51  CarPlay 可用传输 0：1
+02:24:51  CarPlay 可用传输 1：1
+02:24:51  CarPlay 可用传输 2：0
+02:24:51  开始 7000 本机自连测试：192.168.1.2:7000
+02:24:51  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4=AirPlay 公钥（64 字节）
+02:24:51  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+02:24:51  发送 iAP2 消息 0x4301
+02:24:51  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+02:24:51  7000 本机自连测试：成功，监听端口可达
+02:24:51  控制 TCP 已接受，等待 RTSP 数据
+02:24:51  控制 TCP 已接受，等待 RTSP 数据
+02:24:51  收到控制连接
+02:24:51  CarPlay 控制连接已建立，正在协商会话
+02:24:51  POST /pair-setup [6 字节]
+02:24:51  Pair-Setup 状态 1，方法 0
+02:24:51  POST /pair-setup [457 字节]
+02:24:51  Pair-Setup 状态 3，方法 缺失
+02:24:51  POST /pair-setup [159 字节]
+02:24:51  Pair-Setup 状态 5，方法 缺失
+02:24:51  Pair-Setup 已完成，已保存通过验证的控制端
+02:24:51  POST /pair-verify [37 字节]
+02:24:51  POST /pair-verify [125 字节]
+02:24:51  Pair-Verify 已通过，已启用加密控制
+02:24:51  POST /auth-setup [33 字节]
+02:24:51  已生成 MFiSAP 响应，正在等待 iPhone 接受
+02:24:51  SETUP rtsp://192.168.1.2/6477763588075964266 [522 字节]
+02:24:51  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+02:24:51  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+02:24:51  事件/时钟同步监听器已就绪：49518/54493
+02:24:51  加密事件通道已连接
+02:24:51  已通知 iPhone 切换为夜间外观
+02:24:51  GET /info [0 字节]
+02:24:51  RECORD rtsp://192.168.1.2/6477763588075964266 [0 字节]
+02:24:51  已接受 CarPlay RECORD，正在等待视频
+02:24:51  POST /command [287 字节]
+02:24:51  CarPlay 命令：modesChanged；字段：params, type
+02:24:51  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:24:51  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:24:51  POST /command [115 字节]
+02:24:51  CarPlay 命令：disableBluetooth；字段：params, type
+02:24:51  已发送 CarPlay H.264 占位帧保活 · 480×640 · 940 bytes
+02:24:51  POST /command [287 字节]
+02:24:51  CarPlay 命令：modesChanged；字段：params, type
+02:24:51  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:24:51  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:24:51  SETUP rtsp://192.168.1.2/6477763588075964266 [167 字节]
+02:24:51  SETUP 字段：streams
+02:24:51  已请求媒体流 110，音频格式 无
+02:24:51  视频监听器已在端口 49520 就绪
+02:24:51  视频 TCP 通道已连接
+02:24:51  已解码 H.264 访问单元 1（32 字节）
+02:24:51  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+02:24:51  本机显示层使用 H.264
+02:24:51  视频已送入本机显示层
+02:24:51  已解码 H.264 访问单元 2（104 字节）
+02:24:51  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，104 bytes
+02:24:51  浏览器视频格式：avc1.64001E（H.264）
+02:24:51  飞戈已发送真实 CarPlay H.264 画面 frame=1 bytes=943
+02:24:51  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，51 bytes
+02:24:51  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，2787 bytes
+02:24:51  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，859 bytes
+02:24:51  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+02:24:51  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，741 bytes
+02:24:51  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，1290 bytes
+02:24:51  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，2899 bytes
+02:24:51  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，7202 bytes
+02:24:51  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，9603 bytes
+02:24:51  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，16201 bytes
+02:24:51  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，19069 bytes
+02:24:52  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，19803 bytes
+02:24:52  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，24637 bytes
+02:24:52  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，25498 bytes
+02:24:52  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，29977 bytes
+02:24:52  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，25489 bytes
+02:24:52  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，23310 bytes
+02:24:52  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，22664 bytes
+02:24:52  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，23127 bytes
+02:24:52  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，24181 bytes
+02:24:52  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，22687 bytes
+02:24:52  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，24135 bytes
+02:24:52  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，22751 bytes
+02:24:52  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，18703 bytes
+02:24:52  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，20543 bytes
+02:24:52  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，21319 bytes
+02:24:52  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，15277 bytes
+02:24:52  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，23957 bytes
+02:24:52  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，18233 bytes
+02:24:52  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，17401 bytes
+02:24:52  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，16128 bytes
+02:24:52  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，17582 bytes
+02:24:52  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，12035 bytes
+02:24:52  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，9512 bytes
+02:24:52  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，4748 bytes
+02:24:52  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，6539 bytes
+02:24:52  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，8350 bytes
+02:24:52  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，11954 bytes
+02:24:52  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，4406 bytes
+02:24:52  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，4098 bytes
+02:24:53  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3646 bytes
+02:24:53  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3537 bytes
+02:24:53  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3502 bytes
+02:24:53  POST /feedback [0 字节]
+02:24:53  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3481 bytes
+02:24:53  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3484 bytes
+02:24:53  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，3470 bytes
+02:24:53  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，3485 bytes
+02:24:55  Erya H.264 sent frame=100 bytes=485 index=100
+02:24:55  飞戈已发送真实 CarPlay H.264 画面 frame=100 bytes=485
+02:24:55  POST /feedback [0 字节]
+02:24:57  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，4314 bytes
+02:24:57  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，14347 bytes
+02:24:57  CarPlay 媒体帧：总计 51，关键帧 1，编码 H.264，11862 bytes
+02:24:57  CarPlay 媒体帧：总计 52，关键帧 1，编码 H.264，17453 bytes
+02:24:57  CarPlay 媒体帧：总计 53，关键帧 1，编码 H.264，9236 bytes
+02:24:57  POST /feedback [0 字节]
+02:24:57  CarPlay 媒体帧：总计 54，关键帧 1，编码 H.264，33890 bytes
+02:24:57  CarPlay 媒体帧：总计 55，关键帧 1，编码 H.264，19987 bytes
+02:24:57  CarPlay 媒体帧：总计 56，关键帧 1，编码 H.264，21152 bytes
+02:24:57  CarPlay 媒体帧：总计 57，关键帧 1，编码 H.264，24256 bytes
+02:24:57  CarPlay 媒体帧：总计 58，关键帧 1，编码 H.264，20361 bytes
+02:24:57  CarPlay 媒体帧：总计 59，关键帧 1，编码 H.264，20081 bytes
+02:24:57  CarPlay 媒体帧：总计 60，关键帧 1，编码 H.264，9282 bytes
+02:24:57  CarPlay 媒体帧：总计 61，关键帧 1，编码 H.264，15412 bytes
+02:24:57  CarPlay 媒体帧：总计 62，关键帧 1，编码 H.264，5958 bytes
+02:24:57  CarPlay 媒体帧：总计 63，关键帧 1，编码 H.264，4866 bytes
+02:24:57  CarPlay 媒体帧：总计 64，关键帧 1，编码 H.264，4516 bytes
+02:24:58  CarPlay 媒体帧：总计 65，关键帧 1，编码 H.264，2163 bytes
+02:24:58  CarPlay 媒体帧：总计 66，关键帧 1，编码 H.264，1736 bytes
+02:24:58  CarPlay 媒体帧：总计 67，关键帧 1，编码 H.264，3528 bytes
+02:24:58  CarPlay 媒体帧：总计 68，关键帧 1，编码 H.264，5876 bytes
+02:24:58  CarPlay 媒体帧：总计 69，关键帧 1，编码 H.264，6919 bytes
+02:24:58  CarPlay 媒体帧：总计 70，关键帧 1，编码 H.264，14522 bytes
+02:24:58  CarPlay 媒体帧：总计 71，关键帧 1，编码 H.264，18281 bytes
+02:24:58  CarPlay 媒体帧：总计 72，关键帧 1，编码 H.264，23986 bytes
+02:24:58  CarPlay 媒体帧：总计 73，关键帧 1，编码 H.264，24872 bytes
+02:24:58  CarPlay 媒体帧：总计 74，关键帧 1，编码 H.264，21665 bytes
+02:24:58  CarPlay 媒体帧：总计 75，关键帧 1，编码 H.264，18545 bytes
+02:24:59  Erya H.264 sent frame=200 bytes=11364 index=200
+02:24:59  CarPlay 媒体帧：总计 76，关键帧 1，编码 H.264，19148 bytes
+02:24:59  CarPlay 媒体帧：总计 77，关键帧 1，编码 H.264，17347 bytes
+02:24:59  飞戈已发送真实 CarPlay H.264 画面 frame=200 bytes=10604
+02:24:59  CarPlay 媒体帧：总计 78，关键帧 1，编码 H.264，15899 bytes
+02:24:59  CarPlay 媒体帧：总计 79，关键帧 1，编码 H.264，14695 bytes
+02:24:59  CarPlay 媒体帧：总计 80，关键帧 1，编码 H.264，13635 bytes
+02:24:59  CarPlay 媒体帧：总计 81，关键帧 1，编码 H.264，17569 bytes
+02:24:59  POST /command [287 字节]
+02:24:59  CarPlay 命令：modesChanged；字段：params, type
+02:24:59  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:24:59  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:24:59  CarPlay 媒体帧：总计 82，关键帧 1，编码 H.264，3765 bytes
+02:24:59  CarPlay 媒体帧：总计 83，关键帧 1，编码 H.264，2604 bytes
+02:24:59  CarPlay 媒体帧：总计 84，关键帧 1，编码 H.264，2164 bytes
+02:24:59  CarPlay 媒体帧：总计 85，关键帧 1，编码 H.264，1988 bytes
+02:24:59  CarPlay 媒体帧：总计 86，关键帧 1，编码 H.264，1951 bytes
+02:24:59  CarPlay 媒体帧：总计 87，关键帧 1，编码 H.264，1935 bytes
+02:24:59  CarPlay 媒体帧：总计 88，关键帧 1，编码 H.264，1922 bytes
+02:24:59  CarPlay 媒体帧：总计 89，关键帧 1，编码 H.264，1918 bytes
+02:24:59  CarPlay 媒体帧：总计 90，关键帧 1，编码 H.264，1925 bytes
+02:24:59  CarPlay 媒体帧：总计 91，关键帧 1，编码 H.264，1920 bytes
+02:24:59  POST /feedback [0 字节]
+02:24:59  CarPlay 媒体帧：总计 92，关键帧 1，编码 H.264，1922 bytes
+02:24:59  CarPlay 媒体帧：总计 93，关键帧 1，编码 H.264，1918 bytes
+02:24:59  CarPlay 媒体帧：总计 94，关键帧 1，编码 H.264，1922 bytes
+02:24:59  CarPlay 媒体帧：总计 95，关键帧 1，编码 H.264，1918 bytes
+02:24:59  CarPlay 媒体帧：总计 96，关键帧 1，编码 H.264，1922 bytes
+02:24:59  CarPlay 媒体帧：总计 97，关键帧 1，编码 H.264，1918 bytes
+02:24:59  CarPlay 媒体帧：总计 98，关键帧 1，编码 H.264，1922 bytes
+02:24:59  CarPlay 媒体帧：总计 99，关键帧 1，编码 H.264，1918 bytes
+02:24:59  CarPlay 媒体帧：总计 100，关键帧 1，编码 H.264，1922 bytes
+02:24:59  CarPlay 媒体帧：总计 101，关键帧 1，编码 H.264，1920 bytes
+02:24:59  CarPlay 媒体帧：总计 102，关键帧 1，编码 H.264，1923 bytes
+02:24:59  CarPlay 媒体帧：总计 103，关键帧 1，编码 H.264，1918 bytes
+02:24:59  CarPlay 媒体帧：总计 104，关键帧 1，编码 H.264，3896 bytes
+02:24:59  CarPlay 媒体帧：总计 105，关键帧 1，编码 H.264，1743 bytes
+02:25:00  CarPlay 媒体帧：总计 106，关键帧 1，编码 H.264，1652 bytes
+02:25:00  CarPlay 媒体帧：总计 107，关键帧 1，编码 H.264，1606 bytes
+02:25:00  CarPlay 媒体帧：总计 108，关键帧 1，编码 H.264，1603 bytes
+02:25:00  CarPlay 媒体帧：总计 109，关键帧 1，编码 H.264，1591 bytes
+02:25:00  CarPlay 媒体帧：总计 110，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 111，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 112，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 113，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 114，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 115，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 116，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 117，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 118，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 119，关键帧 1，编码 H.264，1591 bytes
+02:25:00  CarPlay 媒体帧：总计 120，关键帧 1，编码 H.264，1594 bytes
+02:25:00  CarPlay 媒体帧：总计 121，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 122，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 123，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 124，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 125，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 126，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 127，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 128，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 129，关键帧 1，编码 H.264，1592 bytes
+02:25:00  CarPlay 媒体帧：总计 130，关键帧 1，编码 H.264，1595 bytes
+02:25:00  CarPlay 媒体帧：总计 131，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 132，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 133，关键帧 1，编码 H.264，1589 bytes
+02:25:00  CarPlay 媒体帧：总计 134，关键帧 1，编码 H.264，1593 bytes
+02:25:00  CarPlay 媒体帧：总计 135，关键帧 1，编码 H.264，1589 bytes
+02:25:01  CarPlay 媒体帧：总计 136，关键帧 1，编码 H.264，1593 bytes
+02:25:01  CarPlay 媒体帧：总计 137，关键帧 1，编码 H.264，1589 bytes
+02:25:01  CarPlay 媒体帧：总计 138，关键帧 1，编码 H.264，1595 bytes
+02:25:01  CarPlay 媒体帧：总计 139，关键帧 1，编码 H.264，1590 bytes
+02:25:01  CarPlay 媒体帧：总计 140，关键帧 1，编码 H.264，1593 bytes
+02:25:01  CarPlay 媒体帧：总计 141，关键帧 1，编码 H.264，1589 bytes
+02:25:01  CarPlay 媒体帧：总计 142，关键帧 1，编码 H.264，1593 bytes
+02:25:01  CarPlay 媒体帧：总计 143，关键帧 1，编码 H.264，1589 bytes
+02:25:01  CarPlay 媒体帧：总计 144，关键帧 1，编码 H.264，1593 bytes
+02:25:01  CarPlay 媒体帧：总计 145，关键帧 1，编码 H.264，1589 bytes
+02:25:01  CarPlay 媒体帧：总计 146，关键帧 1，编码 H.264，1593 bytes
+02:25:01  CarPlay 媒体帧：总计 147，关键帧 1，编码 H.264，1589 bytes
+02:25:01  CarPlay 媒体帧：总计 148，关键帧 1，编码 H.264，1593 bytes
+02:25:01  CarPlay 媒体帧：总计 149，关键帧 1，编码 H.264，1592 bytes
+02:25:01  CarPlay 媒体帧：总计 150，关键帧 1，编码 H.264，1595 bytes
+02:25:01  POST /feedback [0 字节]
+02:25:01  CarPlay 媒体帧：总计 151，关键帧 1，编码 H.264，2695 bytes
+02:25:01  CarPlay 媒体帧：总计 152，关键帧 1，编码 H.264，1737 bytes
+02:25:01  CarPlay 媒体帧：总计 153，关键帧 1，编码 H.264，1644 bytes
+02:25:01  浏览器输出收到视频：总计 300，关键帧 5，H.264，1644 bytes
+02:25:01  CarPlay 媒体帧：总计 154，关键帧 1，编码 H.264，1627 bytes
+02:25:01  CarPlay 媒体帧：总计 155，关键帧 1，编码 H.264，1600 bytes
+02:25:01  CarPlay 媒体帧：总计 156，关键帧 1，编码 H.264，1601 bytes
+02:25:01  CarPlay 媒体帧：总计 157，关键帧 1，编码 H.264，1600 bytes
+02:25:01  CarPlay 媒体帧：总计 158，关键帧 1，编码 H.264，1602 bytes
+02:25:01  CarPlay 媒体帧：总计 159，关键帧 1，编码 H.264，1598 bytes
+02:25:01  CarPlay 媒体帧：总计 160，关键帧 1，编码 H.264，1601 bytes
+02:25:01  CarPlay 媒体帧：总计 161，关键帧 1，编码 H.264，1598 bytes
+02:25:01  CarPlay 媒体帧：总计 162，关键帧 1，编码 H.264，1601 bytes
+02:25:01  CarPlay 媒体帧：总计 163，关键帧 1，编码 H.264，2677 bytes
+02:25:02  CarPlay 媒体帧：总计 164，关键帧 1，编码 H.264，1717 bytes
+02:25:02  CarPlay 媒体帧：总计 165，关键帧 1，编码 H.264，2627 bytes
+02:25:02  CarPlay 媒体帧：总计 166，关键帧 1，编码 H.264，1732 bytes
+02:25:02  CarPlay 媒体帧：总计 167，关键帧 1，编码 H.264，1639 bytes
+02:25:02  CarPlay 媒体帧：总计 168，关键帧 1，编码 H.264，1610 bytes
+02:25:02  CarPlay 媒体帧：总计 169，关键帧 1，编码 H.264，1600 bytes
+02:25:02  CarPlay 媒体帧：总计 170，关键帧 1，编码 H.264，1598 bytes
+02:25:02  CarPlay 媒体帧：总计 171，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 172，关键帧 1，编码 H.264，1598 bytes
+02:25:02  CarPlay 媒体帧：总计 173，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 174，关键帧 1，编码 H.264，1598 bytes
+02:25:02  CarPlay 媒体帧：总计 175，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 176，关键帧 1，编码 H.264，1598 bytes
+02:25:02  CarPlay 媒体帧：总计 177，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 178，关键帧 1，编码 H.264，1600 bytes
+02:25:02  CarPlay 媒体帧：总计 179，关键帧 1，编码 H.264，1597 bytes
+02:25:02  CarPlay 媒体帧：总计 180，关键帧 1，编码 H.264，1598 bytes
+02:25:02  CarPlay 媒体帧：总计 181，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 182，关键帧 1，编码 H.264，1598 bytes
+02:25:02  CarPlay 媒体帧：总计 183，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 184，关键帧 1，编码 H.264，1598 bytes
+02:25:02  Erya H.264 sent frame=300 bytes=270 index=300
+02:25:02  CarPlay 媒体帧：总计 185，关键帧 1，编码 H.264，1596 bytes
+02:25:02  CarPlay 媒体帧：总计 186，关键帧 1，编码 H.264，1598 bytes
+02:25:02  飞戈已发送真实 CarPlay H.264 画面 frame=300 bytes=266
+02:25:02  CarPlay 媒体帧：总计 187，关键帧 1，编码 H.264，2508 bytes
+02:25:02  CarPlay 媒体帧：总计 188，关键帧 1，编码 H.264，1696 bytes
+02:25:02  CarPlay 媒体帧：总计 189，关键帧 1，编码 H.264，1632 bytes
+02:25:02  CarPlay 媒体帧：总计 190，关键帧 1，编码 H.264，11494 bytes
+02:25:02  CarPlay 媒体帧：总计 191，关键帧 1，编码 H.264，4868 bytes
+02:25:02  CarPlay 媒体帧：总计 192，关键帧 1，编码 H.264，2428 bytes
+02:25:02  CarPlay 媒体帧：总计 193，关键帧 1，编码 H.264，11906 bytes
+02:25:03  CarPlay 媒体帧：总计 194，关键帧 1，编码 H.264，3010 bytes
+02:25:03  CarPlay 媒体帧：总计 195，关键帧 1，编码 H.264，2265 bytes
+02:25:03  CarPlay 媒体帧：总计 196，关键帧 1，编码 H.264，11498 bytes
+02:25:03  CarPlay 媒体帧：总计 197，关键帧 1，编码 H.264，2962 bytes
+02:25:03  CarPlay 媒体帧：总计 198，关键帧 1，编码 H.264，2254 bytes
+02:25:03  CarPlay 媒体帧：总计 199，关键帧 1，编码 H.264，12160 bytes
+02:25:03  CarPlay 媒体帧：总计 200，关键帧 1，编码 H.264，3108 bytes
+02:25:03  CarPlay 媒体帧：总计 201，关键帧 1，编码 H.264，2288 bytes
+02:25:03  CarPlay 媒体帧：总计 202，关键帧 1，编码 H.264，11052 bytes
+02:25:03  CarPlay 媒体帧：总计 203，关键帧 1，编码 H.264，2890 bytes
+02:25:03  CarPlay 媒体帧：总计 204，关键帧 1，编码 H.264，2177 bytes
+02:25:03  CarPlay 媒体帧：总计 205，关键帧 1，编码 H.264，11538 bytes
+02:25:03  CarPlay 媒体帧：总计 206，关键帧 1，编码 H.264，2911 bytes
+02:25:03  CarPlay 媒体帧：总计 207，关键帧 1，编码 H.264，2208 bytes
+02:25:03  App 已进入后台，CarPlay 继续运行
+02:25:03  CarPlay 媒体帧：总计 208，关键帧 1，编码 H.264，12145 bytes
+02:25:03  CarPlay 媒体帧：总计 209，关键帧 1，编码 H.264，2835 bytes
+02:25:03  CarPlay 媒体帧：总计 210，关键帧 1，编码 H.264，2172 bytes
+02:25:03  POST /feedback [0 字节]
+02:25:03  CarPlay 媒体帧：总计 211，关键帧 1，编码 H.264，11109 bytes
+02:25:03  CarPlay 媒体帧：总计 212，关键帧 1，编码 H.264，2840 bytes
+02:25:03  CarPlay 媒体帧：总计 213，关键帧 1，编码 H.264，2164 bytes
+02:25:03  CarPlay 媒体帧：总计 214，关键帧 1，编码 H.264，11387 bytes
+02:25:03  CarPlay 媒体帧：总计 215，关键帧 1，编码 H.264，5203 bytes
+02:25:03  CarPlay 媒体帧：总计 216，关键帧 1，编码 H.264，8466 bytes
+02:25:03  南方飞戈 150解码恢复：VideoToolbox 解码失败（-12903）
+02:25:03  已请求关键帧（摩托车仪表解码恢复）
+02:25:03  CarPlay 媒体帧：总计 217，关键帧 1，编码 H.264，32 bytes
+02:25:03  CarPlay 媒体帧：总计 218，关键帧 1，编码 H.264，32 bytes
+02:25:03  关键帧已到达（82 ms，1 次请求）
+02:25:04  已请求关键帧（摩托车仪表解码恢复）
+02:25:04  关键帧已到达（1055 ms，1 次请求）
+02:25:05  POST /feedback [0 字节]
+02:25:06  CarPlay 媒体帧：总计 300，关键帧 3，编码 H.264，2897 bytes
+02:25:06  Erya H.264 sent frame=400 bytes=6227 index=400
+02:25:07  飞戈已发送真实 CarPlay H.264 画面 frame=400 bytes=670
+02:25:07  POST /feedback [0 字节]
+02:25:09  POST /feedback [0 字节]
+02:25:10  Erya H.264 sent frame=500 bytes=243 index=500
+02:25:10  飞戈已发送真实 CarPlay H.264 画面 frame=500 bytes=237
+02:25:11  POST /feedback [0 字节]
+02:25:12  浏览器输出收到视频：总计 600，关键帧 7，H.264，1874 bytes
+02:25:13  POST /feedback [0 字节]
+02:25:13  视频渲染器将在下一个关键帧恢复：系统要求恢复视频解码
+02:25:14  Erya H.264 sent frame=600 bytes=2334 index=600
+02:25:14  飞戈已发送真实 CarPlay H.264 画面 frame=600 bytes=914
+02:25:15  POST /feedback [0 字节]
+02:25:16  CarPlay 媒体帧：总计 600，关键帧 3，编码 H.264，1612 bytes
+02:25:17  POST /feedback [0 字节]
+02:25:17  Erya H.264 sent frame=700 bytes=264 index=700
+02:25:18  飞戈已发送真实 CarPlay H.264 画面 frame=700 bytes=249
+02:25:19  POST /feedback [0 字节]
+02:25:21  已请求关键帧（回到前台）
+02:25:21  Erya H.264 sent frame=800 bytes=10517 index=800
+02:25:21  关键帧已到达（56 ms，1 次请求）
+02:25:21  飞戈已发送真实 CarPlay H.264 画面 frame=800 bytes=28817
+02:25:21  POST /feedback [0 字节]
+02:25:22  POST /command [287 字节]
+02:25:22  CarPlay 命令：modesChanged；字段：params, type
+02:25:22  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:25:22  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:25:23  浏览器输出收到视频：总计 900，关键帧 8，H.264，12642 bytes
+02:25:23  POST /feedback [0 字节]
+02:25:25  Erya H.264 sent frame=900 bytes=272 index=900
+02:25:25  飞戈已发送真实 CarPlay H.264 画面 frame=900 bytes=13718
+02:25:25  POST /feedback [0 字节]
+02:25:27  CarPlay 媒体帧：总计 900，关键帧 4，编码 H.264，9518 bytes
+02:25:27  POST /feedback [0 字节]
+02:25:28  POST /command [287 字节]
+02:25:28  CarPlay 命令：modesChanged；字段：params, type
+02:25:28  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:25:28  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:25:28  Erya H.264 sent frame=1000 bytes=16113 index=1000
+02:25:29  飞戈已发送真实 CarPlay H.264 画面 frame=1000 bytes=3585
+02:25:29  POST /feedback [0 字节]
+02:25:31  POST /feedback [0 字节]
+02:25:32  Erya H.264 sent frame=1100 bytes=325 index=1100
+02:25:32  飞戈已发送真实 CarPlay H.264 画面 frame=1100 bytes=343
+02:25:33  POST /feedback [0 字节]
+02:25:34  浏览器输出收到视频：总计 1200，关键帧 8，H.264，11185 bytes
+02:25:35  POST /feedback [0 字节]
+02:25:36  Erya H.264 sent frame=1200 bytes=321 index=1200
+02:25:36  飞戈已发送真实 CarPlay H.264 画面 frame=1200 bytes=341
+02:25:37  POST /feedback [0 字节]
+02:25:38  POST /command [287 字节]
+02:25:38  CarPlay 命令：modesChanged；字段：params, type
+02:25:38  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:25:38  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:25:39  POST /command [287 字节]
+02:25:39  CarPlay 命令：modesChanged；字段：params, type
+02:25:39  CarPlay 资源：resourceID=2, entity=1, permanentEntity=1
+02:25:39  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:25:39  POST /feedback [0 字节]
+02:25:40  Erya H.264 sent frame=1300 bytes=914 index=1300
+02:25:40  飞戈已发送真实 CarPlay H.264 画面 frame=1300 bytes=315
+02:25:40  CarPlay 媒体帧：总计 1200，关键帧 4，编码 H.264，8660 bytes
+02:25:40  POST /command [287 字节]
+02:25:40  CarPlay 命令：modesChanged；字段：params, type
+02:25:40  CarPlay 资源：resourceID=2, entity=1, permanentEntity=1
+02:25:40  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:25:41  POST /feedback [0 字节]
+02:25:43  Erya H.264 sent frame=1400 bytes=158 index=1400
+02:25:43  飞戈已发送真实 CarPlay H.264 画面 frame=1400 bytes=158
+02:25:43  POST /feedback [0 字节]
+02:25:45  POST /feedback [0 字节]
+02:25:47  Erya H.264 sent frame=1500 bytes=158 index=1500
+02:25:47  飞戈已发送真实 CarPlay H.264 画面 frame=1500 bytes=158
+02:25:47  POST /feedback [0 字节]
+02:25:49  POST /feedback [0 字节]
+02:25:50  Erya H.264 sent frame=1600 bytes=415 index=1600
+02:25:51  飞戈已发送真实 CarPlay H.264 画面 frame=1600 bytes=415
+02:25:52  POST /feedback [0 字节]
+02:25:54  POST /feedback [0 字节]
+02:25:54  Erya H.264 sent frame=1700 bytes=47640 index=1700
+02:25:54  飞戈已发送真实 CarPlay H.264 画面 frame=1700 bytes=581
+02:25:56  POST /feedback [0 字节]
+02:25:56  POST /command [287 字节]
+02:25:56  CarPlay 命令：modesChanged；字段：params, type
+02:25:56  CarPlay 资源：resourceID=2, entity=1, permanentEntity=1
+02:25:56  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:25:58  POST /feedback [0 字节]
+02:25:58  Erya H.264 sent frame=1800 bytes=2066 index=1800
+02:25:58  飞戈已发送真实 CarPlay H.264 画面 frame=1800 bytes=608
+02:26:00  POST /feedback [0 字节]
+02:26:02  Erya H.264 sent frame=1900 bytes=14432 index=1900
+02:26:02  POST /feedback [0 字节]
+02:26:02  飞戈已发送真实 CarPlay H.264 画面 frame=1900 bytes=4552
+02:26:02  浏览器输出收到视频：总计 1500，关键帧 8，H.264，5663 bytes
+02:26:04  POST /feedback [0 字节]
+02:26:05  Erya H.264 sent frame=2000 bytes=490 index=2000
+02:26:05  飞戈已发送真实 CarPlay H.264 画面 frame=2000 bytes=576
+02:26:06  POST /feedback [0 字节]
+02:26:08  POST /feedback [0 字节]
+02:26:09  Erya H.264 sent frame=2100 bytes=642 index=2100
+02:26:09  飞戈已发送真实 CarPlay H.264 画面 frame=2100 bytes=42260
+02:26:09  App 已进入后台，CarPlay 继续运行
+02:26:09  南方飞戈 150解码恢复：VideoToolbox 解码失败（-12911）
+02:26:09  已请求关键帧（摩托车仪表解码恢复）
+02:26:09  关键帧已到达（84 ms，1 次请求）
+02:26:10  CarPlay 媒体帧：总计 1500，关键帧 5，编码 H.264，2099 bytes
+02:26:10  POST /feedback [0 字节]
+02:26:10  已请求关键帧（摩托车仪表解码恢复）
+02:26:10  关键帧已到达（1056 ms，1 次请求）
+02:26:11  视频渲染器将在下一个关键帧恢复：回到前台
+02:26:11  已请求关键帧（回到前台）
+02:26:11  关键帧已到达（922 ms，1 次请求）
+02:26:12  POST /feedback [0 字节]
+02:26:13  Erya H.264 sent frame=2200 bytes=581 index=2200
+02:26:13  飞戈已发送真实 CarPlay H.264 画面 frame=2200 bytes=563
+02:26:14  POST /feedback [0 字节]
+02:26:16  POST /feedback [0 字节]
+02:26:17  Erya H.264 sent frame=2300 bytes=494 index=2300
+02:26:17  飞戈已发送真实 CarPlay H.264 画面 frame=2300 bytes=612
+02:26:18  POST /feedback [0 字节]
+02:26:18  浏览器输出收到视频：总计 1800，关键帧 11，H.264，3587 bytes
+02:26:20  POST /feedback [0 字节]
+02:26:20  POST /command [287 字节]
+02:26:20  CarPlay 命令：modesChanged；字段：params, type
+02:26:20  CarPlay 资源：resourceID=2, entity=1, permanentEntity=1
+02:26:20  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:26:21  Erya H.264 sent frame=2400 bytes=815 index=2400
+02:26:21  飞戈已发送真实 CarPlay H.264 画面 frame=2400 bytes=488
+02:26:22  POST /feedback [0 字节]
+02:26:23  POST /command [287 字节]
+02:26:23  CarPlay 命令：modesChanged；字段：params, type
+02:26:23  CarPlay 资源：resourceID=2, entity=1, permanentEntity=1
+02:26:23  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:26:24  POST /feedback [0 字节]
+02:26:24  Erya H.264 sent frame=2500 bytes=148 index=2500
+02:26:24  飞戈已发送真实 CarPlay H.264 画面 frame=2500 bytes=148
+02:26:26  POST /feedback [0 字节]
+02:26:28  POST /feedback [0 字节]
+02:26:28  Erya H.264 sent frame=2600 bytes=140 index=2600
+02:26:28  飞戈已发送真实 CarPlay H.264 画面 frame=2600 bytes=1993
+02:26:29  CarPlay 媒体帧：总计 1800，关键帧 7，编码 H.264，2695 bytes
+02:26:30  POST /feedback [0 字节]
+02:26:32  Erya H.264 sent frame=2700 bytes=166 index=2700
+02:26:32  飞戈已发送真实 CarPlay H.264 画面 frame=2700 bytes=164
+02:26:32  POST /feedback [0 字节]
+02:26:34  POST /feedback [0 字节]
+02:26:35  Erya H.264 sent frame=2800 bytes=164 index=2800
+02:26:35  飞戈已发送真实 CarPlay H.264 画面 frame=2800 bytes=1786
+02:26:36  POST /feedback [0 字节]
+02:26:38  POST /feedback [0 字节]
+02:26:39  Erya H.264 sent frame=2900 bytes=154 index=2900
+02:26:39  飞戈已发送真实 CarPlay H.264 画面 frame=2900 bytes=154
+02:26:40  POST /feedback [0 字节]
+02:26:42  POST /feedback [0 字节]
+02:26:43  Erya H.264 sent frame=3000 bytes=160 index=3000
+02:26:43  飞戈已发送真实 CarPlay H.264 画面 frame=3000 bytes=160
+02:26:44  POST /feedback [0 字节]
+02:26:45  浏览器输出收到视频：总计 2100，关键帧 11，H.264，377 bytes
+02:26:46  POST /feedback [0 字节]
+02:26:46  Erya H.264 sent frame=3100 bytes=148 index=3100
+02:26:46  飞戈已发送真实 CarPlay H.264 画面 frame=3100 bytes=145
+02:26:48  POST /feedback [0 字节]
+02:26:50  POST /feedback [0 字节]
+02:26:50  Erya H.264 sent frame=3200 bytes=149 index=3200
+02:26:50  飞戈已发送真实 CarPlay H.264 画面 frame=3200 bytes=935
+02:26:52  POST /feedback [0 字节]
+02:26:54  Erya H.264 sent frame=3300 bytes=149 index=3300
+02:26:54  飞戈已发送真实 CarPlay H.264 画面 frame=3300 bytes=149
+02:26:54  POST /feedback [0 字节]
+02:26:56  POST /feedback [0 字节]
+02:26:58  Erya H.264 sent frame=3400 bytes=149 index=3400
+02:26:58  飞戈已发送真实 CarPlay H.264 画面 frame=3400 bytes=149
+02:26:58  POST /feedback [0 字节]
+02:27:00  后台保持已关闭
+02:27:00  CarPlay 接收已停止
+02:27:08  图标大小已设为 超小（70 mm），重启投屏后生效
+02:27:09  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+02:27:09  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+02:27:10  后台保持已开启
+02:27:10  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+02:27:10  请求 480×640 @ 30 FPS，H.264；音频已关闭
+02:27:10  原生 RTSP 监听器已在端口 7000 就绪
+02:27:10  正在通过 _tds-carkit._tcp. 发布 CarWithin
+02:27:10  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+02:27:10  已创建本机配件端点（传输类型 2），正在建立 iAP2
+02:27:10  Erya control connected
+02:27:10  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+02:27:10  本机 iOS 服务已响应 iAP2 在线探测
+02:27:10  Erya video connected
+02:27:10  Erya start request 1; awaiting OK parameters
+02:27:10  Erya control event=funSwitch 
+02:27:10  Erya control message type=1
+02:27:10  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:27:10  Erya negotiated 480×640 30 FPS bitrate=3000 mode=H.264; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+02:27:10  Erya 按仪表协商切换 H.264 · 480×640 · 30 FPS · 3000 kbps
+02:27:10  Erya control message received (content omitted)
+02:27:10  Erya H.264 sent frame=1 bytes=974 index=1
+02:27:10  已发送 CarPlay H.264 占位帧保活 · 480×640 · 974 bytes
+02:27:10  本机 iAP2 链路已连接，正在等待配件认证
+02:27:10  收到 iAP2 消息 0xAA00
+02:27:10  发送 iAP2 消息 0xAA01
+02:27:10  收到 iAP2 消息 0xAA02
+02:27:10  发送 iAP2 消息 0xAA03
+02:27:10  收到 iAP2 消息 0xAA05
+02:27:10  iOS 已接受配件认证
+02:27:10  收到 iAP2 消息 0x1D00
+02:27:10  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+02:27:10  发送 iAP2 消息 0x1D01
+02:27:10  收到 iAP2 消息 0x1D02
+02:27:10  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+02:27:10  收到 iAP2 消息 0x5702
+02:27:10  发送 iAP2 消息 0x5703
+02:27:10  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+02:27:10  收到 iAP2 消息 0x4E0D
+02:27:10  iOS 无线 CarPlay 状态：已启用
+02:27:10  收到 iAP2 消息 0x4E0E
+02:27:10  iOS 设备传输标识：08:c7:b5:15:36:e6
+02:27:10  收到 iAP2 消息 0x4300
+02:27:10  CarPlay 可用传输 0：1
+02:27:10  CarPlay 可用传输 1：1
+02:27:10  CarPlay 可用传输 2：0
+02:27:10  开始 7000 本机自连测试：192.168.1.2:7000
+02:27:10  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4=AirPlay 公钥（64 字节）
+02:27:10  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+02:27:10  发送 iAP2 消息 0x4301
+02:27:10  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+02:27:10  7000 本机自连测试：成功，监听端口可达
+02:27:10  控制 TCP 已接受，等待 RTSP 数据
+02:27:10  控制 TCP 已接受，等待 RTSP 数据
+02:27:10  收到控制连接
+02:27:10  CarPlay 控制连接已建立，正在协商会话
+02:27:10  POST /pair-setup [6 字节]
+02:27:10  Pair-Setup 状态 1，方法 0
+02:27:10  POST /pair-setup [457 字节]
+02:27:10  Pair-Setup 状态 3，方法 缺失
+02:27:10  POST /pair-setup [159 字节]
+02:27:10  Pair-Setup 状态 5，方法 缺失
+02:27:10  Pair-Setup 已完成，已保存通过验证的控制端
+02:27:10  POST /pair-verify [37 字节]
+02:27:10  POST /pair-verify [125 字节]
+02:27:10  Pair-Verify 已通过，已启用加密控制
+02:27:10  POST /auth-setup [33 字节]
+02:27:10  已生成 MFiSAP 响应，正在等待 iPhone 接受
+02:27:10  SETUP rtsp://192.168.1.2/3720369430373157108 [522 字节]
+02:27:10  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+02:27:10  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+02:27:10  事件/时钟同步监听器已就绪：49873/62558
+02:27:10  加密事件通道已连接
+02:27:10  已通知 iPhone 切换为夜间外观
+02:27:10  GET /info [0 字节]
+02:27:10  RECORD rtsp://192.168.1.2/3720369430373157108 [0 字节]
+02:27:10  已接受 CarPlay RECORD，正在等待视频
+02:27:10  POST /command [287 字节]
+02:27:10  CarPlay 命令：modesChanged；字段：params, type
+02:27:10  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:10  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:27:10  POST /command [115 字节]
+02:27:10  CarPlay 命令：disableBluetooth；字段：params, type
+02:27:10  POST /command [287 字节]
+02:27:10  CarPlay 命令：modesChanged；字段：params, type
+02:27:10  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:10  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:27:10  已发送 CarPlay H.264 占位帧保活 · 480×640 · 940 bytes
+02:27:10  POST /command [287 字节]
+02:27:10  CarPlay 命令：modesChanged；字段：params, type
+02:27:10  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:10  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:27:10  SETUP rtsp://192.168.1.2/3720369430373157108 [167 字节]
+02:27:10  SETUP 字段：streams
+02:27:10  已请求媒体流 110，音频格式 无
+02:27:10  视频监听器已在端口 49876 就绪
+02:27:10  视频 TCP 通道已连接
+02:27:10  已解码 H.264 访问单元 1（32 字节）
+02:27:10  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+02:27:10  本机显示层使用 H.264
+02:27:10  视频已送入本机显示层
+02:27:10  已解码 H.264 访问单元 2（3595 字节）
+02:27:10  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，3595 bytes
+02:27:10  浏览器视频格式：avc1.64001E（H.264）
+02:27:10  飞戈已发送真实 CarPlay H.264 画面 frame=1 bytes=3569
+02:27:10  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+02:27:10  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，5860 bytes
+02:27:10  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，9290 bytes
+02:27:10  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，10052 bytes
+02:27:10  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，14661 bytes
+02:27:10  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，15308 bytes
+02:27:10  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，16297 bytes
+02:27:11  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，15899 bytes
+02:27:11  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，18827 bytes
+02:27:11  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，21702 bytes
+02:27:11  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，19636 bytes
+02:27:11  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，19781 bytes
+02:27:11  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，17721 bytes
+02:27:11  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，17605 bytes
+02:27:11  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，17215 bytes
+02:27:11  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，21193 bytes
+02:27:11  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，2543 bytes
+02:27:11  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，1377 bytes
+02:27:11  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，943 bytes
+02:27:11  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，804 bytes
+02:27:11  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，6806 bytes
+02:27:11  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，14249 bytes
+02:27:11  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，2211 bytes
+02:27:11  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，4682 bytes
+02:27:11  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，1433 bytes
+02:27:11  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，1512 bytes
+02:27:11  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，2571 bytes
+02:27:12  POST /feedback [0 字节]
+02:27:12  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，3126 bytes
+02:27:12  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，1632 bytes
+02:27:12  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，1208 bytes
+02:27:12  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，1049 bytes
+02:27:13  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，9784 bytes
+02:27:13  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，10563 bytes
+02:27:13  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，9495 bytes
+02:27:13  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，7197 bytes
+02:27:13  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，3772 bytes
+02:27:13  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，980 bytes
+02:27:13  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，783 bytes
+02:27:13  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，732 bytes
+02:27:14  Erya H.264 sent frame=100 bytes=152 index=100
+02:27:14  飞戈已发送真实 CarPlay H.264 画面 frame=100 bytes=152
+02:27:14  POST /feedback [0 字节]
+02:27:15  后台保持已关闭
+02:27:15  CarPlay 接收已停止
+02:27:25  已从内置资源载入 MFi 身份，ECDSA 自检通过
+02:27:25  正在 iPhone/iPad 真机上运行
+02:27:26  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+02:27:26  后台保持准备：类别 AVAudioSessionCategorySoloAmbient，模式 AVAudioSessionModeDefault，选项 0，路由 Speaker
+02:27:26  后台保持已开启
+02:27:26  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+02:27:26  Erya control connected
+02:27:26  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+02:27:26  请求 480×640 @ 30 FPS，H.264；音频已关闭
+02:27:26  Erya video connected
+02:27:26  Erya start request 1; awaiting OK parameters
+02:27:26  原生 RTSP 监听器已在端口 7000 就绪
+02:27:26  正在通过 _tds-carkit._tcp. 发布 CarWithin
+02:27:26  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+02:27:26  已创建本机配件端点（传输类型 2），正在建立 iAP2
+02:27:26  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:27:26  Erya negotiated 480×640 30 FPS bitrate=3000 mode=H.264; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+02:27:26  Erya 按仪表协商切换 H.264 · 480×640 · 30 FPS · 3000 kbps
+02:27:26  Erya control event=funSwitch 
+02:27:26  Erya control message type=1
+02:27:26  本机 iOS 服务已响应 iAP2 在线探测
+02:27:26  Erya control message received (content omitted)
+02:27:26  Erya H.264 sent frame=1 bytes=974 index=1
+02:27:26  已发送 CarPlay H.264 占位帧保活 · 480×640 · 974 bytes
+02:27:26  本机 iAP2 链路已连接，正在等待配件认证
+02:27:26  收到 iAP2 消息 0xAA00
+02:27:26  发送 iAP2 消息 0xAA01
+02:27:26  收到 iAP2 消息 0xAA02
+02:27:26  发送 iAP2 消息 0xAA03
+02:27:26  收到 iAP2 消息 0xAA05
+02:27:26  iOS 已接受配件认证
+02:27:26  收到 iAP2 消息 0x1D00
+02:27:26  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+02:27:26  发送 iAP2 消息 0x1D01
+02:27:26  收到 iAP2 消息 0x1D02
+02:27:26  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+02:27:26  收到 iAP2 消息 0x5702
+02:27:26  发送 iAP2 消息 0x5703
+02:27:26  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+02:27:26  收到 iAP2 消息 0x4E0D
+02:27:26  iOS 无线 CarPlay 状态：已启用
+02:27:26  收到 iAP2 消息 0x4E0E
+02:27:26  iOS 设备传输标识：08:c7:b5:15:36:e6
+02:27:26  收到 iAP2 消息 0x4300
+02:27:26  CarPlay 可用传输 0：1
+02:27:26  CarPlay 可用传输 1：1
+02:27:26  CarPlay 可用传输 2：0
+02:27:26  开始 7000 本机自连测试：192.168.1.2:7000
+02:27:26  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4=AirPlay 公钥（64 字节）
+02:27:26  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+02:27:26  发送 iAP2 消息 0x4301
+02:27:26  7000 本机自连测试：成功，监听端口可达
+02:27:26  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+02:27:26  控制 TCP 已接受，等待 RTSP 数据
+02:27:26  控制 TCP 已接受，等待 RTSP 数据
+02:27:26  收到控制连接
+02:27:26  CarPlay 控制连接已建立，正在协商会话
+02:27:26  POST /pair-setup [6 字节]
+02:27:26  Pair-Setup 状态 1，方法 0
+02:27:27  POST /pair-setup [457 字节]
+02:27:27  Pair-Setup 状态 3，方法 缺失
+02:27:27  POST /pair-setup [159 字节]
+02:27:27  Pair-Setup 状态 5，方法 缺失
+02:27:27  Pair-Setup 已完成，已保存通过验证的控制端
+02:27:27  POST /pair-verify [37 字节]
+02:27:27  POST /pair-verify [125 字节]
+02:27:27  Pair-Verify 已通过，已启用加密控制
+02:27:27  POST /auth-setup [33 字节]
+02:27:27  已生成 MFiSAP 响应，正在等待 iPhone 接受
+02:27:27  SETUP rtsp://192.168.1.2/4953047392316835922 [522 字节]
+02:27:27  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+02:27:27  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+02:27:27  事件/时钟同步监听器已就绪：49894/51746
+02:27:27  加密事件通道已连接
+02:27:27  已通知 iPhone 切换为夜间外观
+02:27:27  GET /info [0 字节]
+02:27:27  RECORD rtsp://192.168.1.2/4953047392316835922 [0 字节]
+02:27:27  已接受 CarPlay RECORD，正在等待视频
+02:27:27  POST /command [287 字节]
+02:27:27  CarPlay 命令：modesChanged；字段：params, type
+02:27:27  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:27  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:27:27  POST /command [287 字节]
+02:27:27  CarPlay 命令：modesChanged；字段：params, type
+02:27:27  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:27  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:27:27  POST /command [287 字节]
+02:27:27  CarPlay 命令：modesChanged；字段：params, type
+02:27:27  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:27  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:27:27  POST /command [115 字节]
+02:27:27  CarPlay 命令：disableBluetooth；字段：params, type
+02:27:27  POST /command [287 字节]
+02:27:27  CarPlay 命令：modesChanged；字段：params, type
+02:27:27  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:27:27  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:27:27  SETUP rtsp://192.168.1.2/4953047392316835922 [167 字节]
+02:27:27  SETUP 字段：streams
+02:27:27  已请求媒体流 110，音频格式 无
+02:27:27  视频监听器已在端口 49896 就绪
+02:27:27  视频 TCP 通道已连接
+02:27:27  已发送 CarPlay H.264 占位帧保活 · 480×640 · 940 bytes
+02:27:27  已解码 H.264 访问单元 1（32 字节）
+02:27:27  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+02:27:27  本机显示层使用 H.264
+02:27:27  视频已送入本机显示层
+02:27:27  已解码 H.264 访问单元 2（2270 字节）
+02:27:27  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，2270 bytes
+02:27:27  浏览器视频格式：avc1.64001E（H.264）
+02:27:27  浏览器输出收到视频：总计 1，关键帧 1，H.264，2270 bytes
+02:27:27  飞戈已发送真实 CarPlay H.264 画面 frame=1 bytes=2495
+02:27:27  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，3202 bytes
+02:27:27  浏览器输出收到视频：总计 2，关键帧 1，H.264，3202 bytes
+02:27:27  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，8160 bytes
+02:27:27  浏览器输出收到视频：总计 3，关键帧 1，H.264，8160 bytes
+02:27:27  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，9650 bytes
+02:27:27  浏览器输出收到视频：总计 4，关键帧 1，H.264，9650 bytes
+02:27:27  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，13919 bytes
+02:27:27  浏览器输出收到视频：总计 5，关键帧 1，H.264，13919 bytes
+02:27:27  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+02:27:27  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，16602 bytes
+02:27:27  浏览器输出收到视频：总计 6，关键帧 1，H.264，16602 bytes
+02:27:27  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，17677 bytes
+02:27:27  浏览器输出收到视频：总计 7，关键帧 1，H.264，17677 bytes
+02:27:27  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，18408 bytes
+02:27:27  浏览器输出收到视频：总计 8，关键帧 1，H.264，18408 bytes
+02:27:27  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，19025 bytes
+02:27:27  浏览器输出收到视频：总计 9，关键帧 1，H.264，19025 bytes
+02:27:27  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，20839 bytes
+02:27:27  浏览器输出收到视频：总计 10，关键帧 1，H.264，20839 bytes
+02:27:27  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，21179 bytes
+02:27:27  浏览器输出收到视频：总计 11，关键帧 1，H.264，21179 bytes
+02:27:27  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，19421 bytes
+02:27:27  浏览器输出收到视频：总计 12，关键帧 1，H.264，19421 bytes
+02:27:27  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，20894 bytes
+02:27:27  浏览器输出收到视频：总计 13，关键帧 1，H.264，20894 bytes
+02:27:27  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，18560 bytes
+02:27:27  浏览器输出收到视频：总计 14，关键帧 1，H.264，18560 bytes
+02:27:27  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，19057 bytes
+02:27:27  浏览器输出收到视频：总计 15，关键帧 1，H.264，19057 bytes
+02:27:27  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，16643 bytes
+02:27:27  浏览器输出收到视频：总计 16，关键帧 1，H.264，16643 bytes
+02:27:27  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，21129 bytes
+02:27:27  浏览器输出收到视频：总计 17，关键帧 1，H.264，21129 bytes
+02:27:28  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，2524 bytes
+02:27:28  浏览器输出收到视频：总计 18，关键帧 1，H.264，2524 bytes
+02:27:28  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，1323 bytes
+02:27:28  浏览器输出收到视频：总计 19，关键帧 1，H.264，1323 bytes
+02:27:28  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，943 bytes
+02:27:28  浏览器输出收到视频：总计 20，关键帧 1，H.264，943 bytes
+02:27:28  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，779 bytes
+02:27:28  浏览器输出收到视频：总计 21，关键帧 1，H.264，779 bytes
+02:27:28  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，6651 bytes
+02:27:28  浏览器输出收到视频：总计 22，关键帧 1，H.264，6651 bytes
+02:27:28  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，4224 bytes
+02:27:28  浏览器输出收到视频：总计 23，关键帧 1，H.264，4224 bytes
+02:27:28  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，8920 bytes
+02:27:28  浏览器输出收到视频：总计 24，关键帧 1，H.264，8920 bytes
+02:27:28  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，9457 bytes
+02:27:28  浏览器输出收到视频：总计 25，关键帧 1，H.264，9457 bytes
+02:27:28  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，2216 bytes
+02:27:28  浏览器输出收到视频：总计 26，关键帧 1，H.264，2216 bytes
+02:27:28  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，1436 bytes
+02:27:28  浏览器输出收到视频：总计 27，关键帧 1，H.264，1436 bytes
+02:27:28  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，1191 bytes
+02:27:28  浏览器输出收到视频：总计 28，关键帧 1，H.264，1191 bytes
+02:27:29  POST /feedback [0 字节]
+02:27:29  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，1059 bytes
+02:27:29  浏览器输出收到视频：总计 29，关键帧 1，H.264，1059 bytes
+02:27:29  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，1026 bytes
+02:27:29  浏览器输出收到视频：总计 30，关键帧 1，H.264，1026 bytes
+02:27:29  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，1022 bytes
+02:27:29  浏览器输出收到视频：总计 31，关键帧 1，H.264，1022 bytes
+02:27:29  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，1024 bytes
+02:27:29  浏览器输出收到视频：总计 32，关键帧 1，H.264，1024 bytes
+02:27:31  Erya H.264 sent frame=100 bytes=150 index=100
+02:27:31  飞戈已发送真实 CarPlay H.264 画面 frame=100 bytes=150
+02:27:31  POST /feedback [0 字节]
+02:27:31  后台保持已关闭
+02:27:31  CarPlay 接收已停止
+02:27:56  图标大小已设为 更小（90 mm），重启投屏后生效
+02:28:00  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+02:28:00  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+02:28:00  后台保持已开启
+02:28:00  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+02:28:00  请求 480×640 @ 30 FPS，H.264；音频已关闭
+02:28:00  原生 RTSP 监听器已在端口 7000 就绪
+02:28:00  正在通过 _tds-carkit._tcp. 发布 CarWithin
+02:28:00  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+02:28:00  已创建本机配件端点（传输类型 2），正在建立 iAP2
+02:28:00  Erya control connected
+02:28:00  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+02:28:00  Erya video connected
+02:28:00  Erya start request 1; awaiting OK parameters
+02:28:00  Erya H.264 no-ACK mode：已关闭逐帧门禁与视频接收超时
+02:28:00  Erya negotiated 480×640 30 FPS bitrate=3000 mode=H.264; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+02:28:00  Erya 按仪表协商切换 H.264 · 480×640 · 30 FPS · 3000 kbps
+02:28:00  本机 iOS 服务已响应 iAP2 在线探测
+02:28:00  Erya control event=funSwitch 
+02:28:00  Erya control message type=1
+02:28:00  Erya control message received (content omitted)
+02:28:00  Erya H.264 sent frame=1 bytes=974 index=1
+02:28:00  已发送 CarPlay H.264 占位帧保活 · 480×640 · 974 bytes
+02:28:00  本机 iAP2 链路已连接，正在等待配件认证
+02:28:00  收到 iAP2 消息 0xAA00
+02:28:00  发送 iAP2 消息 0xAA01
+02:28:00  收到 iAP2 消息 0xAA02
+02:28:00  发送 iAP2 消息 0xAA03
+02:28:00  收到 iAP2 消息 0xAA05
+02:28:00  iOS 已接受配件认证
+02:28:00  收到 iAP2 消息 0x1D00
+02:28:00  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+02:28:00  发送 iAP2 消息 0x1D01
+02:28:00  收到 iAP2 消息 0x1D02
+02:28:00  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+02:28:00  收到 iAP2 消息 0x5702
+02:28:00  发送 iAP2 消息 0x5703
+02:28:00  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+02:28:00  收到 iAP2 消息 0x4E0D
+02:28:00  iOS 无线 CarPlay 状态：已启用
+02:28:00  收到 iAP2 消息 0x4E0E
+02:28:00  iOS 设备传输标识：08:c7:b5:15:36:e6
+02:28:00  收到 iAP2 消息 0x4300
+02:28:00  CarPlay 可用传输 0：1
+02:28:00  CarPlay 可用传输 1：1
+02:28:00  CarPlay 可用传输 2：0
+02:28:00  开始 7000 本机自连测试：192.168.1.2:7000
+02:28:00  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4=AirPlay 公钥（64 字节）
+02:28:00  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+02:28:00  发送 iAP2 消息 0x4301
+02:28:00  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+02:28:00  7000 本机自连测试：成功，监听端口可达
+02:28:00  控制 TCP 已接受，等待 RTSP 数据
+02:28:00  控制 TCP 已接受，等待 RTSP 数据
+02:28:00  收到控制连接
+02:28:00  CarPlay 控制连接已建立，正在协商会话
+02:28:00  POST /pair-setup [6 字节]
+02:28:00  Pair-Setup 状态 1，方法 0
+02:28:00  POST /pair-setup [457 字节]
+02:28:00  Pair-Setup 状态 3，方法 缺失
+02:28:00  POST /pair-setup [159 字节]
+02:28:00  Pair-Setup 状态 5，方法 缺失
+02:28:00  Pair-Setup 已完成，已保存通过验证的控制端
+02:28:00  POST /pair-verify [37 字节]
+02:28:00  POST /pair-verify [125 字节]
+02:28:00  Pair-Verify 已通过，已启用加密控制
+02:28:00  POST /auth-setup [33 字节]
+02:28:00  已生成 MFiSAP 响应，正在等待 iPhone 接受
+02:28:00  SETUP rtsp://192.168.1.2/17248501341422439110 [522 字节]
+02:28:00  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+02:28:00  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+02:28:00  事件/时钟同步监听器已就绪：49917/56334
+02:28:00  加密事件通道已连接
+02:28:00  已通知 iPhone 切换为夜间外观
+02:28:00  GET /info [0 字节]
+02:28:00  RECORD rtsp://192.168.1.2/17248501341422439110 [0 字节]
+02:28:00  已接受 CarPlay RECORD，正在等待视频
+02:28:00  POST /command [287 字节]
+02:28:00  CarPlay 命令：modesChanged；字段：params, type
+02:28:00  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:28:00  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:28:00  POST /command [115 字节]
+02:28:00  CarPlay 命令：disableBluetooth；字段：params, type
+02:28:00  POST /command [287 字节]
+02:28:00  CarPlay 命令：modesChanged；字段：params, type
+02:28:00  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:28:00  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+02:28:01  已发送 CarPlay H.264 占位帧保活 · 480×640 · 940 bytes
+02:28:01  POST /command [287 字节]
+02:28:01  CarPlay 命令：modesChanged；字段：params, type
+02:28:01  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:28:01  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:28:01  SETUP rtsp://192.168.1.2/17248501341422439110 [167 字节]
+02:28:01  SETUP 字段：streams
+02:28:01  已请求媒体流 110，音频格式 无
+02:28:01  视频监听器已在端口 49919 就绪
+02:28:01  视频 TCP 通道已连接
+02:28:01  已解码 H.264 访问单元 1（32 字节）
+02:28:01  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+02:28:01  本机显示层使用 H.264
+02:28:01  视频已送入本机显示层
+02:28:01  浏览器视频格式：avc1.64001E（H.264）
+02:28:01  已解码 H.264 访问单元 2（2270 字节）
+02:28:01  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，2270 bytes
+02:28:01  飞戈已发送真实 CarPlay H.264 画面 frame=1 bytes=2495
+02:28:01  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，3772 bytes
+02:28:01  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，8718 bytes
+02:28:01  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，10468 bytes
+02:28:01  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+02:28:01  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，15308 bytes
+02:28:01  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，17368 bytes
+02:28:01  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，18548 bytes
+02:28:01  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，19879 bytes
+02:28:01  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，20065 bytes
+02:28:01  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，20609 bytes
+02:28:01  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，22378 bytes
+02:28:01  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，19407 bytes
+02:28:01  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，20892 bytes
+02:28:01  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，18636 bytes
+02:28:01  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，19075 bytes
+02:28:01  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，18233 bytes
+02:28:01  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，20805 bytes
+02:28:01  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，2531 bytes
+02:28:01  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，1297 bytes
+02:28:01  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，927 bytes
+02:28:01  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，775 bytes
+02:28:01  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，736 bytes
+02:28:02  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，7021 bytes
+02:28:02  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，3956 bytes
+02:28:02  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，8870 bytes
+02:28:02  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，9894 bytes
+02:28:02  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，2214 bytes
+02:28:02  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，1434 bytes
+02:28:02  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，1150 bytes
+02:28:02  POST /feedback [0 字节]
+02:28:03  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，1052 bytes
+02:28:03  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，1034 bytes
+02:28:03  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，1026 bytes
+02:28:03  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，1023 bytes
+02:28:04  Erya H.264 sent frame=100 bytes=166 index=100
+02:28:04  飞戈已发送真实 CarPlay H.264 画面 frame=100 bytes=166
+02:28:05  POST /feedback [0 字节]
+02:28:07  POST /feedback [0 字节]
+02:28:08  Erya H.264 sent frame=200 bytes=166 index=200
+02:28:08  飞戈已发送真实 CarPlay H.264 画面 frame=200 bytes=166
+02:28:09  POST /feedback [0 字节]
+02:28:11  POST /feedback [0 字节]
+02:28:11  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，7522 bytes
+02:28:12  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，10617 bytes
+02:28:12  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，10478 bytes
+02:28:12  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，8587 bytes
+02:28:12  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，5582 bytes
+02:28:12  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，2538 bytes
+02:28:12  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，1015 bytes
+02:28:12  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，822 bytes
+02:28:12  Erya H.264 sent frame=300 bytes=419 index=300
+02:28:12  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，752 bytes
+02:28:12  飞戈已发送真实 CarPlay H.264 画面 frame=300 bytes=158
+02:28:13  POST /feedback [0 字节]
+02:28:13  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，4646 bytes
+02:28:13  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3338 bytes
+02:28:13  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，5105 bytes
+02:28:13  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，1466 bytes
+02:28:13  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，5590 bytes
+02:28:13  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，2101 bytes
+02:28:13  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，1242 bytes
+02:28:13  CarPlay 媒体帧：总计 51，关键帧 1，编码 H.264，939 bytes
+02:28:14  CarPlay 媒体帧：总计 52，关键帧 1，编码 H.264，883 bytes
+02:28:14  CarPlay 媒体帧：总计 53，关键帧 1，编码 H.264，6264 bytes
+02:28:14  CarPlay 媒体帧：总计 54，关键帧 1，编码 H.264，4055 bytes
+02:28:14  CarPlay 媒体帧：总计 55，关键帧 1，编码 H.264，9808 bytes
+02:28:14  CarPlay 媒体帧：总计 56，关键帧 1，编码 H.264，6456 bytes
+02:28:14  CarPlay 媒体帧：总计 57，关键帧 1，编码 H.264，4762 bytes
+02:28:14  CarPlay 媒体帧：总计 58，关键帧 1，编码 H.264，2078 bytes
+02:28:14  CarPlay 媒体帧：总计 59，关键帧 1，编码 H.264，993 bytes
+02:28:14  CarPlay 媒体帧：总计 60，关键帧 1，编码 H.264，820 bytes
+02:28:14  CarPlay 媒体帧：总计 61，关键帧 1，编码 H.264，770 bytes
+02:28:15  POST /feedback [0 字节]
+02:28:15  CarPlay 媒体帧：总计 62，关键帧 1，编码 H.264，835 bytes
+02:28:15  CarPlay 媒体帧：总计 63，关键帧 1，编码 H.264，259 bytes
+02:28:15  CarPlay 媒体帧：总计 64，关键帧 1，编码 H.264，236 bytes
+02:28:15  CarPlay 媒体帧：总计 65，关键帧 1，编码 H.264，474 bytes
+02:28:15  Erya H.264 sent frame=400 bytes=155 index=400
+02:28:15  飞戈已发送真实 CarPlay H.264 画面 frame=400 bytes=155
+02:28:17  POST /feedback [0 字节]
+02:28:17  POST /command [287 字节]
+02:28:17  CarPlay 命令：modesChanged；字段：params, type
+02:28:17  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:28:17  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:28:17  CarPlay 媒体帧：总计 66，关键帧 1，编码 H.264，1587 bytes
+02:28:17  CarPlay 媒体帧：总计 67，关键帧 1，编码 H.264，2687 bytes
+02:28:17  CarPlay 媒体帧：总计 68，关键帧 1，编码 H.264，6842 bytes
+02:28:17  CarPlay 媒体帧：总计 69，关键帧 1，编码 H.264，10960 bytes
+02:28:17  CarPlay 媒体帧：总计 70，关键帧 1，编码 H.264，22483 bytes
+02:28:17  CarPlay 媒体帧：总计 71，关键帧 1，编码 H.264，31083 bytes
+02:28:17  CarPlay 媒体帧：总计 72，关键帧 1，编码 H.264，34637 bytes
+02:28:17  CarPlay 媒体帧：总计 73，关键帧 1，编码 H.264，28120 bytes
+02:28:17  CarPlay 媒体帧：总计 74，关键帧 1，编码 H.264，27862 bytes
+02:28:17  CarPlay 媒体帧：总计 75，关键帧 1，编码 H.264，26495 bytes
+02:28:17  CarPlay 媒体帧：总计 76，关键帧 1，编码 H.264，22718 bytes
+02:28:17  CarPlay 媒体帧：总计 77，关键帧 1，编码 H.264，24376 bytes
+02:28:17  CarPlay 媒体帧：总计 78，关键帧 1，编码 H.264，19177 bytes
+02:28:17  CarPlay 媒体帧：总计 79，关键帧 1，编码 H.264，17570 bytes
+02:28:17  CarPlay 媒体帧：总计 80，关键帧 1，编码 H.264，17572 bytes
+02:28:17  CarPlay 媒体帧：总计 81，关键帧 1，编码 H.264，23421 bytes
+02:28:17  CarPlay 媒体帧：总计 82，关键帧 1，编码 H.264，13927 bytes
+02:28:17  CarPlay 媒体帧：总计 83，关键帧 1，编码 H.264，25726 bytes
+02:28:17  CarPlay 媒体帧：总计 84，关键帧 1，编码 H.264，10680 bytes
+02:28:17  CarPlay 媒体帧：总计 85，关键帧 1，编码 H.264，12366 bytes
+02:28:18  CarPlay 媒体帧：总计 86，关键帧 1，编码 H.264，9406 bytes
+02:28:18  CarPlay 媒体帧：总计 87，关键帧 1，编码 H.264，2185 bytes
+02:28:18  CarPlay 媒体帧：总计 88，关键帧 1，编码 H.264，5275 bytes
+02:28:18  CarPlay 媒体帧：总计 89，关键帧 1，编码 H.264，3173 bytes
+02:28:18  CarPlay 媒体帧：总计 90，关键帧 1，编码 H.264，3332 bytes
+02:28:18  CarPlay 媒体帧：总计 91，关键帧 1，编码 H.264，2360 bytes
+02:28:18  CarPlay 媒体帧：总计 92，关键帧 1，编码 H.264，12867 bytes
+02:28:18  CarPlay 媒体帧：总计 93，关键帧 1，编码 H.264，15200 bytes
+02:28:18  CarPlay 媒体帧：总计 94，关键帧 1，编码 H.264，345 bytes
+02:28:18  CarPlay 媒体帧：总计 95，关键帧 1，编码 H.264，382 bytes
+02:28:18  CarPlay 媒体帧：总计 96，关键帧 1，编码 H.264，413 bytes
+02:28:18  CarPlay 媒体帧：总计 97，关键帧 1，编码 H.264，2137 bytes
+02:28:18  CarPlay 媒体帧：总计 98，关键帧 1，编码 H.264，3395 bytes
+02:28:18  CarPlay 媒体帧：总计 99，关键帧 1，编码 H.264，4339 bytes
+02:28:18  CarPlay 媒体帧：总计 100，关键帧 1，编码 H.264，2190 bytes
+02:28:18  CarPlay 媒体帧：总计 101，关键帧 1，编码 H.264，7338 bytes
+02:28:18  CarPlay 媒体帧：总计 102，关键帧 1，编码 H.264，7199 bytes
+02:28:18  CarPlay 媒体帧：总计 103，关键帧 1，编码 H.264，1899 bytes
+02:28:18  CarPlay 媒体帧：总计 104，关键帧 1，编码 H.264，2856 bytes
+02:28:18  CarPlay 媒体帧：总计 105，关键帧 1，编码 H.264，1530 bytes
+02:28:18  CarPlay 媒体帧：总计 106，关键帧 1，编码 H.264，11525 bytes
+02:28:18  CarPlay 媒体帧：总计 107，关键帧 1，编码 H.264，4465 bytes
+02:28:18  CarPlay 媒体帧：总计 108，关键帧 1，编码 H.264，1673 bytes
+02:28:18  CarPlay 媒体帧：总计 109，关键帧 1，编码 H.264，901 bytes
+02:28:19  CarPlay 媒体帧：总计 110，关键帧 1，编码 H.264，8080 bytes
+02:28:19  CarPlay 媒体帧：总计 111，关键帧 1，编码 H.264，4094 bytes
+02:28:19  POST /feedback [0 字节]
+02:28:19  CarPlay 媒体帧：总计 112，关键帧 1，编码 H.264，1699 bytes
+02:28:19  CarPlay 媒体帧：总计 113，关键帧 1，编码 H.264，2148 bytes
+02:28:19  CarPlay 媒体帧：总计 114，关键帧 1，编码 H.264，6497 bytes
+02:28:19  CarPlay 媒体帧：总计 115，关键帧 1，编码 H.264，8803 bytes
+02:28:19  CarPlay 媒体帧：总计 116，关键帧 1，编码 H.264，11132 bytes
+02:28:19  CarPlay 媒体帧：总计 117，关键帧 1，编码 H.264，5225 bytes
+02:28:19  CarPlay 媒体帧：总计 118，关键帧 1，编码 H.264，3785 bytes
+02:28:19  CarPlay 媒体帧：总计 119，关键帧 1，编码 H.264，3332 bytes
+02:28:19  CarPlay 媒体帧：总计 120，关键帧 1，编码 H.264，3219 bytes
+02:28:19  Erya H.264 sent frame=500 bytes=581 index=500
+02:28:19  CarPlay 媒体帧：总计 121，关键帧 1，编码 H.264，3180 bytes
+02:28:19  飞戈已发送真实 CarPlay H.264 画面 frame=500 bytes=588
+02:28:19  CarPlay 媒体帧：总计 122，关键帧 1，编码 H.264，3177 bytes
+02:28:19  CarPlay 媒体帧：总计 123，关键帧 1，编码 H.264，3170 bytes
+02:28:19  CarPlay 媒体帧：总计 124，关键帧 1，编码 H.264，3110 bytes
+02:28:19  CarPlay 媒体帧：总计 125，关键帧 1，编码 H.264，3137 bytes
+02:28:19  CarPlay 媒体帧：总计 126，关键帧 1，编码 H.264，3119 bytes
+02:28:19  CarPlay 媒体帧：总计 127，关键帧 1，编码 H.264，3119 bytes
+02:28:20  CarPlay 媒体帧：总计 128，关键帧 1，编码 H.264，3110 bytes
+02:28:20  CarPlay 媒体帧：总计 129，关键帧 1，编码 H.264，3120 bytes
+02:28:20  CarPlay 媒体帧：总计 130，关键帧 1，编码 H.264，3107 bytes
+02:28:20  CarPlay 媒体帧：总计 131，关键帧 1，编码 H.264，3127 bytes
+02:28:20  CarPlay 媒体帧：总计 132，关键帧 1，编码 H.264，3141 bytes
+02:28:20  CarPlay 媒体帧：总计 133，关键帧 1，编码 H.264，3124 bytes
+02:28:20  CarPlay 媒体帧：总计 134，关键帧 1，编码 H.264，3142 bytes
+02:28:20  CarPlay 媒体帧：总计 135，关键帧 1，编码 H.264，3168 bytes
+02:28:20  CarPlay 媒体帧：总计 136，关键帧 1，编码 H.264，3161 bytes
+02:28:20  CarPlay 媒体帧：总计 137，关键帧 1，编码 H.264，3170 bytes
+02:28:20  CarPlay 媒体帧：总计 138，关键帧 1，编码 H.264，3192 bytes
+02:28:20  CarPlay 媒体帧：总计 139，关键帧 1，编码 H.264，3132 bytes
+02:28:20  CarPlay 媒体帧：总计 140，关键帧 1，编码 H.264，3199 bytes
+02:28:20  CarPlay 媒体帧：总计 141，关键帧 1，编码 H.264，4266 bytes
+02:28:20  CarPlay 媒体帧：总计 142，关键帧 1，编码 H.264，10376 bytes
+02:28:20  CarPlay 媒体帧：总计 143，关键帧 1，编码 H.264，8327 bytes
+02:28:20  CarPlay 媒体帧：总计 144，关键帧 1，编码 H.264，6320 bytes
+02:28:20  CarPlay 媒体帧：总计 145，关键帧 1，编码 H.264，7610 bytes
+02:28:20  CarPlay 媒体帧：总计 146，关键帧 1，编码 H.264，7825 bytes
+02:28:20  CarPlay 媒体帧：总计 147，关键帧 1，编码 H.264，8305 bytes
+02:28:21  CarPlay 媒体帧：总计 148，关键帧 1，编码 H.264，9771 bytes
+02:28:21  CarPlay 媒体帧：总计 149，关键帧 1，编码 H.264，10257 bytes
+02:28:21  CarPlay 媒体帧：总计 150，关键帧 1，编码 H.264，8109 bytes
+02:28:21  CarPlay 媒体帧：总计 151，关键帧 1，编码 H.264，7730 bytes
+02:28:21  CarPlay 媒体帧：总计 152，关键帧 1，编码 H.264，7744 bytes
+02:28:21  POST /feedback [0 字节]
+02:28:21  CarPlay 媒体帧：总计 153，关键帧 1，编码 H.264，6989 bytes
+02:28:21  CarPlay 媒体帧：总计 154，关键帧 1，编码 H.264，3519 bytes
+02:28:21  CarPlay 媒体帧：总计 155，关键帧 1，编码 H.264，5158 bytes
+02:28:21  CarPlay 媒体帧：总计 156，关键帧 1，编码 H.264，3330 bytes
+02:28:21  CarPlay 媒体帧：总计 157，关键帧 1，编码 H.264，7002 bytes
+02:28:21  CarPlay 媒体帧：总计 158，关键帧 1，编码 H.264，7840 bytes
+02:28:21  POST /command [287 字节]
+02:28:21  CarPlay 命令：modesChanged；字段：params, type
+02:28:21  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+02:28:21  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+02:28:21  CarPlay 媒体帧：总计 159，关键帧 1，编码 H.264，3781 bytes
+02:28:21  CarPlay 媒体帧：总计 160，关键帧 1，编码 H.264，2321 bytes
+02:28:21  CarPlay 媒体帧：总计 161，关键帧 1，编码 H.264，5635 bytes
+02:28:21  CarPlay 媒体帧：总计 162，关键帧 1，编码 H.264，13630 bytes
+02:28:21  CarPlay 媒体帧：总计 163，关键帧 1，编码 H.264，8082 bytes
+02:28:21  CarPlay 媒体帧：总计 164，关键帧 1，编码 H.264，6864 bytes
+02:28:21  CarPlay 媒体帧：总计 165，关键帧 1，编码 H.264，6483 bytes
+02:28:21  CarPlay 媒体帧：总计 166，关键帧 1，编码 H.264，5694 bytes
+02:28:21  CarPlay 媒体帧：总计 167，关键帧 1，编码 H.264，5339 bytes
+02:28:21  CarPlay 媒体帧：总计 168，关键帧 1，编码 H.264，5562 bytes
+02:28:21  CarPlay 媒体帧：总计 169，关键帧 1，编码 H.264，9114 bytes
+02:28:21  CarPlay 媒体帧：总计 170，关键帧 1，编码 H.264，7921 bytes
+02:28:21  CarPlay 媒体帧：总计 171，关键帧 1，编码 H.264，22343 bytes
+02:28:21  CarPlay 媒体帧：总计 172，关键帧 1，编码 H.264，8309 bytes
+02:28:21  CarPlay 媒体帧：总计 173，关键帧 1，编码 H.264，24158 bytes
+02:28:21  CarPlay 媒体帧：总计 174，关键帧 1，编码 H.264，14513 bytes
+02:28:21  CarPlay 媒体帧：总计 175，关键帧 1，编码 H.264，25767 bytes
+02:28:22  CarPlay 媒体帧：总计 176，关键帧 1，编码 H.264，29572 bytes
+02:28:22  CarPlay 媒体帧：总计 177，关键帧 1，编码 H.264，27022 bytes
+02:28:22  CarPlay 媒体帧：总计 178，关键帧 1，编码 H.264，22204 bytes
+02:28:22  CarPlay 媒体帧：总计 179，关键帧 1，编码 H.264，23967 bytes
+02:28:22  CarPlay 媒体帧：总计 180，关键帧 1，编码 H.264，24537 bytes
+02:28:22  CarPlay 媒体帧：总计 181，关键帧 1，编码 H.264，21282 bytes
+02:28:22  CarPlay 媒体帧：总计 182，关键帧 1，编码 H.264，22724 bytes
+02:28:22  CarPlay 媒体帧：总计 183，关键帧 1，编码 H.264，14851 bytes
+02:28:22  CarPlay 媒体帧：总计 184，关键帧 1，编码 H.264，13544 bytes
+02:28:22  CarPlay 媒体帧：总计 185，关键帧 1，编码 H.264，11708 bytes
+02:28:22  CarPlay 媒体帧：总计 186，关键帧 1，编码 H.264，10966 bytes
+02:28:22  CarPlay 媒体帧：总计 187，关键帧 1，编码 H.264，9426 bytes
+02:28:22  CarPlay 媒体帧：总计 188，关键帧 1，编码 H.264，7356 bytes
+02:28:22  CarPlay 媒体帧：总计 189，关键帧 1，编码 H.264，4321 bytes
+02:28:22  CarPlay 媒体帧：总计 190，关键帧 1，编码 H.264，3705 bytes
+02:28:22  CarPlay 媒体帧：总计 191，关键帧 1，编码 H.264，3107 bytes
+02:28:22  CarPlay 媒体帧：总计 192，关键帧 1，编码 H.264，2964 bytes
+02:28:22  CarPlay 媒体帧：总计 193，关键帧 1，编码 H.264，2935 bytes
+02:28:22  CarPlay 媒体帧：总计 194，关键帧 1，编码 H.264，2926 bytes
+02:28:22  CarPlay 媒体帧：总计 195，关键帧 1，编码 H.264，2675 bytes
+02:28:22  CarPlay 媒体帧：总计 196，关键帧 1，编码 H.264，9708 bytes
+02:28:22  CarPlay 媒体帧：总计 197，关键帧 1，编码 H.264，4261 bytes
+02:28:22  CarPlay 媒体帧：总计 198，关键帧 1，编码 H.264，4328 bytes
+02:28:23  CarPlay 媒体帧：总计 199，关键帧 1，编码 H.264，4697 bytes
+02:28:23  CarPlay 媒体帧：总计 200，关键帧 1，编码 H.264，7934 bytes
+02:28:23  CarPlay 媒体帧：总计 201，关键帧 1，编码 H.264，8395 bytes
+02:28:23  POST /feedback [0 字节]
+02:28:23  CarPlay 媒体帧：总计 202，关键帧 1，编码 H.264，5279 bytes
+02:28:23  CarPlay 媒体帧：总计 203，关键帧 1，编码 H.264，5393 bytes
+02:28:23  Erya H.264 sent frame=600 bytes=499 index=600
+02:28:23  CarPlay 媒体帧：总计 204，关键帧 1，编码 H.264，6071 bytes
+02:28:23  CarPlay 媒体帧：总计 205，关键帧 1，编码 H.264，47649 bytes
+02:28:23  飞戈已发送真实 CarPlay H.264 画面 frame=600 bytes=27456
+02:28:23  CarPlay 媒体帧：总计 206，关键帧 1，编码 H.264，6499 bytes
+02:28:23  CarPlay 媒体帧：总计 207，关键帧 1，编码 H.264，6620 bytes
+02:28:23  CarPlay 媒体帧：总计 208，关键帧 1，编码 H.264，2690 bytes
+02:28:23  CarPlay 媒体帧：总计 209，关键帧 1，编码 H.264，11603 bytes
+02:28:23  CarPlay 媒体帧：总计 210，关键帧 1，编码 H.264，16792 bytes
+02:28:23  CarPlay 媒体帧：总计 211，关键帧 1，编码 H.264，4255 bytes
+02:28:23  CarPlay 媒体帧：总计 212，关键帧 1，编码 H.264，10486 bytes
+02:28:23  CarPlay 媒体帧：总计 213，关键帧 1，编码 H.264，5530 bytes
+02:28:23  CarPlay 媒体帧：总计 214，关键帧 1，编码 H.264，2620 bytes
+02:28:23  CarPlay 媒体帧：总计 215，关键帧 1，编码 H.264，10574 bytes
+02:28:23  CarPlay 媒体帧：总计 216，关键帧 1，编码 H.264，4920 bytes
+02:28:23  CarPlay 媒体帧：总计 217，关键帧 1，编码 H.264，2517 bytes
+02:28:23  CarPlay 媒体帧：总计 218，关键帧 1，编码 H.264，9832 bytes
+02:28:23  CarPlay 媒体帧：总计 219，关键帧 1，编码 H.264，4744 bytes
+02:28:23  CarPlay 媒体帧：总计 220，关键帧 1，编码 H.264，2456 bytes
+02:28:23  CarPlay 媒体帧：总计 221，关键帧 1，编码 H.264，3488 bytes
+02:28:23  CarPlay 媒体帧：总计 222，关键帧 1，编码 H.264，3520 bytes
+02:28:23  CarPlay 媒体帧：总计 223，关键帧 1，编码 H.264，3567 bytes
+02:28:24  CarPlay 媒体帧：总计 224，关键帧 1，编码 H.264，7349 bytes
+02:28:24  CarPlay 媒体帧：总计 225，关键帧 1，编码 H.264，3918 bytes
+02:28:24  CarPlay 媒体帧：总计 226，关键帧 1，编码 H.264，3614 bytes
+02:28:24  CarPlay 媒体帧：总计 227，关键帧 1，编码 H.264，3553 bytes
+02:28:24  CarPlay 媒体帧：总计 228，关键帧 1，编码 H.264，3542 bytes
+02:28:24  CarPlay 媒体帧：总计 229，关键帧 1，编码 H.264，3551 bytes
+02:28:24  CarPlay 媒体帧：总计 230，关键帧 1，编码 H.264，7584 bytes
+02:28:24  CarPlay 媒体帧：总计 231，关键帧 1，编码 H.264，2629 bytes
+02:28:24  CarPlay 媒体帧：总计 232，关键帧 1，编码 H.264，2148 bytes
+02:28:24  CarPlay 媒体帧：总计 233，关键帧 1，编码 H.264，2016 bytes
+02:28:24  CarPlay 媒体帧：总计 234，关键帧 1，编码 H.264，1954 bytes
+02:28:24  CarPlay 媒体帧：总计 235，关键帧 1，编码 H.264，1941 bytes
+02:28:24  CarPlay 媒体帧：总计 236，关键帧 1，编码 H.264，7953 bytes
+02:28:24  CarPlay 媒体帧：总计 237，关键帧 1，编码 H.264，2601 bytes
+02:28:24  CarPlay 媒体帧：总计 238，关键帧 1，编码 H.264，2155 bytes
+02:28:24  CarPlay 媒体帧：总计 239，关键帧 1，编码 H.264，2002 bytes
+02:28:24  CarPlay 媒体帧：总计 240，关键帧 1，编码 H.264，1913 bytes
+02:28:24  CarPlay 媒体帧：总计 241，关键帧 1，编码 H.264，1902 bytes
+02:28:24  CarPlay 媒体帧：总计 242，关键帧 1，编码 H.264，8336 bytes
+02:28:24  CarPlay 媒体帧：总计 243，关键帧 1，编码 H.264，2694 bytes
+02:28:24  CarPlay 媒体帧：总计 244，关键帧 1，编码 H.264，2212 bytes
+02:28:24  CarPlay 媒体帧：总计 245，关键帧 1，编码 H.264，2003 bytes
+02:28:24  CarPlay 媒体帧：总计 246，关键帧 1，编码 H.264，1910 bytes
+02:28:24  CarPlay 媒体帧：总计 247，关键帧 1，编码 H.264，1888 bytes
+02:28:24  CarPlay 媒体帧：总计 248，关键帧 1，编码 H.264，1885 bytes
+02:28:24  CarPlay 媒体帧：总计 249，关键帧 1，编码 H.264，7654 bytes
+02:28:24  CarPlay 媒体帧：总计 250，关键帧 1，编码 H.264，2739 bytes
+02:28:24  CarPlay 媒体帧：总计 251，关键帧 1，编码 H.264，2178 bytes
+02:28:24  CarPlay 媒体帧：总计 252，关键帧 1，编码 H.264，2004 bytes
+02:28:24  CarPlay 媒体帧：总计 253，关键帧 1，编码 H.264，1939 bytes
+02:28:25  CarPlay 媒体帧：总计 254，关键帧 1，编码 H.264，1924 bytes
+02:28:25  CarPlay 媒体帧：总计 255，关键帧 1，编码 H.264，7589 bytes
+02:28:25  CarPlay 媒体帧：总计 256，关键帧 1，编码 H.264，2656 bytes
+02:28:25  CarPlay 媒体帧：总计 257，关键帧 1，编码 H.264，2156 bytes
+02:28:25  CarPlay 媒体帧：总计 258，关键帧 1，编码 H.264，1984 bytes
+02:28:25  CarPlay 媒体帧：总计 259，关键帧 1，编码 H.264，1953 bytes
+02:28:25  POST /feedback [0 字节]
+02:28:25  CarPlay 媒体帧：总计 260，关键帧 1，编码 H.264，1914 bytes
+02:28:25  CarPlay 媒体帧：总计 261，关键帧 1，编码 H.264，8583 bytes
+02:28:25  CarPlay 媒体帧：总计 262，关键帧 1，编码 H.264，2805 bytes
+02:28:25  CarPlay 媒体帧：总计 263，关键帧 1，编码 H.264，2216 bytes
+02:28:25  CarPlay 媒体帧：总计 264，关键帧 1，编码 H.264，2019 bytes
+02:28:25  CarPlay 媒体帧：总计 265，关键帧 1，编码 H.264，1960 bytes
+02:28:25  CarPlay 媒体帧：总计 266，关键帧 1，编码 H.264，7634 bytes
+02:28:25  CarPlay 媒体帧：总计 267，关键帧 1，编码 H.264，2699 bytes
+02:28:25  CarPlay 媒体帧：总计 268，关键帧 1，编码 H.264，2210 bytes
+02:28:25  CarPlay 媒体帧：总计 269，关键帧 1，编码 H.264，2041 bytes
+02:28:25  浏览器输出收到视频：总计 300，关键帧 2，H.264，2041 bytes
+02:28:25  CarPlay 媒体帧：总计 270，关键帧 1，编码 H.264，1985 bytes
+02:28:25  CarPlay 媒体帧：总计 271，关键帧 1，编码 H.264，1970 bytes
+02:28:25  CarPlay 媒体帧：总计 272，关键帧 1，编码 H.264，7633 bytes
+02:28:25  CarPlay 媒体帧：总计 273，关键帧 1，编码 H.264，2738 bytes
+02:28:25  CarPlay 媒体帧：总计 274，关键帧 1，编码 H.264，2202 bytes
+02:28:25  CarPlay 媒体帧：总计 275，关键帧 1，编码 H.264，7602 bytes
+02:28:25  CarPlay 媒体帧：总计 276，关键帧 1，编码 H.264，2688 bytes
+02:28:25  CarPlay 媒体帧：总计 277，关键帧 1，编码 H.264，2216 bytes
+02:28:25  CarPlay 媒体帧：总计 278，关键帧 1，编码 H.264，2019 bytes
+02:28:25  CarPlay 媒体帧：总计 279，关键帧 1，编码 H.264，1960 bytes
+02:28:25  CarPlay 媒体帧：总计 280，关键帧 1，编码 H.264，1944 bytes
+02:28:25  CarPlay 媒体帧：总计 281，关键帧 1，编码 H.264，8353 bytes
+02:28:25  CarPlay 媒体帧：总计 282，关键帧 1，编码 H.264，2778 bytes
+02:28:26  CarPlay 媒体帧：总计 283，关键帧 1，编码 H.264，2255 bytes
+02:28:26  CarPlay 媒体帧：总计 284，关键帧 1，编码 H.264，2051 bytes
+02:28:26  CarPlay 媒体帧：总计 285，关键帧 1，编码 H.264，1996 bytes
+02:28:26  CarPlay 媒体帧：总计 286，关键帧 1，编码 H.264，1975 bytes
+02:28:26  CarPlay 媒体帧：总计 287，关键帧 1，编码 H.264，1968 bytes
+02:28:26  CarPlay 媒体帧：总计 288，关键帧 1，编码 H.264，1969 bytes
+02:28:26  CarPlay 媒体帧：总计 289，关键帧 1，编码 H.264，1969 bytes
+02:28:26  CarPlay 媒体帧：总计 290，关键帧 1，编码 H.264，1967 bytes
+02:28:26  CarPlay 媒体帧：总计 291，关键帧 1，编码 H.264，1968 bytes
+02:28:26  CarPlay 媒体帧：总计 292，关键帧 1，编码 H.264，1967 bytes
+02:28:26  CarPlay 媒体帧：总计 293，关键帧 1，编码 H.264，6886 bytes
+02:28:26  CarPlay 媒体帧：总计 294，关键帧 1，编码 H.264，2671 bytes
+02:28:26  CarPlay 媒体帧：总计 295，关键帧 1，编码 H.264，2215 bytes
+02:28:26  CarPlay 媒体帧：总计 296，关键帧 1，编码 H.264，7334 bytes
+02:28:26  CarPlay 媒体帧：总计 297，关键帧 1，编码 H.264，2641 bytes
+02:28:26  CarPlay 媒体帧：总计 298，关键帧 1，编码 H.264，2191 bytes
+02:28:26  CarPlay 媒体帧：总计 299，关键帧 1，编码 H.264，2030 bytes
+02:28:26  CarPlay 媒体帧：总计 300，关键帧 1，编码 H.264，1985 bytes
+02:28:26  CarPlay 媒体帧：总计 301，关键帧 1，编码 H.264，1970 bytes
+02:28:26  CarPlay 媒体帧：总计 302，关键帧 1，编码 H.264，1966 bytes
+02:28:26  CarPlay 媒体帧：总计 303，关键帧 1，编码 H.264，1959 bytes
+02:28:26  CarPlay 媒体帧：总计 304，关键帧 1，编码 H.264，1955 bytes
+02:28:26  CarPlay 媒体帧：总计 305，关键帧 1，编码 H.264，1958 bytes
+02:28:26  CarPlay 媒体帧：总计 306，关键帧 1，编码 H.264，1953 bytes
+02:28:26  CarPlay 媒体帧：总计 307，关键帧 1，编码 H.264，1955 bytes
+02:28:26  CarPlay 媒体帧：总计 308，关键帧 1，编码 H.264，1953 bytes
+02:28:26  CarPlay 媒体帧：总计 309，关键帧 1，编码 H.264，1957 bytes
+02:28:26  CarPlay 媒体帧：总计 310，关键帧 1，编码 H.264，1954 bytes
+02:28:26  CarPlay 媒体帧：总计 311，关键帧 1，编码 H.264，1955 bytes
+02:28:26  CarPlay 媒体帧：总计 312，关键帧 1，编码 H.264，1953 bytes
+02:28:27  Erya H.264 sent frame=700 bytes=275 index=700
+02:28:27  CarPlay 媒体帧：总计 313，关键帧 1，编码 H.264，1955 bytes
+02:28:27  CarPlay 媒体帧：总计 314，关键帧 1，编码 H.264，6998 bytes
+02:28:27  CarPlay 媒体帧：总计 315，关键帧 1，编码 H.264，2613 bytes
+02:28:27  飞戈已发送真实 CarPlay H.264 画面 frame=700 bytes=2589
+02:28:27  CarPlay 媒体帧：总计 316，关键帧 1，编码 H.264，2175 bytes
+02:28:27  CarPlay 媒体帧：总计 317，关键帧 1，编码 H.264，2012 bytes
+02:28:27  CarPlay 媒体帧：总计 318，关键帧 1，编码 H.264，1979 bytes
+02:28:27  POST /feedback [0 字节]
+02:28:27  CarPlay 媒体帧：总计 319，关键帧 1，编码 H.264，1965 bytes
+02:28:27  CarPlay 媒体帧：总计 320，关键帧 1，编码 H.264，1952 bytes
+02:28:27  CarPlay 媒体帧：总计 321，关键帧 1，编码 H.264，1951 bytes
+02:28:27  CarPlay 媒体帧：总计 322，关键帧 1，编码 H.264，1944 bytes
+02:28:27  CarPlay 媒体帧：总计 323，关键帧 1，编码 H.264，1948 bytes
+02:28:27  CarPlay 媒体帧：总计 324，关键帧 1，编码 H.264，1944 bytes
+02:28:27  CarPlay 媒体帧：总计 325，关键帧 1，编码 H.264，1948 bytes
+02:28:27  CarPlay 媒体帧：总计 326，关键帧 1，编码 H.264，6955 bytes
+02:28:27  CarPlay 媒体帧：总计 327，关键帧 1，编码 H.264，2644 bytes
+02:28:27  CarPlay 媒体帧：总计 328，关键帧 1，编码 H.264，2176 bytes
+02:28:27  CarPlay 媒体帧：总计 329，关键帧 1，编码 H.264，2008 bytes
+02:28:27  CarPlay 媒体帧：总计 330，关键帧 1，编码 H.264，1938 bytes
+02:28:27  CarPlay 媒体帧：总计 331，关键帧 1，编码 H.264，1922 bytes
+02:28:27  CarPlay 媒体帧：总计 332，关键帧 1，编码 H.264，1912 bytes
+02:28:27  CarPlay 媒体帧：总计 333，关键帧 1，编码 H.264，1915 bytes
+02:28:27  CarPlay 媒体帧：总计 334，关键帧 1，编码 H.264，1912 bytes
+02:28:27  CarPlay 媒体帧：总计 335，关键帧 1，编码 H.264，1915 bytes
+02:28:27  CarPlay 媒体帧：总计 336，关键帧 1，编码 H.264，1912 bytes
+02:28:27  CarPlay 媒体帧：总计 337，关键帧 1，编码 H.264，1915 bytes
+02:28:27  CarPlay 媒体帧：总计 338，关键帧 1，编码 H.264，7193 bytes
+02:28:27  CarPlay 媒体帧：总计 339，关键帧 1，编码 H.264，2654 bytes
+02:28:27  CarPlay 媒体帧：总计 340，关键帧 1，编码 H.264，2155 bytes
+02:28:27  CarPlay 媒体帧：总计 341，关键帧 1，编码 H.264，1995 bytes
+02:28:27  CarPlay 媒体帧：总计 342，关键帧 1，编码 H.264，1920 bytes
+02:28:28  CarPlay 媒体帧：总计 343，关键帧 1，编码 H.264，1910 bytes
+02:28:28  CarPlay 媒体帧：总计 344，关键帧 1，编码 H.264，1909 bytes
+02:28:28  CarPlay 媒体帧：总计 345，关键帧 1，编码 H.264，1911 bytes
+02:28:28  CarPlay 媒体帧：总计 346，关键帧 1，编码 H.264，1906 bytes
+02:28:28  CarPlay 媒体帧：总计 347，关键帧 1，编码 H.264，7190 bytes
+02:28:28  CarPlay 媒体帧：总计 348，关键帧 1，编码 H.264，2587 bytes
+02:28:28  CarPlay 媒体帧：总计 349，关键帧 1，编码 H.264，2163 bytes
+02:28:28  CarPlay 媒体帧：总计 350，关键帧 1，编码 H.264，2015 bytes
+02:28:28  CarPlay 媒体帧：总计 351，关键帧 1，编码 H.264，1960 bytes
+02:28:28  CarPlay 媒体帧：总计 352，关键帧 1，编码 H.264，1935 bytes
+02:28:28  CarPlay 媒体帧：总计 353，关键帧 1，编码 H.264，9320 bytes
+02:28:28  CarPlay 媒体帧：总计 354，关键帧 1，编码 H.264，8053 bytes
+02:28:28  CarPlay 媒体帧：总计 355，关键帧 1，编码 H.264，4406 bytes
+02:28:28  CarPlay 媒体帧：总计 356，关键帧 1，编码 H.264，8100 bytes
+02:28:28  CarPlay 媒体帧：总计 357，关键帧 1，编码 H.264，3186 bytes
+02:28:28  CarPlay 媒体帧：总计 358，关键帧 1，编码 H.264，2347 bytes
+02:28:28  CarPlay 媒体帧：总计 359，关键帧 1，编码 H.264，1997 bytes
+02:28:28  CarPlay 媒体帧：总计 360，关键帧 1，编码 H.264，1896 bytes
+02:28:28  CarPlay 媒体帧：总计 361，关键帧 1，编码 H.264，1887 bytes
+02:28:28  CarPlay 媒体帧：总计 362，关键帧 1，编码 H.264，1875 bytes
+02:28:28  CarPlay 媒体帧：总计 363，关键帧 1，编码 H.264，1878 bytes
+02:28:28  CarPlay 媒体帧：总计 364，关键帧 1，编码 H.264，1874 bytes
+02:28:28  CarPlay 媒体帧：总计 365，关键帧 1，编码 H.264，1878 bytes
+02:28:28  CarPlay 媒体帧：总计 366，关键帧 1，编码 H.264，1874 bytes
+02:28:28  CarPlay 媒体帧：总计 367，关键帧 1，编码 H.264，1878 bytes
+02:28:28  CarPlay 媒体帧：总计 368，关键帧 1，编码 H.264，1874 bytes
+02:28:28  CarPlay 媒体帧：总计 369，关键帧 1，编码 H.264，1878 bytes
+02:28:28  CarPlay 媒体帧：总计 370，关键帧 1，编码 H.264，1874 bytes
+02:28:29  CarPlay 媒体帧：总计 371，关键帧 1，编码 H.264，1878 bytes
+02:28:29  CarPlay 媒体帧：总计 372，关键帧 1，编码 H.264，1877 bytes
+02:28:29  CarPlay 媒体帧：总计 373，关键帧 1，编码 H.264，1880 bytes
+02:28:29  CarPlay 媒体帧：总计 374，关键帧 1，编码 H.264，1874 bytes
+02:28:29  CarPlay 媒体帧：总计 375，关键帧 1，编码 H.264，1878 bytes
+02:28:29  CarPlay 媒体帧：总计 376，关键帧 1，编码 H.264，1874 bytes
+02:28:29  CarPlay 媒体帧：总计 377，关键帧 1，编码 H.264，1878 bytes
+02:28:29  POST /feedback [0 字节]
+02:28:29  CarPlay 媒体帧：总计 378，关键帧 1，编码 H.264，1876 bytes
+02:28:29  CarPlay 媒体帧：总计 379，关键帧 1，编码 H.264，1879 bytes
+02:28:29  CarPlay 媒体帧：总计 380，关键帧 1，编码 H.264，1874 bytes
+02:28:29  CarPlay 媒体帧：总计 381，关键帧 1，编码 H.264，1878 bytes
+02:28:29  CarPlay 媒体帧：总计 382，关键帧 1，编码 H.264，1874 bytes
+02:28:29  CarPlay 媒体帧：总计 383，关键帧 1，编码 H.264，1878 bytes
+02:28:29  CarPlay 媒体帧：总计 384，关键帧 1，编码 H.264，1874 bytes
+02:28:29  CarPlay 媒体帧：总计 385，关键帧 1，编码 H.264，1878 bytes
+02:28:29  CarPlay 媒体帧：总计 386，关键帧 1，编码 H.264，3849 bytes
+02:28:29  CarPlay 媒体帧：总计 387，关键帧 1，编码 H.264，1687 bytes
+02:28:29  CarPlay 媒体帧：总计 388，关键帧 1，编码 H.264，1572 bytes
+02:28:29  CarPlay 媒体帧：总计 389，关键帧 1，编码 H.264，1559 bytes
+02:28:29  CarPlay 媒体帧：总计 390，关键帧 1，编码 H.264，1552 bytes
+02:28:29  CarPlay 媒体帧：总计 391，关键帧 1，编码 H.264，1550 bytes
+02:28:29  CarPlay 媒体帧：总计 392，关键帧 1，编码 H.264，1545 bytes
+02:28:29  CarPlay 媒体帧：总计 393，关键帧 1，编码 H.264，1550 bytes
+02:28:29  CarPlay 媒体帧：总计 394，关键帧 1，编码 H.264，1545 bytes
+02:28:29  CarPlay 媒体帧：总计 395，关键帧 1，编码 H.264，1550 bytes
+02:28:29  CarPlay 媒体帧：总计 396，关键帧 1，编码 H.264，1545 bytes
+02:28:29  CarPlay 媒体帧：总计 397，关键帧 1，编码 H.264，1550 bytes
+02:28:29  CarPlay 媒体帧：总计 398，关键帧 1，编码 H.264，1545 bytes
+02:28:29  CarPlay 媒体帧：总计 399，关键帧 1，编码 H.264，1552 bytes
+02:28:29  CarPlay 媒体帧：总计 400，关键帧 1，编码 H.264，1546 bytes
+02:28:30  CarPlay 媒体帧：总计 401，关键帧 1，编码 H.264，1550 bytes
+02:28:30  CarPlay 媒体帧：总计 402，关键帧 1，编码 H.264，1545 bytes
+02:28:30  CarPlay 媒体帧：总计 403，关键帧 1，编码 H.264，1550 bytes
+02:28:30  CarPlay 媒体帧：总计 404，关键帧 1，编码 H.264，1545 bytes
+02:28:30  CarPlay 媒体帧：总计 405，关键帧 1，编码 H.264，1550 bytes
+02:28:30  CarPlay 媒体帧：总计 406，关键帧 1，编码 H.264，1545 bytes
+02:28:30  CarPlay 媒体帧：总计 407，关键帧 1，编码 H.264，1550 bytes
+02:28:30  CarPlay 媒体帧：总计 408，关键帧 1，编码 H.264，1548 bytes
+02:28:30  CarPlay 媒体帧：总计 409，关键帧 1，编码 H.264，1552 bytes
+02:28:30  CarPlay 媒体帧：总计 410，关键帧 1，编码 H.264，1545 bytes
+02:28:30  CarPlay 媒体帧：总计 411，关键帧 1，编码 H.264，1550 bytes
+02:28:30  CarPlay 媒体帧：总计 412，关键帧 1，编码 H.264，1545 bytes
+02:28:30  CarPlay 媒体帧：总计 413，关键帧 1，编码 H.264，1550 bytes
+02:28:30  Erya H.264 sent frame=800 bytes=24190 index=800
+02:28:30  CarPlay 媒体帧：总计 414，关键帧 1，编码 H.264，1547 bytes
+02:28:30  CarPlay 媒体帧：总计 415，关键帧 1，编码 H.264，1551 bytes
+02:28:30  飞戈已发送真实 CarPlay H.264 画面 frame=800 bytes=335
+02:28:30  CarPlay 媒体帧：总计 416，关键帧 1，编码 H.264，1545 bytes
+02:28:30  CarPlay 媒体帧：总计 417，关键帧 1，编码 H.264，1550 bytes
+02:28:31  POST /feedback [0 字节]
+02:28:31  CarPlay 媒体帧：总计 418，关键帧 1，编码 H.264，2409 bytes
+02:28:31  CarPlay 媒体帧：总计 419，关键帧 1，编码 H.264，1651 bytes
+02:28:31  CarPlay 媒体帧：总计 420，关键帧 1，编码 H.264，1584 bytes
+02:28:31  CarPlay 媒体帧：总计 421，关键帧 1，编码 H.264，1556 bytes
+02:28:31  CarPlay 媒体帧：总计 422，关键帧 1，编码 H.264，1549 bytes
+02:28:31  CarPlay 媒体帧：总计 423，关键帧 1，编码 H.264，1554 bytes
+02:28:31  CarPlay 媒体帧：总计 424，关键帧 1，编码 H.264，1549 bytes
+02:28:32  CarPlay 媒体帧：总计 425，关键帧 1，编码 H.264，1554 bytes
+02:28:32  CarPlay 媒体帧：总计 426，关键帧 1，编码 H.264，1549 bytes
+02:28:32  CarPlay 媒体帧：总计 427，关键帧 1，编码 H.264，1556 bytes
+02:28:32  CarPlay 媒体帧：总计 428，关键帧 1，编码 H.264，1550 bytes
+02:28:32  CarPlay 媒体帧：总计 429，关键帧 1，编码 H.264，1554 bytes
+02:28:32  CarPlay 媒体帧：总计 430，关键帧 1，编码 H.264，1549 bytes
+02:28:32  CarPlay 媒体帧：总计 431，关键帧 1，编码 H.264，1554 bytes
+02:28:32  CarPlay 媒体帧：总计 432，关键帧 1，编码 H.264，1549 bytes
+02:28:32  CarPlay 媒体帧：总计 433，关键帧 1，编码 H.264，1554 bytes
+02:28:32  CarPlay 媒体帧：总计 434，关键帧 1，编码 H.264，1549 bytes
+02:28:32  CarPlay 媒体帧：总计 435，关键帧 1，编码 H.264，2847 bytes
+02:28:32  CarPlay 媒体帧：总计 436，关键帧 1，编码 H.264，1636 bytes
+02:28:32  CarPlay 媒体帧：总计 437，关键帧 1，编码 H.264，1583 bytes
+02:28:32  CarPlay 媒体帧：总计 438，关键帧 1，编码 H.264，3002 bytes
+02:28:32  CarPlay 媒体帧：总计 439，关键帧 1，编码 H.264，11084 bytes
+02:28:32  CarPlay 媒体帧：总计 440，关键帧 1，编码 H.264，10368 bytes
+02:28:32  CarPlay 媒体帧：总计 441，关键帧 1，编码 H.264，9991 bytes
+02:28:32  CarPlay 媒体帧：总计 442，关键帧 1，编码 H.264，5286 bytes
+02:28:32  CarPlay 媒体帧：总计 443，关键帧 1，编码 H.264，14045 bytes
+02:28:32  CarPlay 媒体帧：总计 444，关键帧 1，编码 H.264，5539 bytes
+02:28:32  CarPlay 媒体帧：总计 445，关键帧 1，编码 H.264，5191 bytes
+02:28:32  CarPlay 媒体帧：总计 446，关键帧 1，编码 H.264，10694 bytes
+02:28:32  CarPlay 媒体帧：总计 447，关键帧 1，编码 H.264，8010 bytes
+02:28:32  CarPlay 媒体帧：总计 448，关键帧 1，编码 H.264，3510 bytes
+02:28:32  CarPlay 媒体帧：总计 449，关键帧 1，编码 H.264，26263 bytes
+02:28:32  CarPlay 媒体帧：总计 450，关键帧 1，编码 H.264，5621 bytes
+02:28:32  CarPlay 媒体帧：总计 451，关键帧 1，编码 H.264，3796 bytes
+02:28:32  CarPlay 媒体帧：总计 452，关键帧 1，编码 H.264，23366 bytes
+02:28:33  CarPlay 媒体帧：总计 453，关键帧 1，编码 H.264，4641 bytes
+02:28:33  CarPlay 媒体帧：总计 454，关键帧 1，编码 H.264，26081 bytes
+02:28:33  CarPlay 媒体帧：总计 455，关键帧 1，编码 H.264，5495 bytes
+02:28:33  CarPlay 媒体帧：总计 456，关键帧 1，编码 H.264，19809 bytes
+02:28:33  CarPlay 媒体帧：总计 457，关键帧 1，编码 H.264，4907 bytes
+02:28:33  CarPlay 媒体帧：总计 458，关键帧 1，编码 H.264，17817 bytes
+02:28:33  POST /feedback [0 字节]
+02:28:33  CarPlay 媒体帧：总计 459，关键帧 1，编码 H.264，15719 bytes
+02:28:33  CarPlay 媒体帧：总计 460，关键帧 1，编码 H.264，15944 bytes
+02:28:33  CarPlay 媒体帧：总计 461，关键帧 1，编码 H.264，16148 bytes
+02:28:33  CarPlay 媒体帧：总计 462，关键帧 1，编码 H.264，15287 bytes
+02:28:33  CarPlay 媒体帧：总计 463，关键帧 1，编码 H.264，13156 bytes
+02:28:33  CarPlay 媒体帧：总计 464，关键帧 1，编码 H.264，4949 bytes
+02:28:33  CarPlay 媒体帧：总计 465，关键帧 1，编码 H.264，4089 bytes
+02:28:33  CarPlay 媒体帧：总计 466，关键帧 1，编码 H.264，3785 bytes
+02:28:33  CarPlay 媒体帧：总计 467，关键帧 1，编码 H.264，3668 bytes
+02:28:33  CarPlay 媒体帧：总计 468，关键帧 1，编码 H.264，3636 bytes
+02:28:33  CarPlay 媒体帧：总计 469，关键帧 1，编码 H.264，3625 bytes
+02:28:33  CarPlay 媒体帧：总计 470，关键帧 1，编码 H.264，13417 bytes
+02:28:34  CarPlay 媒体帧：总计 471，关键帧 1，编码 H.264，5230 bytes
+02:28:34  CarPlay 媒体帧：总计 472，关键帧 1，编码 H.264，13597 bytes
+02:28:34  CarPlay 媒体帧：总计 473，关键帧 1，编码 H.264，5323 bytes
+02:28:34  CarPlay 媒体帧：总计 474，关键帧 1，编码 H.264，11449 bytes
+02:28:34  CarPlay 媒体帧：总计 475，关键帧 1，编码 H.264，5054 bytes
+02:28:34  CarPlay 媒体帧：总计 476，关键帧 1，编码 H.264，14530 bytes
+02:28:34  CarPlay 媒体帧：总计 477，关键帧 1，编码 H.264，5436 bytes
+02:28:34  CarPlay 媒体帧：总计 478，关键帧 1，编码 H.264，4249 bytes
+02:28:34  CarPlay 媒体帧：总计 479，关键帧 1，编码 H.264，15921 bytes
+02:28:34  CarPlay 媒体帧：总计 480，关键帧 1，编码 H.264，5630 bytes
+02:28:34  Erya H.264 sent frame=900 bytes=2402 index=900
+02:28:34  CarPlay 媒体帧：总计 481，关键帧 1，编码 H.264，12932 bytes
+02:28:34  飞戈已发送真实 CarPlay H.264 画面 frame=900 bytes=879
+02:28:34  CarPlay 媒体帧：总计 482，关键帧 1，编码 H.264，5345 bytes
+02:28:34  CarPlay 媒体帧：总计 483，关键帧 1，编码 H.264，13660 bytes
+02:28:34  CarPlay 媒体帧：总计 484，关键帧 1，编码 H.264，5381 bytes
+02:28:34  CarPlay 媒体帧：总计 485，关键帧 1，编码 H.264，14488 bytes
+02:28:34  CarPlay 媒体帧：总计 486，关键帧 1，编码 H.264，5387 bytes
+02:28:34  CarPlay 媒体帧：总计 487，关键帧 1，编码 H.264，14615 bytes
+02:28:34  CarPlay 媒体帧：总计 488，关键帧 1，编码 H.264，5422 bytes
+02:28:34  CarPlay 媒体帧：总计 489，关键帧 1，编码 H.264，16380 bytes
+02:28:34  CarPlay 媒体帧：总计 490，关键帧 1，编码 H.264，5645 bytes
+02:28:34  CarPlay 媒体帧：总计 491，关键帧 1，编码 H.264，4330 bytes
+02:28:35  CarPlay 媒体帧：总计 492，关键帧 1，编码 H.264，3867 bytes
+02:28:35  CarPlay 媒体帧：总计 493，关键帧 1，编码 H.264，3661 bytes
+02:28:35  CarPlay 媒体帧：总计 494，关键帧 1，编码 H.264，3621 bytes
+02:28:35  CarPlay 媒体帧：总计 495，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 496，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 497，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 498，关键帧 1，编码 H.264，3610 bytes
+02:28:35  POST /feedback [0 字节]
+02:28:35  CarPlay 媒体帧：总计 499，关键帧 1，编码 H.264，3610 bytes
+02:28:35  CarPlay 媒体帧：总计 500，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 501，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 502，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 503，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 504，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 505，关键帧 1，编码 H.264，3610 bytes
+02:28:35  CarPlay 媒体帧：总计 506，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 507，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 508，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 509，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 510，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 511，关键帧 1，编码 H.264，3608 bytes
+02:28:35  CarPlay 媒体帧：总计 512，关键帧 1，编码 H.264，3607 bytes
+02:28:35  CarPlay 媒体帧：总计 513，关键帧 1，编码 H.264，3611 bytes
+02:28:36  CarPlay 媒体帧：总计 514，关键帧 1，编码 H.264，3609 bytes
+02:28:36  CarPlay 媒体帧：总计 515，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 516，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 517，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 518，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 519，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 520，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 521，关键帧 1，编码 H.264，3610 bytes
+02:28:36  CarPlay 媒体帧：总计 522，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 523，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 524，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 525，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 526，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 527，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 528，关键帧 1，编码 H.264，3610 bytes
+02:28:36  CarPlay 媒体帧：总计 529，关键帧 1，编码 H.264，3610 bytes
+02:28:36  CarPlay 媒体帧：总计 530，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 531，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 532，关键帧 1，编码 H.264，3607 bytes
+02:28:36  CarPlay 媒体帧：总计 533，关键帧 1，编码 H.264，3608 bytes
+02:28:36  CarPlay 媒体帧：总计 534，关键帧 1，编码 H.264，3607 bytes
+02:28:37  CarPlay 媒体帧：总计 535，关键帧 1，编码 H.264，3610 bytes
+02:28:37  CarPlay 媒体帧：总计 536，关键帧 1，编码 H.264，3608 bytes
+02:28:37  CarPlay 媒体帧：总计 537，关键帧 1，编码 H.264，3608 bytes
+02:28:37  CarPlay 媒体帧：总计 538，关键帧 1，编码 H.264，3607 bytes
+02:28:37  CarPlay 媒体帧：总计 539，关键帧 1，编码 H.264，3608 bytes
+02:28:37  CarPlay 媒体帧：总计 540，关键帧 1，编码 H.264，3607 bytes
+02:28:37  POST /feedback [0 字节]
+02:28:37  CarPlay 媒体帧：总计 541，关键帧 1，编码 H.264，3608 bytes
+02:28:37  CarPlay 媒体帧：总计 542，关键帧 1，编码 H.264，3607 bytes
+02:28:37  CarPlay 媒体帧：总计 543，关键帧 1，编码 H.264，3608 bytes
+02:28:37  CarPlay 媒体帧：总计 544，关键帧 1，编码 H.264，3610 bytes
+02:28:37  CarPlay 媒体帧：总计 545，关键帧 1，编码 H.264，3610 bytes
+02:28:37  CarPlay 媒体帧：总计 546，关键帧 1，编码 H.264，3307 bytes
+02:28:37  CarPlay 媒体帧：总计 547，关键帧 1，编码 H.264，8325 bytes
+02:28:37  CarPlay 媒体帧：总计 548，关键帧 1，编码 H.264，9073 bytes
+02:28:37  CarPlay 媒体帧：总计 549，关键帧 1，编码 H.264，6170 bytes
+02:28:37  CarPlay 媒体帧：总计 550，关键帧 1，编码 H.264，9030 bytes
+02:28:37  CarPlay 媒体帧：总计 551，关键帧 1，编码 H.264，6122 bytes
+02:28:37  CarPlay 媒体帧：总计 552，关键帧 1，编码 H.264，4511 bytes
+02:28:37  CarPlay 媒体帧：总计 553，关键帧 1，编码 H.264，4054 bytes
+02:28:37  CarPlay 媒体帧：总计 554，关键帧 1，编码 H.264，3911 bytes
+02:28:37  CarPlay 媒体帧：总计 555，关键帧 1，编码 H.264，3857 bytes
+02:28:37  CarPlay 媒体帧：总计 556，关键帧 1，编码 H.264，3841 bytes
+02:28:37  CarPlay 媒体帧：总计 557，关键帧 1，编码 H.264，3837 bytes
+02:28:37  CarPlay 媒体帧：总计 558，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 559，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 560，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 561，关键帧 1，编码 H.264，3836 bytes
+02:28:38  Erya H.264 sent frame=1000 bytes=346 index=1000
+02:28:38  CarPlay 媒体帧：总计 562，关键帧 1，编码 H.264，3839 bytes
+02:28:38  CarPlay 媒体帧：总计 563，关键帧 1，编码 H.264，3838 bytes
+02:28:38  CarPlay 媒体帧：总计 564，关键帧 1，编码 H.264，3836 bytes
+02:28:38  飞戈已发送真实 CarPlay H.264 画面 frame=1000 bytes=374
+02:28:38  CarPlay 媒体帧：总计 565，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 566，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 567，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 568，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 569，关键帧 1，编码 H.264，3836 bytes
+02:28:38  浏览器输出收到视频：总计 600，关键帧 2，H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 570，关键帧 1，编码 H.264，3838 bytes
+02:28:38  CarPlay 媒体帧：总计 571，关键帧 1，编码 H.264，3837 bytes
+02:28:38  CarPlay 媒体帧：总计 572，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 573，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 574，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 575，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 576，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 577，关键帧 1，编码 H.264，3836 bytes
+02:28:38  CarPlay 媒体帧：总计 578，关键帧 1，编码 H.264，3839 bytes
+02:28:38  CarPlay 媒体帧：总计 579，关键帧 1，编码 H.264，3838 bytes
+02:28:38  CarPlay 媒体帧：总计 580，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 581，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 582，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 583，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 584，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 585，关键帧 1，编码 H.264，3838 bytes
+02:28:39  CarPlay 媒体帧：总计 586，关键帧 1，编码 H.264，3837 bytes
+02:28:39  CarPlay 媒体帧：总计 587，关键帧 1，编码 H.264，3836 bytes
+02:28:39  POST /feedback [0 字节]
+02:28:39  CarPlay 媒体帧：总计 588，关键帧 1，编码 H.264，3839 bytes
+02:28:39  CarPlay 媒体帧：总计 589，关键帧 1，编码 H.264，3838 bytes
+02:28:39  CarPlay 媒体帧：总计 590，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 591，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 592，关键帧 1，编码 H.264，3836 bytes
+02:28:39  CarPlay 媒体帧：总计 593，关键帧 1，编码 H.264，12553 bytes
+02:28:39  CarPlay 媒体帧：总计 594，关键帧 1，编码 H.264，3187 bytes
+02:28:39  CarPlay 媒体帧：总计 595，关键帧 1，编码 H.264，3005 bytes
+02:28:39  CarPlay 媒体帧：总计 596，关键帧 1，编码 H.264，8469 bytes
+02:28:39  CarPlay 媒体帧：总计 597，关键帧 1，编码 H.264，9442 bytes
+02:28:39  CarPlay 媒体帧：总计 598，关键帧 1，编码 H.264，15245 bytes
+02:28:39  CarPlay 媒体帧：总计 599，关键帧 1，编码 H.264，11861 bytes
+02:28:39  CarPlay 媒体帧：总计 600，关键帧 1，编码 H.264，13737 bytes
+02:28:39  CarPlay 媒体帧：总计 601，关键帧 1，编码 H.264，10871 bytes
+02:28:40  CarPlay 媒体帧：总计 602，关键帧 1，编码 H.264，6111 bytes
+02:28:40  CarPlay 媒体帧：总计 603，关键帧 1，编码 H.264，4691 bytes
+02:28:40  CarPlay 媒体帧：总计 604，关键帧 1，编码 H.264，4182 bytes
+02:28:40  CarPlay 媒体帧：总计 605，关键帧 1，编码 H.264，4009 bytes
+02:28:40  CarPlay 媒体帧：总计 606，关键帧 1，编码 H.264，3956 bytes
+02:28:40  CarPlay 媒体帧：总计 607，关键帧 1，编码 H.264，3954 bytes
+02:28:40  CarPlay 媒体帧：总计 608，关键帧 1，编码 H.264，3942 bytes
+02:28:40  CarPlay 媒体帧：总计 609，关键帧 1，编码 H.264，3950 bytes
+02:28:40  CarPlay 媒体帧：总计 610，关键帧 1，编码 H.264，3939 bytes
+02:28:40  CarPlay 媒体帧：总计 611，关键帧 1，编码 H.264，3952 bytes
+02:28:40  CarPlay 媒体帧：总计 612，关键帧 1，编码 H.264，3940 bytes
+02:28:40  CarPlay 媒体帧：总计 613，关键帧 1，编码 H.264，3950 bytes
+02:28:40  CarPlay 媒体帧：总计 614，关键帧 1，编码 H.264，3939 bytes
+02:28:40  CarPlay 媒体帧：总计 615，关键帧 1，编码 H.264，3950 bytes
+02:28:40  CarPlay 媒体帧：总计 616，关键帧 1，编码 H.264，3939 bytes
+02:28:40  CarPlay 媒体帧：总计 617，关键帧 1，编码 H.264，3950 bytes
+02:28:40  CarPlay 媒体帧：总计 618，关键帧 1，编码 H.264，3942 bytes
+02:28:40  CarPlay 媒体帧：总计 619，关键帧 1，编码 H.264，3952 bytes
+02:28:40  CarPlay 媒体帧：总计 620，关键帧 1，编码 H.264，3939 bytes
+02:28:40  CarPlay 媒体帧：总计 621，关键帧 1，编码 H.264，3950 bytes
+02:28:40  CarPlay 媒体帧：总计 622，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 623，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 624，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 625，关键帧 1，编码 H.264，3952 bytes
+02:28:41  CarPlay 媒体帧：总计 626，关键帧 1，编码 H.264，3940 bytes
+02:28:41  CarPlay 媒体帧：总计 627，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 628，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 629，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 630，关键帧 1，编码 H.264，3939 bytes
+02:28:41  POST /feedback [0 字节]
+02:28:41  CarPlay 媒体帧：总计 631，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 632，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 633，关键帧 1，编码 H.264，3953 bytes
+02:28:41  CarPlay 媒体帧：总计 634，关键帧 1，编码 H.264，3941 bytes
+02:28:41  CarPlay 媒体帧：总计 635，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 636，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 637，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 638，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 639，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 640，关键帧 1，编码 H.264，3939 bytes
+02:28:41  CarPlay 媒体帧：总计 641，关键帧 1，编码 H.264，3952 bytes
+02:28:41  CarPlay 媒体帧：总计 642，关键帧 1，编码 H.264，3940 bytes
+02:28:41  Erya H.264 sent frame=1100 bytes=399 index=1100
+02:28:41  CarPlay 媒体帧：总计 643，关键帧 1，编码 H.264，3950 bytes
+02:28:41  CarPlay 媒体帧：总计 644，关键帧 1，编码 H.264，3939 bytes
+02:28:41  飞戈已发送真实 CarPlay H.264 画面 frame=1100 bytes=381
+02:28:41  CarPlay 媒体帧：总计 645，关键帧 1，编码 H.264，3950 bytes
+02:28:42  CarPlay 媒体帧：总计 646，关键帧 1，编码 H.264，3939 bytes
+02:28:42  CarPlay 媒体帧：总计 647，关键帧 1，编码 H.264，12197 bytes
+02:28:42  CarPlay 媒体帧：总计 648，关键帧 1，编码 H.264，3164 bytes
+02:28:42  CarPlay 媒体帧：总计 649，关键帧 1，编码 H.264，14595 bytes
+02:28:42  CarPlay 媒体帧：总计 650，关键帧 1，编码 H.264，3740 bytes
+02:28:42  CarPlay 媒体帧：总计 651，关键帧 1，编码 H.264，13986 bytes
+02:28:42  CarPlay 媒体帧：总计 652，关键帧 1，编码 H.264，3633 bytes
+02:28:42  CarPlay 媒体帧：总计 653，关键帧 1，编码 H.264，12712 bytes
+02:28:42  CarPlay 媒体帧：总计 654，关键帧 1，编码 H.264，8303 bytes
+02:28:42  CarPlay 媒体帧：总计 655，关键帧 1，编码 H.264，19079 bytes
+02:28:42  CarPlay 媒体帧：总计 656，关键帧 1，编码 H.264，1143 bytes
+02:28:42  CarPlay 媒体帧：总计 657，关键帧 1，编码 H.264，1563 bytes
+02:28:42  CarPlay 媒体帧：总计 658，关键帧 1，编码 H.264，1525 bytes
+02:28:42  CarPlay 媒体帧：总计 659，关键帧 1，编码 H.264，28677 bytes
+02:28:42  CarPlay 媒体帧：总计 660，关键帧 1，编码 H.264，1004 bytes
+02:28:42  CarPlay 媒体帧：总计 661，关键帧 1，编码 H.264，2891 bytes
+02:28:42  CarPlay 媒体帧：总计 662，关键帧 1，编码 H.264，1727 bytes
+02:28:42  CarPlay 媒体帧：总计 663，关键帧 1，编码 H.264，6695 bytes
+02:28:42  CarPlay 媒体帧：总计 664，关键帧 1，编码 H.264，13068 bytes
+02:28:42  CarPlay 媒体帧：总计 665，关键帧 1，编码 H.264，13213 bytes
+02:28:42  CarPlay 媒体帧：总计 666，关键帧 1，编码 H.264，14824 bytes
+02:28:42  CarPlay 媒体帧：总计 667，关键帧 1，编码 H.264，12824 bytes
+02:28:42  CarPlay 媒体帧：总计 668，关键帧 1，编码 H.264，3348 bytes
+02:28:43  CarPlay 媒体帧：总计 669，关键帧 1，编码 H.264，4376 bytes
+02:28:43  CarPlay 媒体帧：总计 670，关键帧 1，编码 H.264，9406 bytes
+02:28:43  CarPlay 媒体帧：总计 671，关键帧 1，编码 H.264，12298 bytes
+02:28:43  CarPlay 媒体帧：总计 672，关键帧 1，编码 H.264，13028 bytes
+02:28:43  CarPlay 媒体帧：总计 673，关键帧 1，编码 H.264，16631 bytes
+02:28:43  CarPlay 媒体帧：总计 674，关键帧 1，编码 H.264，14255 bytes
+02:28:43  CarPlay 媒体帧：总计 675，关键帧 1，编码 H.264，21601 bytes
+02:28:43  CarPlay 媒体帧：总计 676，关键帧 1，编码 H.264，6048 bytes
+02:28:43  CarPlay 媒体帧：总计 677，关键帧 1，编码 H.264，9702 bytes
+02:28:43  POST /feedback [0 字节]
+02:28:43  CarPlay 媒体帧：总计 678，关键帧 1，编码 H.264，6071 bytes
+02:28:43  CarPlay 媒体帧：总计 679，关键帧 1，编码 H.264，6247 bytes
+02:28:43  CarPlay 媒体帧：总计 680，关键帧 1，编码 H.264，6427 bytes
+02:28:43  CarPlay 媒体帧：总计 681，关键帧 1，编码 H.264，6669 bytes
+02:28:43  CarPlay 媒体帧：总计 682，关键帧 1，编码 H.264，6297 bytes
+02:28:43  CarPlay 媒体帧：总计 683，关键帧 1，编码 H.264，5559 bytes
+02:28:43  CarPlay 媒体帧：总计 684，关键帧 1，编码 H.264，4580 bytes
+02:28:43  CarPlay 媒体帧：总计 685，关键帧 1，编码 H.264，4602 bytes
+02:28:43  CarPlay 媒体帧：总计 686，关键帧 1，编码 H.264，4501 bytes
+02:28:43  CarPlay 媒体帧：总计 687，关键帧 1，编码 H.264，4408 bytes
+02:28:43  CarPlay 媒体帧：总计 688，关键帧 1，编码 H.264，4410 bytes
+02:28:44  CarPlay 媒体帧：总计 689，关键帧 1，编码 H.264，12231 bytes
+02:28:44  CarPlay 媒体帧：总计 690，关键帧 1，编码 H.264，21997 bytes
+02:28:44  CarPlay 媒体帧：总计 691，关键帧 1，编码 H.264，7707 bytes
+02:28:44  CarPlay 媒体帧：总计 692，关键帧 1，编码 H.264，12452 bytes
+02:28:44  CarPlay 媒体帧：总计 693，关键帧 1，编码 H.264，24782 bytes
+02:28:44  CarPlay 媒体帧：总计 694，关键帧 1，编码 H.264，12589 bytes
+02:28:44  CarPlay 媒体帧：总计 695，关键帧 1，编码 H.264，11162 bytes
+02:28:44  CarPlay 媒体帧：总计 696，关键帧 1，编码 H.264，2937 bytes
+02:28:44  CarPlay 媒体帧：总计 697，关键帧 1，编码 H.264，3233 bytes
+02:28:44  CarPlay 媒体帧：总计 698，关键帧 1，编码 H.264，9382 bytes
+02:28:44  CarPlay 媒体帧：总计 699，关键帧 1，编码 H.264，9379 bytes
+02:28:44  CarPlay 媒体帧：总计 700，关键帧 1，编码 H.264，18892 bytes
+02:28:44  CarPlay 媒体帧：总计 701，关键帧 1，编码 H.264，12394 bytes
+02:28:44  CarPlay 媒体帧：总计 702，关键帧 1，编码 H.264，12105 bytes
+02:28:44  CarPlay 媒体帧：总计 703，关键帧 1，编码 H.264，31969 bytes
+02:28:44  CarPlay 媒体帧：总计 704，关键帧 1，编码 H.264，7206 bytes
+02:28:44  CarPlay 媒体帧：总计 705，关键帧 1，编码 H.264，13907 bytes
+02:28:45  CarPlay 媒体帧：总计 706，关键帧 1，编码 H.264，3331 bytes
+02:28:45  CarPlay 媒体帧：总计 707，关键帧 1，编码 H.264，14039 bytes
+02:28:45  CarPlay 媒体帧：总计 708，关键帧 1，编码 H.264，3808 bytes
+02:28:45  CarPlay 媒体帧：总计 709，关键帧 1，编码 H.264，12470 bytes
+02:28:45  CarPlay 媒体帧：总计 710，关键帧 1，编码 H.264，3906 bytes
+02:28:45  CarPlay 媒体帧：总计 711，关键帧 1，编码 H.264，1768 bytes
+02:28:45  CarPlay 媒体帧：总计 712，关键帧 1，编码 H.264，2067 bytes
+02:28:45  CarPlay 媒体帧：总计 713，关键帧 1，编码 H.264，16401 bytes
+02:28:45  POST /feedback [0 字节]
+02:28:45  CarPlay 媒体帧：总计 714，关键帧 1，编码 H.264，4490 bytes
+02:28:45  CarPlay 媒体帧：总计 715，关键帧 1，编码 H.264，3046 bytes
+02:28:45  CarPlay 媒体帧：总计 716，关键帧 1，编码 H.264，26788 bytes
+02:28:45  Erya H.264 sent frame=1200 bytes=30631 index=1200
+02:28:45  CarPlay 媒体帧：总计 717，关键帧 1，编码 H.264，1666 bytes
+02:28:45  飞戈已发送真实 CarPlay H.264 画面 frame=1200 bytes=1729
+02:28:45  CarPlay 媒体帧：总计 718，关键帧 1，编码 H.264，1758 bytes
+02:28:45  CarPlay 媒体帧：总计 719，关键帧 1，编码 H.264，2499 bytes
+02:28:45  CarPlay 媒体帧：总计 720，关键帧 1，编码 H.264，12644 bytes
+02:28:45  CarPlay 媒体帧：总计 721，关键帧 1，编码 H.264，16779 bytes
+02:28:45  CarPlay 媒体帧：总计 722，关键帧 1，编码 H.264，16700 bytes
+02:28:45  CarPlay 媒体帧：总计 723，关键帧 1，编码 H.264，15154 bytes
+02:28:45  CarPlay 媒体帧：总计 724，关键帧 1，编码 H.264，17133 bytes
+02:28:46  CarPlay 媒体帧：总计 725，关键帧 1，编码 H.264，10791 bytes
+02:28:46  CarPlay 媒体帧：总计 726，关键帧 1，编码 H.264，8855 bytes
+02:28:46  CarPlay 媒体帧：总计 727，关键帧 1，编码 H.264，8420 bytes
+02:28:46  CarPlay 媒体帧：总计 728，关键帧 1，编码 H.264，17443 bytes
+02:28:46  CarPlay 媒体帧：总计 729，关键帧 1，编码 H.264，32794 bytes
+02:28:46  CarPlay 媒体帧：总计 730，关键帧 1，编码 H.264，25058 bytes
+02:28:46  CarPlay 媒体帧：总计 731，关键帧 1，编码 H.264，36670 bytes
+02:28:46  CarPlay 媒体帧：总计 732，关键帧 1，编码 H.264，24905 bytes
+02:28:46  CarPlay 媒体帧：总计 733，关键帧 1，编码 H.264，26401 bytes
+02:28:46  CarPlay 媒体帧：总计 734，关键帧 1，编码 H.264，2897 bytes
+02:28:46  CarPlay 媒体帧：总计 735，关键帧 1，编码 H.264，8918 bytes
+02:28:46  CarPlay 媒体帧：总计 736，关键帧 1，编码 H.264，14081 bytes
+02:28:46  CarPlay 媒体帧：总计 737，关键帧 1，编码 H.264，15172 bytes
+02:28:46  CarPlay 媒体帧：总计 738，关键帧 1，编码 H.264，40182 bytes
+02:28:46  CarPlay 媒体帧：总计 739，关键帧 1，编码 H.264，1571 bytes
+02:28:46  CarPlay 媒体帧：总计 740，关键帧 1，编码 H.264，8117 bytes
+02:28:46  CarPlay 媒体帧：总计 741，关键帧 1，编码 H.264，3221 bytes
+02:28:46  CarPlay 媒体帧：总计 742，关键帧 1，编码 H.264，16751 bytes
+02:28:46  CarPlay 媒体帧：总计 743，关键帧 1，编码 H.264，7321 bytes
+02:28:46  CarPlay 媒体帧：总计 744，关键帧 1，编码 H.264，20373 bytes
+02:28:47  CarPlay 媒体帧：总计 745，关键帧 1，编码 H.264，22681 bytes
+02:28:47  CarPlay 媒体帧：总计 746，关键帧 1，编码 H.264，20183 bytes
+02:28:47  CarPlay 媒体帧：总计 747，关键帧 1，编码 H.264，10853 bytes
+02:28:47  CarPlay 媒体帧：总计 748，关键帧 1，编码 H.264，30104 bytes
+02:28:47  CarPlay 媒体帧：总计 749，关键帧 1，编码 H.264，17309 bytes
+02:28:47  CarPlay 媒体帧：总计 750，关键帧 1，编码 H.264，12413 bytes
+02:28:47  CarPlay 媒体帧：总计 751，关键帧 1，编码 H.264，15347 bytes
+02:28:47  POST /feedback [0 字节]
+02:28:47  CarPlay 媒体帧：总计 752，关键帧 1，编码 H.264，12503 bytes
+02:28:47  CarPlay 媒体帧：总计 753，关键帧 1，编码 H.264，31849 bytes
+02:28:47  CarPlay 媒体帧：总计 754，关键帧 1，编码 H.264，15059 bytes
+02:28:47  CarPlay 媒体帧：总计 755，关键帧 1，编码 H.264，33704 bytes
+02:28:47  CarPlay 媒体帧：总计 756，关键帧 1，编码 H.264，22285 bytes
+02:28:47  CarPlay 媒体帧：总计 757，关键帧 1，编码 H.264，42692 bytes
+02:28:47  CarPlay 媒体帧：总计 758，关键帧 1，编码 H.264，24330 bytes
+02:28:47  CarPlay 媒体帧：总计 759，关键帧 1，编码 H.264，24446 bytes
+02:28:47  CarPlay 媒体帧：总计 760，关键帧 1，编码 H.264，6987 bytes
+02:28:47  CarPlay 媒体帧：总计 761，关键帧 1，编码 H.264，16867 bytes
+02:28:47  CarPlay 媒体帧：总计 762，关键帧 1，编码 H.264，22349 bytes
+02:28:47  CarPlay 媒体帧：总计 763，关键帧 1，编码 H.264，3177 bytes
+02:28:47  CarPlay 媒体帧：总计 764，关键帧 1，编码 H.264，21695 bytes
+02:28:48  CarPlay 媒体帧：总计 765，关键帧 1，编码 H.264，23275 bytes
+02:28:48  CarPlay 媒体帧：总计 766，关键帧 1，编码 H.264，32089 bytes
+02:28:48  CarPlay 媒体帧：总计 767，关键帧 1，编码 H.264，21297 bytes
+02:28:48  CarPlay 媒体帧：总计 768，关键帧 1，编码 H.264，36194 bytes
+02:28:48  CarPlay 媒体帧：总计 769，关键帧 1，编码 H.264，27639 bytes
+02:28:48  CarPlay 媒体帧：总计 770，关键帧 1，编码 H.264，22667 bytes
+02:28:48  CarPlay 媒体帧：总计 771，关键帧 1，编码 H.264，14226 bytes
+02:28:48  CarPlay 媒体帧：总计 772，关键帧 1，编码 H.264，6084 bytes
+02:28:48  CarPlay 媒体帧：总计 773，关键帧 1，编码 H.264，7481 bytes
+02:28:48  CarPlay 媒体帧：总计 774，关键帧 1，编码 H.264，4444 bytes
+02:28:48  CarPlay 媒体帧：总计 775，关键帧 1，编码 H.264，19961 bytes
+02:28:48  CarPlay 媒体帧：总计 776，关键帧 1，编码 H.264，21879 bytes
+02:28:48  CarPlay 媒体帧：总计 777，关键帧 1，编码 H.264，39028 bytes
+02:28:48  CarPlay 媒体帧：总计 778，关键帧 1，编码 H.264，15759 bytes
+02:28:48  CarPlay 媒体帧：总计 779，关键帧 1，编码 H.264，12661 bytes
+02:28:48  CarPlay 媒体帧：总计 780，关键帧 1，编码 H.264，14277 bytes
+02:28:48  CarPlay 媒体帧：总计 781，关键帧 1，编码 H.264，16645 bytes
+02:28:48  CarPlay 媒体帧：总计 782，关键帧 1，编码 H.264，8469 bytes
+02:28:48  CarPlay 媒体帧：总计 783，关键帧 1，编码 H.264，11307 bytes
+02:28:48  CarPlay 媒体帧：总计 784，关键帧 1，编码 H.264，13777 bytes
+02:28:48  CarPlay 媒体帧：总计 785，关键帧 1，编码 H.264，21653 bytes
+02:28:48  CarPlay 媒体帧：总计 786，关键帧 1，编码 H.264，16538 bytes
+02:28:49  CarPlay 媒体帧：总计 787，关键帧 1，编码 H.264，28209 bytes
+02:28:49  CarPlay 媒体帧：总计 788，关键帧 1，编码 H.264，20307 bytes
+02:28:49  CarPlay 媒体帧：总计 789，关键帧 1，编码 H.264，30159 bytes
+02:28:49  CarPlay 媒体帧：总计 790，关键帧 1，编码 H.264，3329 bytes
+02:28:49  CarPlay 媒体帧：总计 791，关键帧 1，编码 H.264，11600 bytes
+02:28:49  CarPlay 媒体帧：总计 792，关键帧 1，编码 H.264，1273 bytes
+02:28:49  CarPlay 媒体帧：总计 793，关键帧 1，编码 H.264，712 bytes
+02:28:49  CarPlay 媒体帧：总计 794，关键帧 1，编码 H.264，704 bytes
+02:28:49  Erya H.264 sent frame=1300 bytes=45279 index=1300
+02:28:49  CarPlay 媒体帧：总计 795，关键帧 1，编码 H.264，8181 bytes
+02:28:49  飞戈已发送真实 CarPlay H.264 画面 frame=1300 bytes=5274
+02:28:49  POST /feedback [0 字节]
+02:28:49  CarPlay 媒体帧：总计 796，关键帧 1，编码 H.264，5608 bytes
+02:28:49  CarPlay 媒体帧：总计 797，关键帧 1，编码 H.264，848 bytes
+02:28:49  CarPlay 媒体帧：总计 798，关键帧 1，编码 H.264，708 bytes
+02:28:49  CarPlay 媒体帧：总计 799，关键帧 1，编码 H.264，6637 bytes
+02:28:49  CarPlay 媒体帧：总计 800，关键帧 1，编码 H.264，11312 bytes
+02:28:49  CarPlay 媒体帧：总计 801，关键帧 1，编码 H.264，9429 bytes
+02:28:49  CarPlay 媒体帧：总计 802，关键帧 1，编码 H.264，13238 bytes
+02:28:49  CarPlay 媒体帧：总计 803，关键帧 1，编码 H.264，22419 bytes
+02:28:49  CarPlay 媒体帧：总计 804，关键帧 1，编码 H.264，20248 bytes
+02:28:49  CarPlay 媒体帧：总计 805，关键帧 1，编码 H.264，24933 bytes
+02:28:50  CarPlay 媒体帧：总计 806，关键帧 1，编码 H.264，15540 bytes
+02:28:50  CarPlay 媒体帧：总计 807，关键帧 1，编码 H.264，10941 bytes
+02:28:50  CarPlay 媒体帧：总计 808，关键帧 1，编码 H.264，5890 bytes
+02:28:50  CarPlay 媒体帧：总计 809，关键帧 1，编码 H.264，6703 bytes
+02:28:50  CarPlay 媒体帧：总计 810，关键帧 1，编码 H.264，5276 bytes
+02:28:50  CarPlay 媒体帧：总计 811，关键帧 1，编码 H.264，6424 bytes
+02:28:50  CarPlay 媒体帧：总计 812，关键帧 1，编码 H.264，5251 bytes
+02:28:50  CarPlay 媒体帧：总计 813，关键帧 1，编码 H.264，5027 bytes
+02:28:50  CarPlay 媒体帧：总计 814，关键帧 1，编码 H.264，4987 bytes
+02:28:50  CarPlay 媒体帧：总计 815，关键帧 1，编码 H.264，4954 bytes
+02:28:50  CarPlay 媒体帧：总计 816，关键帧 1，编码 H.264，4962 bytes
+02:28:50  CarPlay 媒体帧：总计 817，关键帧 1，编码 H.264，4946 bytes
+02:28:50  CarPlay 媒体帧：总计 818，关键帧 1，编码 H.264，4958 bytes
+02:28:50  CarPlay 媒体帧：总计 819，关键帧 1，编码 H.264，4945 bytes
+02:28:50  CarPlay 媒体帧：总计 820，关键帧 1，编码 H.264，4958 bytes
+02:28:50  CarPlay 媒体帧：总计 821，关键帧 1，编码 H.264，4945 bytes
+02:28:50  CarPlay 媒体帧：总计 822，关键帧 1，编码 H.264，4958 bytes
+02:28:50  CarPlay 媒体帧：总计 823，关键帧 1，编码 H.264，4948 bytes
+02:28:50  CarPlay 媒体帧：总计 824，关键帧 1，编码 H.264，4960 bytes
+02:28:50  CarPlay 媒体帧：总计 825，关键帧 1，编码 H.264，4945 bytes
+02:28:50  CarPlay 媒体帧：总计 826，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 827，关键帧 1，编码 H.264，4945 bytes
+02:28:51  CarPlay 媒体帧：总计 828，关键帧 1，编码 H.264，4960 bytes
+02:28:51  CarPlay 媒体帧：总计 829，关键帧 1，编码 H.264，4946 bytes
+02:28:51  CarPlay 媒体帧：总计 830，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 831，关键帧 1，编码 H.264，4945 bytes
+02:28:51  CarPlay 媒体帧：总计 832，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 833，关键帧 1，编码 H.264，4945 bytes
+02:28:51  CarPlay 媒体帧：总计 834，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 835，关键帧 1，编码 H.264，4945 bytes
+02:28:51  POST /feedback [0 字节]
+02:28:51  CarPlay 媒体帧：总计 836，关键帧 1，编码 H.264，4961 bytes
+02:28:51  CarPlay 媒体帧：总计 837，关键帧 1，编码 H.264，4947 bytes
+02:28:51  CarPlay 媒体帧：总计 838，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 839，关键帧 1，编码 H.264，4945 bytes
+02:28:51  CarPlay 媒体帧：总计 840，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 841，关键帧 1，编码 H.264，4945 bytes
+02:28:51  CarPlay 媒体帧：总计 842，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 843，关键帧 1，编码 H.264，4945 bytes
+02:28:51  CarPlay 媒体帧：总计 844，关键帧 1，编码 H.264，4958 bytes
+02:28:51  CarPlay 媒体帧：总计 845，关键帧 1，编码 H.264，4947 bytes
+02:28:51  CarPlay 媒体帧：总计 846，关键帧 1，编码 H.264，4959 bytes
+02:28:51  CarPlay 媒体帧：总计 847，关键帧 1，编码 H.264，6224 bytes
+02:28:51  CarPlay 媒体帧：总计 848，关键帧 1，编码 H.264，5128 bytes
+02:28:51  CarPlay 媒体帧：总计 849，关键帧 1，编码 H.264，5023 bytes
+02:28:52  CarPlay 媒体帧：总计 850，关键帧 1，编码 H.264，4982 bytes
+02:28:52  CarPlay 媒体帧：总计 851，关键帧 1，编码 H.264，4948 bytes
+02:28:52  CarPlay 媒体帧：总计 852，关键帧 1，编码 H.264，4962 bytes
+02:28:52  CarPlay 媒体帧：总计 853，关键帧 1，编码 H.264，4947 bytes
+02:28:52  CarPlay 媒体帧：总计 854，关键帧 1，编码 H.264，4959 bytes
+02:28:52  CarPlay 媒体帧：总计 855，关键帧 1，编码 H.264，4945 bytes
+02:28:52  CarPlay 媒体帧：总计 856，关键帧 1，编码 H.264，4959 bytes
+02:28:52  CarPlay 媒体帧：总计 857，关键帧 1，编码 H.264，4945 bytes
+02:28:52  CarPlay 媒体帧：总计 858，关键帧 1，编码 H.264，4961 bytes
+02:28:52  CarPlay 媒体帧：总计 859，关键帧 1，编码 H.264，4946 bytes
+02:28:52  系统画中画已开启
+02:28:52  CarPlay 媒体帧：总计 860，关键帧 1，编码 H.264，4959 bytes
+02:28:52  CarPlay 媒体帧：总计 861，关键帧 1，编码 H.264，4945 bytes
+02:28:52  CarPlay 媒体帧：总计 862，关键帧 1，编码 H.264，4959 bytes
+02:28:52  CarPlay 媒体帧：总计 863，关键帧 1，编码 H.264，4945 bytes
+02:28:52  CarPlay 媒体帧：总计 864，关键帧 1，编码 H.264，4959 bytes
+02:28:52  CarPlay 媒体帧：总计 865，关键帧 1，编码 H.264，4948 bytes
+02:28:52  CarPlay 媒体帧：总计 866，关键帧 1，编码 H.264，4961 bytes
+02:28:52  CarPlay 媒体帧：总计 867，关键帧 1，编码 H.264，6505 bytes
+02:28:52  CarPlay 媒体帧：总计 868，关键帧 1，编码 H.264，5114 bytes
+02:28:52  CarPlay 媒体帧：总计 869，关键帧 1，编码 H.264，6667 bytes
+02:28:52  浏览器输出收到视频：总计 900，关键帧 2，H.264，6667 bytes
+02:28:53  CarPlay 媒体帧：总计 870，关键帧 1，编码 H.264，5156 bytes
+02:28:53  Erya H.264 sent frame=1400 bytes=521 index=1400
+02:28:53  CarPlay 媒体帧：总计 871，关键帧 1，编码 H.264，6601 bytes
+02:28:53  CarPlay 媒体帧：总计 872，关键帧 1，编码 H.264，5150 bytes
+02:28:53  飞戈已发送真实 CarPlay H.264 画面 frame=1400 bytes=576
+02:28:53  CarPlay 媒体帧：总计 873，关键帧 1，编码 H.264，5035 bytes
+02:28:53  CarPlay 媒体帧：总计 874，关键帧 1，编码 H.264，4971 bytes
+02:28:53  CarPlay 媒体帧：总计 875，关键帧 1，编码 H.264，4951 bytes
+02:28:53  CarPlay 媒体帧：总计 876，关键帧 1，编码 H.264，4961 bytes
+02:28:53  CarPlay 媒体帧：总计 877，关键帧 1，编码 H.264，4946 bytes
+02:28:53  CarPlay 媒体帧：总计 878，关键帧 1，编码 H.264，4958 bytes
+02:28:53  CarPlay 媒体帧：总计 879，关键帧 1，编码 H.264，4946 bytes
+02:28:53  POST /feedback [0 字节]
+02:28:53  CarPlay 媒体帧：总计 880，关键帧 1，编码 H.264，4958 bytes
+02:28:53  CarPlay 媒体帧：总计 881，关键帧 1，编码 H.264，6308 bytes
+02:28:53  CarPlay 媒体帧：总计 882，关键帧 1，编码 H.264，5115 bytes
+02:28:53  CarPlay 媒体帧：总计 883，关键帧 1，编码 H.264，6326 bytes
+02:28:53  CarPlay 媒体帧：总计 884，关键帧 1，编码 H.264，5113 bytes
+02:28:53  CarPlay 媒体帧：总计 885，关键帧 1，编码 H.264，6347 bytes
+02:28:53  CarPlay 媒体帧：总计 886，关键帧 1，编码 H.264，5128 bytes
+02:28:53  CarPlay 媒体帧：总计 887，关键帧 1，编码 H.264，5008 bytes
+02:28:53  CarPlay 媒体帧：总计 888，关键帧 1，编码 H.264，4979 bytes
+02:28:53  CarPlay 媒体帧：总计 889，关键帧 1，编码 H.264，4954 bytes
+02:28:53  CarPlay 媒体帧：总计 890，关键帧 1，编码 H.264，6249 bytes
+02:28:53  CarPlay 媒体帧：总计 891，关键帧 1，编码 H.264，5112 bytes
+02:28:53  CarPlay 媒体帧：总计 892，关键帧 1，编码 H.264，5042 bytes
+02:28:53  系统画中画已关闭
+02:28:54  CarPlay 媒体帧：总计 893，关键帧 1，编码 H.264，4988 bytes
+02:28:54  CarPlay 媒体帧：总计 894，关键帧 1，编码 H.264，4968 bytes
+02:28:54  CarPlay 媒体帧：总计 895，关键帧 1，编码 H.264，4952 bytes
+02:28:54  CarPlay 媒体帧：总计 896，关键帧 1，编码 H.264，4960 bytes
+02:28:54  CarPlay 媒体帧：总计 897，关键帧 1，编码 H.264，4943 bytes
+02:28:54  CarPlay 媒体帧：总计 898，关键帧 1，编码 H.264，4956 bytes
+02:28:54  CarPlay 媒体帧：总计 899，关键帧 1，编码 H.264，4943 bytes
+02:28:54  CarPlay 媒体帧：总计 900，关键帧 1，编码 H.264，6210 bytes
+02:28:54  CarPlay 媒体帧：总计 901，关键帧 1，编码 H.264，5116 bytes
+02:28:54  CarPlay 媒体帧：总计 902，关键帧 1，编码 H.264，5038 bytes
+02:28:54  CarPlay 媒体帧：总计 903，关键帧 1，编码 H.264，4984 bytes
+02:28:54  CarPlay 媒体帧：总计 904，关键帧 1，编码 H.264，4973 bytes
+02:28:54  CarPlay 媒体帧：总计 905，关键帧 1，编码 H.264，4958 bytes
+02:28:54  CarPlay 媒体帧：总计 906，关键帧 1，编码 H.264，4969 bytes
+02:28:54  CarPlay 媒体帧：总计 907，关键帧 1，编码 H.264，4956 bytes
+02:28:54  CarPlay 媒体帧：总计 908，关键帧 1，编码 H.264，4969 bytes
+02:28:54  CarPlay 媒体帧：总计 909，关键帧 1，编码 H.264，4959 bytes
+02:28:54  CarPlay 媒体帧：总计 910，关键帧 1，编码 H.264，5333 bytes
+02:28:54  CarPlay 媒体帧：总计 911，关键帧 1，编码 H.264，5060 bytes
+02:28:54  CarPlay 媒体帧：总计 912，关键帧 1，编码 H.264，5286 bytes
+02:28:55  CarPlay 媒体帧：总计 913，关键帧 1，编码 H.264，5050 bytes
+02:28:55  CarPlay 媒体帧：总计 914，关键帧 1，编码 H.264，5474 bytes
+02:28:55  CarPlay 媒体帧：总计 915，关键帧 1，编码 H.264，5051 bytes
+02:28:55  CarPlay 媒体帧：总计 916，关键帧 1，编码 H.264，4992 bytes
+02:28:55  CarPlay 媒体帧：总计 917，关键帧 1，编码 H.264，4958 bytes
+02:28:55  CarPlay 媒体帧：总计 918，关键帧 1，编码 H.264，5329 bytes
+02:28:55  CarPlay 媒体帧：总计 919，关键帧 1，编码 H.264，5058 bytes
+02:28:55  CarPlay 媒体帧：总计 920，关键帧 1，编码 H.264，5404 bytes
+02:28:55  CarPlay 媒体帧：总计 921，关键帧 1，编码 H.264，5047 bytes
+02:28:55  POST /feedback [0 字节]
+02:28:55  CarPlay 媒体帧：总计 922，关键帧 1，编码 H.264，5375 bytes
+02:28:55  CarPlay 媒体帧：总计 923，关键帧 1，编码 H.264，5056 bytes
+02:28:55  CarPlay 媒体帧：总计 924，关键帧 1，编码 H.264，4996 bytes
+02:28:55  CarPlay 媒体帧：总计 925，关键帧 1，编码 H.264，4965 bytes
+02:28:55  CarPlay 媒体帧：总计 926，关键帧 1，编码 H.264，4957 bytes
+02:28:55  CarPlay 媒体帧：总计 927，关键帧 1，编码 H.264，5345 bytes
+02:28:55  CarPlay 媒体帧：总计 928，关键帧 1，编码 H.264，5078 bytes
+02:28:55  CarPlay 媒体帧：总计 929，关键帧 1，编码 H.264，4976 bytes
+02:28:55  CarPlay 媒体帧：总计 930，关键帧 1，编码 H.264，4964 bytes
+02:28:55  CarPlay 媒体帧：总计 931，关键帧 1，编码 H.264，5329 bytes
+02:28:55  CarPlay 媒体帧：总计 932，关键帧 1，编码 H.264，5051 bytes
+02:28:55  CarPlay 媒体帧：总计 933，关键帧 1，编码 H.264，5196 bytes
+02:28:56  CarPlay 媒体帧：总计 934，关键帧 1，编码 H.264，5010 bytes
+02:28:56  CarPlay 媒体帧：总计 935，关键帧 1，编码 H.264，5233 bytes
+02:28:56  CarPlay 媒体帧：总计 936，关键帧 1，编码 H.264，5031 bytes
+02:28:56  CarPlay 媒体帧：总计 937，关键帧 1，编码 H.264，5208 bytes
+02:28:56  CarPlay 媒体帧：总计 938，关键帧 1，编码 H.264，5026 bytes
+02:28:56  CarPlay 媒体帧：总计 939，关键帧 1，编码 H.264，4962 bytes
+02:28:56  CarPlay 媒体帧：总计 940，关键帧 1，编码 H.264，4958 bytes
+02:28:56  CarPlay 媒体帧：总计 941，关键帧 1，编码 H.264，5433 bytes
+02:28:56  CarPlay 媒体帧：总计 942，关键帧 1，编码 H.264，5100 bytes
+02:28:56  CarPlay 媒体帧：总计 943，关键帧 1，编码 H.264，4973 bytes
+02:28:56  CarPlay 媒体帧：总计 944，关键帧 1，编码 H.264，4966 bytes
+02:28:56  CarPlay 媒体帧：总计 945，关键帧 1，编码 H.264，4946 bytes
+02:28:56  CarPlay 媒体帧：总计 946，关键帧 1，编码 H.264，4968 bytes
+02:28:56  CarPlay 媒体帧：总计 947，关键帧 1，编码 H.264，5380 bytes
+02:28:56  CarPlay 媒体帧：总计 948，关键帧 1，编码 H.264，5060 bytes
+02:28:56  CarPlay 媒体帧：总计 949，关键帧 1，编码 H.264，5289 bytes
+02:28:56  Erya H.264 sent frame=1500 bytes=508 index=1500
+02:28:56  CarPlay 媒体帧：总计 950，关键帧 1，编码 H.264，5068 bytes
+02:28:56  飞戈已发送真实 CarPlay H.264 画面 frame=1500 bytes=528
+02:28:56  CarPlay 媒体帧：总计 951，关键帧 1，编码 H.264，48759 bytes
+02:28:56  CarPlay 媒体帧：总计 952，关键帧 1，编码 H.264，7337 bytes
+02:28:56  CarPlay 媒体帧：总计 953，关键帧 1，编码 H.264，4465 bytes
+02:28:57  CarPlay 媒体帧：总计 954，关键帧 1，编码 H.264，1267 bytes
+02:28:57  CarPlay 媒体帧：总计 955，关键帧 1，编码 H.264，2549 bytes
+02:28:57  CarPlay 媒体帧：总计 956，关键帧 1，编码 H.264，3420 bytes
+02:28:57  CarPlay 媒体帧：总计 957，关键帧 1，编码 H.264，15480 bytes
+02:28:57  CarPlay 媒体帧：总计 958，关键帧 1，编码 H.264，13247 bytes
+02:28:57  CarPlay 媒体帧：总计 959，关键帧 1，编码 H.264，9321 bytes
+02:28:57  CarPlay 媒体帧：总计 960，关键帧 1，编码 H.264，11805 bytes
+02:28:57  CarPlay 媒体帧：总计 961，关键帧 1，编码 H.264，19774 bytes
+02:28:57  POST /feedback [0 字节]
+02:28:57  CarPlay 媒体帧：总计 962，关键帧 1，编码 H.264，15818 bytes
+02:28:57  CarPlay 媒体帧：总计 963，关键帧 1，编码 H.264，15089 bytes
+02:28:57  CarPlay 媒体帧：总计 964，关键帧 1，编码 H.264，5086 bytes
+02:28:57  CarPlay 媒体帧：总计 965，关键帧 1，编码 H.264，14191 bytes
+02:28:57  CarPlay 媒体帧：总计 966，关键帧 1，编码 H.264，8275 bytes
+02:28:57  CarPlay 媒体帧：总计 967，关键帧 1，编码 H.264，6817 bytes
+02:28:57  CarPlay 媒体帧：总计 968，关键帧 1，编码 H.264，11874 bytes
+02:28:57  CarPlay 媒体帧：总计 969，关键帧 1，编码 H.264，3059 bytes
+02:28:57  CarPlay 媒体帧：总计 970，关键帧 1，编码 H.264，930 bytes
+02:28:58  CarPlay 媒体帧：总计 971，关键帧 1，编码 H.264，1464 bytes
+02:28:58  CarPlay 媒体帧：总计 972，关键帧 1，编码 H.264，2474 bytes
+02:28:58  CarPlay 媒体帧：总计 973，关键帧 1，编码 H.264，8347 bytes
+02:28:58  CarPlay 媒体帧：总计 974，关键帧 1，编码 H.264，9187 bytes
+02:28:58  CarPlay 媒体帧：总计 975，关键帧 1，编码 H.264，11259 bytes
+02:28:58  CarPlay 媒体帧：总计 976，关键帧 1，编码 H.264，11635 bytes
+02:28:58  CarPlay 媒体帧：总计 977，关键帧 1，编码 H.264，12344 bytes
+02:28:58  CarPlay 媒体帧：总计 978，关键帧 1，编码 H.264，15098 bytes
+02:28:58  CarPlay 媒体帧：总计 979，关键帧 1，编码 H.264，12579 bytes
+02:28:58  CarPlay 媒体帧：总计 980，关键帧 1，编码 H.264，3668 bytes
+02:28:58  CarPlay 媒体帧：总计 981，关键帧 1，编码 H.264，3602 bytes
+02:28:58  CarPlay 媒体帧：总计 982，关键帧 1，编码 H.264，9557 bytes
+02:28:58  CarPlay 媒体帧：总计 983，关键帧 1，编码 H.264，10759 bytes
+02:28:58  CarPlay 媒体帧：总计 984，关键帧 1，编码 H.264，42156 bytes
+02:28:58  CarPlay 媒体帧：总计 985，关键帧 1，编码 H.264，14191 bytes
+02:28:58  CarPlay 媒体帧：总计 986，关键帧 1，编码 H.264，15152 bytes
+02:28:58  CarPlay 媒体帧：总计 987，关键帧 1，编码 H.264，590 bytes
+02:28:59  CarPlay 媒体帧：总计 988，关键帧 1，编码 H.264，960 bytes
+02:28:59  CarPlay 媒体帧：总计 989，关键帧 1，编码 H.264，1232 bytes
+02:28:59  CarPlay 媒体帧：总计 990，关键帧 1，编码 H.264，1849 bytes
+02:28:59  CarPlay 媒体帧：总计 991，关键帧 1，编码 H.264，1748 bytes
+02:28:59  CarPlay 媒体帧：总计 992，关键帧 1，编码 H.264，2476 bytes
+02:28:59  CarPlay 媒体帧：总计 993，关键帧 1，编码 H.264，3401 bytes
+02:28:59  CarPlay 媒体帧：总计 994，关键帧 1，编码 H.264，4968 bytes
+02:28:59  POST /feedback [0 字节]
+02:28:59  CarPlay 媒体帧：总计 995，关键帧 1，编码 H.264，10827 bytes
+02:28:59  CarPlay 媒体帧：总计 996，关键帧 1，编码 H.264，6005 bytes
+02:28:59  CarPlay 媒体帧：总计 997，关键帧 1，编码 H.264，5936 bytes
+02:28:59  CarPlay 媒体帧：总计 998，关键帧 1，编码 H.264，4205 bytes
+02:28:59  CarPlay 媒体帧：总计 999，关键帧 1，编码 H.264，3968 bytes
+02:28:59  CarPlay 媒体帧：总计 1000，关键帧 1，编码 H.264，3874 bytes
+02:28:59  CarPlay 媒体帧：总计 1001，关键帧 1，编码 H.264，3859 bytes
+02:28:59  CarPlay 媒体帧：总计 1002，关键帧 1，编码 H.264，3846 bytes
+02:28:59  CarPlay 媒体帧：总计 1003，关键帧 1，编码 H.264，3855 bytes
+02:28:59  CarPlay 媒体帧：总计 1004，关键帧 1，编码 H.264，3846 bytes
+02:28:59  CarPlay 媒体帧：总计 1005，关键帧 1，编码 H.264，7484 bytes
+02:29:00  CarPlay 媒体帧：总计 1006，关键帧 1，编码 H.264，4597 bytes
+02:29:00  CarPlay 媒体帧：总计 1007，关键帧 1，编码 H.264，11575 bytes
+02:29:00  CarPlay 媒体帧：总计 1008，关键帧 1，编码 H.264，5203 bytes
+02:29:00  CarPlay 媒体帧：总计 1009，关键帧 1，编码 H.264，9668 bytes
+02:29:00  CarPlay 媒体帧：总计 1010，关键帧 1，编码 H.264，4929 bytes
+02:29:00  CarPlay 媒体帧：总计 1011，关键帧 1，编码 H.264，8386 bytes
+02:29:00  CarPlay 媒体帧：总计 1012，关键帧 1，编码 H.264，4738 bytes
+02:29:00  CarPlay 媒体帧：总计 1013，关键帧 1，编码 H.264，9240 bytes
+02:29:00  CarPlay 媒体帧：总计 1014，关键帧 1，编码 H.264，4880 bytes
+02:29:00  CarPlay 媒体帧：总计 1015，关键帧 1，编码 H.264，8746 bytes
+02:29:00  Erya H.264 sent frame=1600 bytes=2738 index=1600
+02:29:00  CarPlay 媒体帧：总计 1016，关键帧 1，编码 H.264，4743 bytes
+02:29:00  飞戈已发送真实 CarPlay H.264 画面 frame=1600 bytes=976
+02:29:00  CarPlay 媒体帧：总计 1017，关键帧 1，编码 H.264，8680 bytes
+02:29:00  CarPlay 媒体帧：总计 1018，关键帧 1，编码 H.264，4910 bytes
+02:29:00  CarPlay 媒体帧：总计 1019，关键帧 1，编码 H.264，10520 bytes
+02:29:00  CarPlay 媒体帧：总计 1020，关键帧 1，编码 H.264，4963 bytes
+02:29:00  CarPlay 媒体帧：总计 1021，关键帧 1，编码 H.264，10482 bytes
+02:29:00  CarPlay 媒体帧：总计 1022，关键帧 1，编码 H.264，5104 bytes
+02:29:00  CarPlay 媒体帧：总计 1023，关键帧 1，编码 H.264，8581 bytes
+02:29:00  CarPlay 媒体帧：总计 1024，关键帧 1，编码 H.264，4844 bytes
+02:29:00  CarPlay 媒体帧：总计 1025，关键帧 1，编码 H.264，6693 bytes
+02:29:01  CarPlay 媒体帧：总计 1026，关键帧 1，编码 H.264，4490 bytes
+02:29:01  CarPlay 媒体帧：总计 1027，关键帧 1，编码 H.264，9861 bytes
+02:29:01  CarPlay 媒体帧：总计 1028，关键帧 1，编码 H.264，4914 bytes
+02:29:01  CarPlay 媒体帧：总计 1029，关键帧 1，编码 H.264，6740 bytes
+02:29:01  CarPlay 媒体帧：总计 1030，关键帧 1，编码 H.264，4600 bytes
+02:29:01  CarPlay 媒体帧：总计 1031，关键帧 1，编码 H.264，7435 bytes
+02:29:01  CarPlay 媒体帧：总计 1032，关键帧 1，编码 H.264，4508 bytes
+02:29:01  CarPlay 媒体帧：总计 1033，关键帧 1，编码 H.264，4055 bytes
+02:29:01  CarPlay 媒体帧：总计 1034，关键帧 1，编码 H.264，6346 bytes
+02:29:01  CarPlay 媒体帧：总计 1035，关键帧 1，编码 H.264，4492 bytes
+02:29:01  CarPlay 媒体帧：总计 1036，关键帧 1，编码 H.264，10325 bytes
+02:29:01  POST /feedback [0 字节]
+02:29:01  CarPlay 媒体帧：总计 1037，关键帧 1，编码 H.264，4807 bytes
+02:29:01  CarPlay 媒体帧：总计 1038，关键帧 1，编码 H.264，9303 bytes
+02:29:01  CarPlay 媒体帧：总计 1039，关键帧 1，编码 H.264，4818 bytes
+02:29:01  CarPlay 媒体帧：总计 1040，关键帧 1，编码 H.264，12222 bytes
+02:29:01  CarPlay 媒体帧：总计 1041，关键帧 1，编码 H.264，3263 bytes
+02:29:01  CarPlay 媒体帧：总计 1042，关键帧 1，编码 H.264，1164 bytes
+02:29:01  CarPlay 媒体帧：总计 1043，关键帧 1，编码 H.264，1605 bytes
+02:29:01  CarPlay 媒体帧：总计 1044，关键帧 1，编码 H.264，2614 bytes
+02:29:01  CarPlay 媒体帧：总计 1045，关键帧 1，编码 H.264，8505 bytes
+02:29:01  CarPlay 媒体帧：总计 1046，关键帧 1，编码 H.264，9519 bytes
+02:29:02  CarPlay 媒体帧：总计 1047，关键帧 1，编码 H.264，11250 bytes
+02:29:02  CarPlay 媒体帧：总计 1048，关键帧 1，编码 H.264，11712 bytes
+02:29:02  CarPlay 媒体帧：总计 1049，关键帧 1，编码 H.264，12471 bytes
+02:29:02  CarPlay 媒体帧：总计 1050，关键帧 1，编码 H.264，14943 bytes
+02:29:02  CarPlay 媒体帧：总计 1051，关键帧 1，编码 H.264，7090 bytes
+02:29:02  CarPlay 媒体帧：总计 1052，关键帧 1，编码 H.264，5022 bytes
+02:29:02  CarPlay 媒体帧：总计 1053，关键帧 1，编码 H.264，4248 bytes
+02:29:02  CarPlay 媒体帧：总计 1054，关键帧 1，编码 H.264，12555 bytes
+02:29:02  CarPlay 媒体帧：总计 1055，关键帧 1，编码 H.264，29591 bytes
+02:29:02  CarPlay 媒体帧：总计 1056，关键帧 1，编码 H.264，7475 bytes
+02:29:02  CarPlay 媒体帧：总计 1057，关键帧 1，编码 H.264，532 bytes
+02:29:02  CarPlay 媒体帧：总计 1058，关键帧 1，编码 H.264，673 bytes
+02:29:02  CarPlay 媒体帧：总计 1059，关键帧 1，编码 H.264，14674 bytes
+02:29:02  CarPlay 媒体帧：总计 1060，关键帧 1，编码 H.264，1275 bytes
+02:29:02  CarPlay 媒体帧：总计 1061，关键帧 1，编码 H.264，1557 bytes
+02:29:02  CarPlay 媒体帧：总计 1062，关键帧 1，编码 H.264，1638 bytes
+02:29:02  CarPlay 媒体帧：总计 1063，关键帧 1，编码 H.264，8434 bytes
+02:29:03  CarPlay 媒体帧：总计 1064，关键帧 1，编码 H.264，10214 bytes
+02:29:03  CarPlay 媒体帧：总计 1065，关键帧 1，编码 H.264，9096 bytes
+02:29:03  CarPlay 媒体帧：总计 1066，关键帧 1，编码 H.264，12081 bytes
+02:29:03  CarPlay 媒体帧：总计 1067，关键帧 1，编码 H.264，12314 bytes
+02:29:03  CarPlay 媒体帧：总计 1068，关键帧 1，编码 H.264，14258 bytes
+02:29:03  CarPlay 媒体帧：总计 1069，关键帧 1，编码 H.264，10648 bytes
+02:29:03  CarPlay 媒体帧：总计 1070，关键帧 1，编码 H.264，5492 bytes
+02:29:03  CarPlay 媒体帧：总计 1071，关键帧 1，编码 H.264，3963 bytes
+02:29:03  POST /feedback [0 字节]
+02:29:03  CarPlay 媒体帧：总计 1072，关键帧 1，编码 H.264，3414 bytes
+02:29:03  CarPlay 媒体帧：总计 1073，关键帧 1，编码 H.264，3264 bytes
+02:29:03  CarPlay 媒体帧：总计 1074，关键帧 1，编码 H.264，3225 bytes
+02:29:03  CarPlay 媒体帧：总计 1075，关键帧 1，编码 H.264，3222 bytes
+02:29:03  CarPlay 媒体帧：总计 1076，关键帧 1，编码 H.264，3215 bytes
+02:29:03  CarPlay 媒体帧：总计 1077，关键帧 1，编码 H.264，3220 bytes
+02:29:03  CarPlay 媒体帧：总计 1078，关键帧 1，编码 H.264，3213 bytes
+02:29:03  CarPlay 媒体帧：总计 1079，关键帧 1，编码 H.264，3219 bytes
+02:29:03  CarPlay 媒体帧：总计 1080，关键帧 1，编码 H.264，3213 bytes
+02:29:04  CarPlay 媒体帧：总计 1081，关键帧 1，编码 H.264，11878 bytes
+02:29:04  CarPlay 媒体帧：总计 1082，关键帧 1，编码 H.264，13830 bytes
+02:29:04  CarPlay 媒体帧：总计 1083，关键帧 1，编码 H.264，6314 bytes
+02:29:04  CarPlay 媒体帧：总计 1084，关键帧 1，编码 H.264，5058 bytes
+02:29:04  Erya H.264 sent frame=1700 bytes=5709 index=1700
+02:29:04  CarPlay 媒体帧：总计 1085，关键帧 1，编码 H.264，16145 bytes
+02:29:04  CarPlay 媒体帧：总计 1086，关键帧 1，编码 H.264，17018 bytes
+02:29:04  飞戈已发送真实 CarPlay H.264 画面 frame=1700 bytes=7557
+02:29:04  CarPlay 媒体帧：总计 1087，关键帧 1，编码 H.264，10851 bytes
+02:29:04  CarPlay 媒体帧：总计 1088，关键帧 1，编码 H.264，5874 bytes
+02:29:04  CarPlay 媒体帧：总计 1089，关键帧 1，编码 H.264，4359 bytes
+02:29:04  CarPlay 媒体帧：总计 1090，关键帧 1，编码 H.264，3816 bytes
+02:29:04  CarPlay 媒体帧：总计 1091，关键帧 1，编码 H.264，3702 bytes
+02:29:04  CarPlay 媒体帧：总计 1092，关键帧 1，编码 H.264，3663 bytes
+02:29:04  CarPlay 媒体帧：总计 1093，关键帧 1，编码 H.264，3639 bytes
+02:29:04  CarPlay 媒体帧：总计 1094，关键帧 1，编码 H.264，3636 bytes
+02:29:04  CarPlay 媒体帧：总计 1095，关键帧 1，编码 H.264，3634 bytes
+02:29:04  CarPlay 媒体帧：总计 1096，关键帧 1，编码 H.264，3637 bytes
+02:29:04  CarPlay 媒体帧：总计 1097，关键帧 1，编码 H.264，3636 bytes
+02:29:04  CarPlay 媒体帧：总计 1098，关键帧 1，编码 H.264，7431 bytes
+02:29:04  CarPlay 媒体帧：总计 1099，关键帧 1，编码 H.264，4481 bytes
+02:29:04  CarPlay 媒体帧：总计 1100，关键帧 1，编码 H.264，7451 bytes
+02:29:05  CarPlay 媒体帧：总计 1101，关键帧 1，编码 H.264，4458 bytes
+02:29:05  CarPlay 媒体帧：总计 1102，关键帧 1，编码 H.264，6030 bytes
+02:29:05  CarPlay 媒体帧：总计 1103，关键帧 1，编码 H.264，4233 bytes
+02:29:05  CarPlay 媒体帧：总计 1104，关键帧 1，编码 H.264，9373 bytes
+02:29:05  CarPlay 媒体帧：总计 1105，关键帧 1，编码 H.264，4807 bytes
+02:29:05  CarPlay 媒体帧：总计 1106，关键帧 1，编码 H.264，10524 bytes
+02:29:05  CarPlay 媒体帧：总计 1107，关键帧 1，编码 H.264，5106 bytes
+02:29:05  CarPlay 媒体帧：总计 1108，关键帧 1，编码 H.264，8531 bytes
+02:29:05  CarPlay 媒体帧：总计 1109，关键帧 1，编码 H.264，4592 bytes
+02:29:05  CarPlay 媒体帧：总计 1110，关键帧 1，编码 H.264，3967 bytes
+02:29:05  CarPlay 媒体帧：总计 1111，关键帧 1，编码 H.264，3713 bytes
+02:29:05  CarPlay 媒体帧：总计 1112，关键帧 1，编码 H.264，3641 bytes
+02:29:05  POST /feedback [0 字节]
+02:29:05  CarPlay 媒体帧：总计 1113，关键帧 1，编码 H.264，7064 bytes
+02:29:05  CarPlay 媒体帧：总计 1114，关键帧 1，编码 H.264，4503 bytes
+02:29:05  CarPlay 媒体帧：总计 1115，关键帧 1，编码 H.264，9185 bytes
+02:29:05  CarPlay 媒体帧：总计 1116，关键帧 1，编码 H.264，4774 bytes
+02:29:05  CarPlay 媒体帧：总计 1117，关键帧 1，编码 H.264，9395 bytes
+02:29:05  CarPlay 媒体帧：总计 1118，关键帧 1，编码 H.264，4781 bytes
+02:29:05  CarPlay 媒体帧：总计 1119，关键帧 1，编码 H.264，4053 bytes
+02:29:05  CarPlay 媒体帧：总计 1120，关键帧 1，编码 H.264，7936 bytes
+02:29:05  CarPlay 媒体帧：总计 1121，关键帧 1，编码 H.264，4570 bytes
+02:29:05  CarPlay 媒体帧：总计 1122，关键帧 1，编码 H.264，3970 bytes
+02:29:06  CarPlay 媒体帧：总计 1123，关键帧 1，编码 H.264，3684 bytes
+02:29:06  CarPlay 媒体帧：总计 1124，关键帧 1，编码 H.264，7065 bytes
+02:29:06  CarPlay 媒体帧：总计 1125，关键帧 1，编码 H.264，4367 bytes
+02:29:06  CarPlay 媒体帧：总计 1126，关键帧 1，编码 H.264，3860 bytes
+02:29:06  CarPlay 媒体帧：总计 1127，关键帧 1，编码 H.264，3695 bytes
+02:29:06  CarPlay 媒体帧：总计 1128，关键帧 1，编码 H.264，3635 bytes
+02:29:06  CarPlay 媒体帧：总计 1129，关键帧 1，编码 H.264，3610 bytes
+02:29:06  CarPlay 媒体帧：总计 1130，关键帧 1，编码 H.264，3601 bytes
+02:29:06  CarPlay 媒体帧：总计 1131，关键帧 1，编码 H.264，6126 bytes
+02:29:06  CarPlay 媒体帧：总计 1132，关键帧 1，编码 H.264，4141 bytes
+02:29:06  CarPlay 媒体帧：总计 1133，关键帧 1，编码 H.264，3802 bytes
+02:29:06  CarPlay 媒体帧：总计 1134，关键帧 1，编码 H.264，3656 bytes
+02:29:06  CarPlay 媒体帧：总计 1135，关键帧 1，编码 H.264，3619 bytes
+02:29:06  CarPlay 媒体帧：总计 1136，关键帧 1，编码 H.264，5942 bytes
+02:29:06  CarPlay 媒体帧：总计 1137，关键帧 1，编码 H.264，4040 bytes
+02:29:06  CarPlay 媒体帧：总计 1138，关键帧 1，编码 H.264，5627 bytes
+02:29:06  CarPlay 媒体帧：总计 1139，关键帧 1，编码 H.264，4056 bytes
+02:29:06  CarPlay 媒体帧：总计 1140，关键帧 1，编码 H.264，5221 bytes
+02:29:06  CarPlay 媒体帧：总计 1141，关键帧 1，编码 H.264，3959 bytes
+02:29:06  CarPlay 媒体帧：总计 1142，关键帧 1，编码 H.264，11760 bytes
+02:29:06  CarPlay 媒体帧：总计 1143，关键帧 1，编码 H.264，2836 bytes
+02:29:07  CarPlay 媒体帧：总计 1144，关键帧 1，编码 H.264，2302 bytes
+02:29:07  CarPlay 媒体帧：总计 1145，关键帧 1，编码 H.264，1457 bytes
+02:29:07  CarPlay 媒体帧：总计 1146，关键帧 1，编码 H.264，2929 bytes
+02:29:07  CarPlay 媒体帧：总计 1147，关键帧 1，编码 H.264，9416 bytes
+02:29:07  CarPlay 媒体帧：总计 1148，关键帧 1，编码 H.264，10734 bytes
+02:29:07  CarPlay 媒体帧：总计 1149，关键帧 1，编码 H.264，11785 bytes
+02:29:07  CarPlay 媒体帧：总计 1150，关键帧 1，编码 H.264，46250 bytes
+02:29:07  后台保持已关闭
+02:29:07  CarPlay 接收已停止

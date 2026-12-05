@@ -1,0 +1,1285 @@
+23:42:20  已从内置资源载入 MFi 身份，ECDSA 自检通过
+23:42:20  正在 iPhone/iPad 真机上运行
+23:43:01  详细日志已开启
+23:43:21  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+23:43:21  后台保持准备：类别 AVAudioSessionCategorySoloAmbient，模式 AVAudioSessionModeDefault，选项 0，路由 Speaker
+23:43:21  后台保持已开启
+23:43:21  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+23:43:21  请求 480×640 @ 30 FPS，H.264；音频已关闭
+23:43:21  原生 RTSP 监听器已在端口 7000 就绪
+23:43:21  正在通过 _tds-carkit._tcp. 发布 CarWithin
+23:43:21  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+23:43:21  已创建本机配件端点（传输类型 2），正在建立 iAP2
+23:43:21  Erya control connected
+23:43:21  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+23:43:21  Erya video connected
+23:43:21  Erya start request 1; awaiting OK parameters
+23:43:21  Erya control event=funSwitch 
+23:43:21  Erya control message type=1
+23:43:21  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:43:21  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:43:21  Erya control message received (content omitted)
+23:43:21  Erya negotiated 480×640 field9=3000; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+23:43:21  本机 iOS 服务已响应 iAP2 在线探测
+23:43:21  Erya JPEG sent frame=1 bytes=5515
+23:43:21  已发送 CarPlay 占位帧保活 · 480×640 · 5515 bytes
+23:43:21  本机 iAP2 链路已连接，正在等待配件认证
+23:43:21  收到 iAP2 消息 0xAA00
+23:43:21  发送 iAP2 消息 0xAA01
+23:43:21  收到 iAP2 消息 0xAA02
+23:43:21  发送 iAP2 消息 0xAA03
+23:43:21  收到 iAP2 消息 0xAA05
+23:43:21  iOS 已接受配件认证
+23:43:21  收到 iAP2 消息 0x1D00
+23:43:21  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+23:43:21  发送 iAP2 消息 0x1D01
+23:43:21  收到 iAP2 消息 0x1D02
+23:43:21  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+23:43:21  收到 iAP2 消息 0x5702
+23:43:21  发送 iAP2 消息 0x5703
+23:43:21  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+23:43:22  收到 iAP2 消息 0x4E0D
+23:43:22  iOS 无线 CarPlay 状态：已启用
+23:43:22  已发送 CarPlay 占位帧保活 · 480×640 · 5515 bytes
+23:43:22  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+23:43:22  已发送 CarPlay 占位帧保活 · 480×640 · 5515 bytes
+23:43:23  收到 iAP2 消息 0x4E0E
+23:43:23  iOS 设备传输标识：08:c7:b5:15:36:e6
+23:43:23  收到 iAP2 消息 0x4300
+23:43:23  CarPlay 可用传输 0：1
+23:43:23  CarPlay 可用传输 1：1
+23:43:23  CarPlay 可用传输 2：0
+23:43:23  开始 7000 本机自连测试：192.168.1.2:7000
+23:43:23  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4 留空
+23:43:23  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+23:43:23  发送 iAP2 消息 0x4301
+23:43:23  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+23:43:23  7000 本机自连测试：成功，监听端口可达
+23:43:23  控制 TCP 已接受，等待 RTSP 数据
+23:43:23  控制 TCP 已接受，等待 RTSP 数据
+23:43:23  已发送 CarPlay 占位帧保活 · 480×640 · 5515 bytes
+23:43:23  收到控制连接
+23:43:23  CarPlay 控制连接已建立，正在协商会话
+23:43:23  POST /pair-setup [6 字节]
+23:43:23  Pair-Setup 状态 1，方法 0
+23:43:23  POST /pair-setup [457 字节]
+23:43:23  Pair-Setup 状态 3，方法 缺失
+23:43:23  POST /pair-setup [159 字节]
+23:43:23  Pair-Setup 状态 5，方法 缺失
+23:43:23  Pair-Setup 已完成，已保存通过验证的控制端
+23:43:23  POST /pair-verify [37 字节]
+23:43:23  POST /pair-verify [125 字节]
+23:43:23  Pair-Verify 已通过，已启用加密控制
+23:43:23  POST /auth-setup [33 字节]
+23:43:23  已生成 MFiSAP 响应，正在等待 iPhone 接受
+23:43:23  SETUP rtsp://192.168.1.2/660387900050587839 [522 字节]
+23:43:23  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+23:43:23  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+23:43:23  事件/时钟同步监听器已就绪：49481/56833
+23:43:23  加密事件通道已连接
+23:43:23  已通知 iPhone 切换为夜间外观
+23:43:23  GET /info [0 字节]
+23:43:23  RECORD rtsp://192.168.1.2/660387900050587839 [0 字节]
+23:43:23  已接受 CarPlay RECORD，正在等待视频
+23:43:23  POST /command [287 字节]
+23:43:23  CarPlay 命令：modesChanged；字段：params, type
+23:43:23  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:43:23  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+23:43:23  POST /command [115 字节]
+23:43:23  CarPlay 命令：disableBluetooth；字段：params, type
+23:43:23  POST /command [287 字节]
+23:43:23  CarPlay 命令：modesChanged；字段：params, type
+23:43:23  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:43:23  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+23:43:23  SETUP rtsp://192.168.1.2/660387900050587839 [167 字节]
+23:43:23  SETUP 字段：streams
+23:43:23  已请求媒体流 110，音频格式 无
+23:43:23  视频监听器已在端口 49483 就绪
+23:43:23  视频 TCP 通道已连接
+23:43:23  已解码 H.264 访问单元 1（32 字节）
+23:43:23  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+23:43:23  本机显示层使用 H.264
+23:43:23  视频已送入本机显示层
+23:43:23  已解码 H.264 访问单元 2（104 字节）
+23:43:23  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，104 bytes
+23:43:23  浏览器视频格式：avc1.64001E（H.264）
+23:43:23  浏览器输出收到视频：总计 1，关键帧 1，H.264，104 bytes
+23:43:24  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，51 bytes
+23:43:24  浏览器输出收到视频：总计 2，关键帧 1，H.264，51 bytes
+23:43:24  飞戈已发送真实 CarPlay JPEG 画面 frame=1 bytes=5556 q=0.60
+23:43:24  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，769 bytes
+23:43:24  浏览器输出收到视频：总计 3，关键帧 1，H.264，769 bytes
+23:43:24  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，1210 bytes
+23:43:24  浏览器输出收到视频：总计 4，关键帧 1，H.264，1210 bytes
+23:43:24  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，1935 bytes
+23:43:24  浏览器输出收到视频：总计 5，关键帧 1，H.264，1935 bytes
+23:43:24  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，4325 bytes
+23:43:24  浏览器输出收到视频：总计 6，关键帧 1，H.264，4325 bytes
+23:43:24  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，9585 bytes
+23:43:24  浏览器输出收到视频：总计 7，关键帧 1，H.264，9585 bytes
+23:43:24  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，15284 bytes
+23:43:24  浏览器输出收到视频：总计 8，关键帧 1，H.264，15284 bytes
+23:43:24  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，20845 bytes
+23:43:24  浏览器输出收到视频：总计 9，关键帧 1，H.264，20845 bytes
+23:43:24  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，27015 bytes
+23:43:24  浏览器输出收到视频：总计 10，关键帧 1，H.264，27015 bytes
+23:43:24  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，32886 bytes
+23:43:24  浏览器输出收到视频：总计 11，关键帧 1，H.264，32886 bytes
+23:43:24  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，24659 bytes
+23:43:24  浏览器输出收到视频：总计 12，关键帧 1，H.264，24659 bytes
+23:43:24  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，25608 bytes
+23:43:24  浏览器输出收到视频：总计 13，关键帧 1，H.264，25608 bytes
+23:43:24  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，23557 bytes
+23:43:24  浏览器输出收到视频：总计 14，关键帧 1，H.264，23557 bytes
+23:43:24  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，26690 bytes
+23:43:24  浏览器输出收到视频：总计 15，关键帧 1，H.264，26690 bytes
+23:43:24  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，25394 bytes
+23:43:24  浏览器输出收到视频：总计 16，关键帧 1，H.264，25394 bytes
+23:43:24  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，24970 bytes
+23:43:24  浏览器输出收到视频：总计 17，关键帧 1，H.264，24970 bytes
+23:43:24  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，22417 bytes
+23:43:24  浏览器输出收到视频：总计 18，关键帧 1，H.264，22417 bytes
+23:43:24  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，25551 bytes
+23:43:24  浏览器输出收到视频：总计 19，关键帧 1，H.264，25551 bytes
+23:43:24  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，26353 bytes
+23:43:24  浏览器输出收到视频：总计 20，关键帧 1，H.264，26353 bytes
+23:43:24  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，22338 bytes
+23:43:24  浏览器输出收到视频：总计 21，关键帧 1，H.264，22338 bytes
+23:43:24  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，23565 bytes
+23:43:24  浏览器输出收到视频：总计 22，关键帧 1，H.264，23565 bytes
+23:43:24  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，22503 bytes
+23:43:24  浏览器输出收到视频：总计 23，关键帧 1，H.264，22503 bytes
+23:43:24  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，18615 bytes
+23:43:24  浏览器输出收到视频：总计 24，关键帧 1，H.264，18615 bytes
+23:43:24  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，20329 bytes
+23:43:24  浏览器输出收到视频：总计 25，关键帧 1，H.264，20329 bytes
+23:43:24  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，21261 bytes
+23:43:24  浏览器输出收到视频：总计 26，关键帧 1，H.264，21261 bytes
+23:43:24  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，15312 bytes
+23:43:24  浏览器输出收到视频：总计 27，关键帧 1，H.264，15312 bytes
+23:43:24  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，19660 bytes
+23:43:24  浏览器输出收到视频：总计 28，关键帧 1，H.264，19660 bytes
+23:43:24  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，20260 bytes
+23:43:24  浏览器输出收到视频：总计 29，关键帧 1，H.264，20260 bytes
+23:43:24  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，17815 bytes
+23:43:24  浏览器输出收到视频：总计 30，关键帧 1，H.264，17815 bytes
+23:43:24  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，16208 bytes
+23:43:24  浏览器输出收到视频：总计 31，关键帧 1，H.264，16208 bytes
+23:43:24  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，17598 bytes
+23:43:24  浏览器输出收到视频：总计 32，关键帧 1，H.264，17598 bytes
+23:43:25  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，11837 bytes
+23:43:25  浏览器输出收到视频：总计 33，关键帧 1，H.264，11837 bytes
+23:43:25  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，9328 bytes
+23:43:25  浏览器输出收到视频：总计 34，关键帧 1，H.264，9328 bytes
+23:43:25  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，4694 bytes
+23:43:25  浏览器输出收到视频：总计 35，关键帧 1，H.264，4694 bytes
+23:43:25  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，6365 bytes
+23:43:25  浏览器输出收到视频：总计 36，关键帧 1，H.264，6365 bytes
+23:43:25  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，8180 bytes
+23:43:25  浏览器输出收到视频：总计 37，关键帧 1，H.264，8180 bytes
+23:43:25  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，11934 bytes
+23:43:25  浏览器输出收到视频：总计 38，关键帧 1，H.264，11934 bytes
+23:43:25  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，4343 bytes
+23:43:25  浏览器输出收到视频：总计 39，关键帧 1，H.264，4343 bytes
+23:43:25  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，4005 bytes
+23:43:25  浏览器输出收到视频：总计 40，关键帧 1，H.264，4005 bytes
+23:43:25  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3582 bytes
+23:43:25  浏览器输出收到视频：总计 41，关键帧 1，H.264，3582 bytes
+23:43:25  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3421 bytes
+23:43:25  浏览器输出收到视频：总计 42，关键帧 1，H.264，3421 bytes
+23:43:25  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3405 bytes
+23:43:25  浏览器输出收到视频：总计 43，关键帧 1，H.264，3405 bytes
+23:43:25  POST /feedback [0 字节]
+23:43:25  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3390 bytes
+23:43:25  浏览器输出收到视频：总计 44，关键帧 1，H.264，3390 bytes
+23:43:25  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3399 bytes
+23:43:25  浏览器输出收到视频：总计 45，关键帧 1，H.264，3399 bytes
+23:43:25  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，3384 bytes
+23:43:25  浏览器输出收到视频：总计 46，关键帧 1，H.264，3384 bytes
+23:43:25  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，3401 bytes
+23:43:25  浏览器输出收到视频：总计 47，关键帧 1，H.264，3401 bytes
+23:43:27  POST /feedback [0 字节]
+23:43:29  POST /feedback [0 字节]
+23:43:31  POST /feedback [0 字节]
+23:43:33  Erya JPEG sent frame=100 bytes=44068
+23:43:33  POST /feedback [0 字节]
+23:43:34  飞戈已发送真实 CarPlay JPEG 画面 frame=100 bytes=44068 q=0.60
+23:43:35  POST /feedback [0 字节]
+23:43:37  POST /feedback [0 字节]
+23:43:39  POST /feedback [0 字节]
+23:43:41  POST /feedback [0 字节]
+23:43:43  Erya JPEG sent frame=200 bytes=44068
+23:43:43  POST /feedback [0 字节]
+23:43:44  飞戈已发送真实 CarPlay JPEG 画面 frame=200 bytes=44068 q=0.60
+23:43:45  POST /feedback [0 字节]
+23:43:47  POST /feedback [0 字节]
+23:43:49  POST /feedback [0 字节]
+23:43:51  POST /feedback [0 字节]
+23:43:53  Erya JPEG sent frame=300 bytes=44068
+23:43:53  POST /feedback [0 字节]
+23:43:53  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，3453 bytes
+23:43:53  浏览器输出收到视频：总计 48，关键帧 1，H.264，3453 bytes
+23:43:53  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，3572 bytes
+23:43:53  浏览器输出收到视频：总计 49，关键帧 1，H.264，3572 bytes
+23:43:53  CarPlay 媒体帧：总计 51，关键帧 1，编码 H.264，3572 bytes
+23:43:53  浏览器输出收到视频：总计 50，关键帧 1，H.264，3572 bytes
+23:43:54  CarPlay 媒体帧：总计 52，关键帧 1，编码 H.264，3492 bytes
+23:43:54  浏览器输出收到视频：总计 51，关键帧 1，H.264，3492 bytes
+23:43:54  CarPlay 媒体帧：总计 53，关键帧 1，编码 H.264，3465 bytes
+23:43:54  浏览器输出收到视频：总计 52，关键帧 1，H.264，3465 bytes
+23:43:54  CarPlay 媒体帧：总计 54，关键帧 1，编码 H.264，3470 bytes
+23:43:54  浏览器输出收到视频：总计 53，关键帧 1，H.264，3470 bytes
+23:43:54  CarPlay 媒体帧：总计 55，关键帧 1，编码 H.264，3430 bytes
+23:43:54  浏览器输出收到视频：总计 54，关键帧 1，H.264，3430 bytes
+23:43:54  CarPlay 媒体帧：总计 56，关键帧 1，编码 H.264，3412 bytes
+23:43:54  浏览器输出收到视频：总计 55，关键帧 1，H.264，3412 bytes
+23:43:54  飞戈已发送真实 CarPlay JPEG 画面 frame=300 bytes=43989 q=0.60
+23:43:54  CarPlay 媒体帧：总计 57，关键帧 1，编码 H.264，3386 bytes
+23:43:54  浏览器输出收到视频：总计 56，关键帧 1，H.264，3386 bytes
+23:43:54  CarPlay 媒体帧：总计 58，关键帧 1，编码 H.264，3398 bytes
+23:43:54  浏览器输出收到视频：总计 57，关键帧 1，H.264，3398 bytes
+23:43:54  CarPlay 媒体帧：总计 59，关键帧 1，编码 H.264，3384 bytes
+23:43:54  浏览器输出收到视频：总计 58，关键帧 1，H.264，3384 bytes
+23:43:55  POST /feedback [0 字节]
+23:43:57  POST /feedback [0 字节]
+23:43:59  POST /feedback [0 字节]
+23:44:00  CarPlay 媒体帧：总计 60，关键帧 1，编码 H.264，3401 bytes
+23:44:00  浏览器输出收到视频：总计 59，关键帧 1，H.264，3401 bytes
+23:44:00  CarPlay 媒体帧：总计 61，关键帧 1，编码 H.264，3386 bytes
+23:44:00  浏览器输出收到视频：总计 60，关键帧 1，H.264，3386 bytes
+23:44:00  CarPlay 媒体帧：总计 62，关键帧 1，编码 H.264，3398 bytes
+23:44:00  浏览器输出收到视频：总计 61，关键帧 1，H.264，3398 bytes
+23:44:00  CarPlay 媒体帧：总计 63，关键帧 1，编码 H.264，3384 bytes
+23:44:00  浏览器输出收到视频：总计 62，关键帧 1，H.264，3384 bytes
+23:44:01  POST /feedback [0 字节]
+23:44:03  POST /feedback [0 字节]
+23:44:05  POST /feedback [0 字节]
+23:44:07  POST /feedback [0 字节]
+23:44:10  POST /feedback [0 字节]
+23:44:12  POST /feedback [0 字节]
+23:44:14  POST /feedback [0 字节]
+23:44:16  POST /feedback [0 字节]
+23:44:18  POST /feedback [0 字节]
+23:44:20  POST /feedback [0 字节]
+23:44:22  POST /feedback [0 字节]
+23:44:24  POST /feedback [0 字节]
+23:44:26  POST /feedback [0 字节]
+23:44:28  POST /feedback [0 字节]
+23:44:30  POST /feedback [0 字节]
+23:44:32  POST /feedback [0 字节]
+23:44:34  POST /feedback [0 字节]
+23:44:36  POST /feedback [0 字节]
+23:44:38  POST /feedback [0 字节]
+23:44:40  POST /feedback [0 字节]
+23:44:42  POST /feedback [0 字节]
+23:44:44  POST /feedback [0 字节]
+23:44:46  POST /feedback [0 字节]
+23:44:46  CarPlay 媒体帧：总计 64，关键帧 1，编码 H.264，3558 bytes
+23:44:46  浏览器输出收到视频：总计 63，关键帧 1，H.264，3558 bytes
+23:44:46  CarPlay 媒体帧：总计 65，关键帧 1，编码 H.264，3548 bytes
+23:44:46  浏览器输出收到视频：总计 64，关键帧 1，H.264，3548 bytes
+23:44:46  CarPlay 媒体帧：总计 66，关键帧 1，编码 H.264，3541 bytes
+23:44:46  浏览器输出收到视频：总计 65，关键帧 1，H.264，3541 bytes
+23:44:47  CarPlay 媒体帧：总计 67，关键帧 1，编码 H.264，3492 bytes
+23:44:47  浏览器输出收到视频：总计 66，关键帧 1，H.264，3492 bytes
+23:44:47  CarPlay 媒体帧：总计 68，关键帧 1，编码 H.264，3501 bytes
+23:44:47  浏览器输出收到视频：总计 67，关键帧 1，H.264，3501 bytes
+23:44:47  CarPlay 媒体帧：总计 69，关键帧 1，编码 H.264，3448 bytes
+23:44:47  浏览器输出收到视频：总计 68，关键帧 1，H.264，3448 bytes
+23:44:47  CarPlay 媒体帧：总计 70，关键帧 1，编码 H.264，3429 bytes
+23:44:47  浏览器输出收到视频：总计 69，关键帧 1，H.264，3429 bytes
+23:44:47  CarPlay 媒体帧：总计 71，关键帧 1，编码 H.264，3392 bytes
+23:44:47  浏览器输出收到视频：总计 70，关键帧 1，H.264，3392 bytes
+23:44:47  CarPlay 媒体帧：总计 72，关键帧 1，编码 H.264，3398 bytes
+23:44:47  浏览器输出收到视频：总计 71，关键帧 1，H.264，3398 bytes
+23:44:47  CarPlay 媒体帧：总计 73，关键帧 1，编码 H.264，3384 bytes
+23:44:47  浏览器输出收到视频：总计 72，关键帧 1，H.264，3384 bytes
+23:44:48  POST /feedback [0 字节]
+23:44:50  POST /feedback [0 字节]
+23:44:50  后台保持已关闭
+23:44:50  CarPlay 接收已停止
+23:44:55  飞戈：已启用跳过 0x5703
+23:44:56  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+23:44:56  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+23:44:56  后台保持已开启
+23:44:57  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+23:44:57  请求 480×640 @ 30 FPS，H.264；音频已关闭
+23:44:57  原生 RTSP 监听器已在端口 7000 就绪
+23:44:57  正在通过 _tds-carkit._tcp. 发布 CarWithin
+23:44:57  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+23:44:57  已创建本机配件端点（传输类型 2），正在建立 iAP2
+23:44:57  Erya control connected
+23:44:57  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+23:44:57  Erya video connected
+23:44:57  Erya start request 1; awaiting OK parameters
+23:44:57  本机 iOS 服务已响应 iAP2 在线探测
+23:44:57  Erya control event=funSwitch 
+23:44:57  Erya control message type=1
+23:44:57  Erya control message received (content omitted)
+23:44:57  本机 iAP2 链路已连接，正在等待配件认证
+23:44:57  收到 iAP2 消息 0xAA00
+23:44:57  发送 iAP2 消息 0xAA01
+23:44:57  收到 iAP2 消息 0xAA02
+23:44:57  发送 iAP2 消息 0xAA03
+23:44:57  收到 iAP2 消息 0xAA05
+23:44:57  iOS 已接受配件认证
+23:44:57  收到 iAP2 消息 0x1D00
+23:44:57  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+23:44:57  发送 iAP2 消息 0x1D01
+23:44:57  收到 iAP2 消息 0x1D02
+23:44:57  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+23:44:57  收到 iAP2 消息 0x5702
+23:44:57  飞戈专用开关已启用：跳过旧版 Wi-Fi 配置（0x5703）
+23:44:57  已跳过旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+23:44:57  收到 iAP2 消息 0x4E0D
+23:44:57  iOS 无线 CarPlay 状态：已启用
+23:44:57  收到 iAP2 消息 0x4E0E
+23:44:57  iOS 设备传输标识：08:c7:b5:15:36:e6
+23:44:57  收到 iAP2 消息 0x4300
+23:44:57  CarPlay 可用传输 0：1
+23:44:57  CarPlay 可用传输 1：1
+23:44:57  CarPlay 可用传输 2：0
+23:44:57  开始 7000 本机自连测试：192.168.1.2:7000
+23:44:57  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4 留空
+23:44:57  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+23:44:57  发送 iAP2 消息 0x4301
+23:44:57  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+23:44:57  7000 本机自连测试：成功，监听端口可达
+23:44:57  控制 TCP 已接受，等待 RTSP 数据
+23:44:57  控制 TCP 已接受，等待 RTSP 数据
+23:44:57  收到控制连接
+23:44:57  CarPlay 控制连接已建立，正在协商会话
+23:44:57  POST /pair-setup [6 字节]
+23:44:57  Pair-Setup 状态 1，方法 0
+23:44:57  POST /pair-setup [457 字节]
+23:44:57  Pair-Setup 状态 3，方法 缺失
+23:44:57  POST /pair-setup [159 字节]
+23:44:57  Pair-Setup 状态 5，方法 缺失
+23:44:57  Pair-Setup 已完成，已保存通过验证的控制端
+23:44:57  POST /pair-verify [37 字节]
+23:44:57  POST /pair-verify [125 字节]
+23:44:57  Pair-Verify 已通过，已启用加密控制
+23:44:57  POST /auth-setup [33 字节]
+23:44:57  已生成 MFiSAP 响应，正在等待 iPhone 接受
+23:44:57  SETUP rtsp://192.168.1.2/18276401822840930844 [522 字节]
+23:44:57  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+23:44:57  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+23:44:57  事件/时钟同步监听器已就绪：49539/54399
+23:44:57  加密事件通道已连接
+23:44:57  已通知 iPhone 切换为夜间外观
+23:44:57  GET /info [0 字节]
+23:44:57  RECORD rtsp://192.168.1.2/18276401822840930844 [0 字节]
+23:44:57  已接受 CarPlay RECORD，正在等待视频
+23:44:57  POST /command [287 字节]
+23:44:57  CarPlay 命令：modesChanged；字段：params, type
+23:44:57  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:44:57  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+23:44:57  POST /command [115 字节]
+23:44:57  CarPlay 命令：disableBluetooth；字段：params, type
+23:44:57  POST /command [287 字节]
+23:44:57  CarPlay 命令：modesChanged；字段：params, type
+23:44:57  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:44:57  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+23:44:57  SETUP rtsp://192.168.1.2/18276401822840930844 [167 字节]
+23:44:57  SETUP 字段：streams
+23:44:57  已请求媒体流 110，音频格式 无
+23:44:57  视频监听器已在端口 49541 就绪
+23:44:57  视频 TCP 通道已连接
+23:44:57  Erya start request 2; awaiting OK parameters
+23:44:57  已解码 H.264 访问单元 1（32 字节）
+23:44:57  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+23:44:57  本机显示层使用 H.264
+23:44:57  视频已送入本机显示层
+23:44:57  浏览器视频格式：avc1.64001E（H.264）
+23:44:57  已解码 H.264 访问单元 2（104 字节）
+23:44:57  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，104 bytes
+23:44:57  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，2092 bytes
+23:44:57  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，1493 bytes
+23:44:57  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，763 bytes
+23:44:57  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，1065 bytes
+23:44:57  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，2922 bytes
+23:44:57  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，6546 bytes
+23:44:57  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+23:44:57  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，9218 bytes
+23:44:57  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，16338 bytes
+23:44:57  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，19146 bytes
+23:44:57  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，19744 bytes
+23:44:57  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，24816 bytes
+23:44:57  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，22511 bytes
+23:44:57  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，24980 bytes
+23:44:58  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，24147 bytes
+23:44:58  Erya start request 3; awaiting OK parameters
+23:44:58  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，23659 bytes
+23:44:58  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，20955 bytes
+23:44:58  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，23674 bytes
+23:44:58  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，24386 bytes
+23:44:58  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，22777 bytes
+23:44:58  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，24547 bytes
+23:44:58  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，22911 bytes
+23:44:58  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，18753 bytes
+23:44:58  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，21023 bytes
+23:44:58  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，21384 bytes
+23:44:58  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，15342 bytes
+23:44:58  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，20060 bytes
+23:44:58  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，20464 bytes
+23:44:58  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，18021 bytes
+23:44:58  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，16348 bytes
+23:44:58  Erya start request 4; awaiting OK parameters
+23:44:58  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，17678 bytes
+23:44:58  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，11950 bytes
+23:44:58  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，9403 bytes
+23:44:58  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，4747 bytes
+23:44:58  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，6451 bytes
+23:44:58  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，8253 bytes
+23:44:58  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，11930 bytes
+23:44:58  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，4743 bytes
+23:44:58  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，3856 bytes
+23:44:58  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，3630 bytes
+23:44:58  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3555 bytes
+23:44:59  Erya start request 5; awaiting OK parameters
+23:44:59  POST /feedback [0 字节]
+23:44:59  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3545 bytes
+23:44:59  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3528 bytes
+23:44:59  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3537 bytes
+23:44:59  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3527 bytes
+23:44:59  Erya start request 6; awaiting OK parameters
+23:45:00  Erya start request 7; awaiting OK parameters
+23:45:00  Erya start request 8; awaiting OK parameters
+23:45:01  Erya start request 9; awaiting OK parameters
+23:45:01  POST /feedback [0 字节]
+23:45:01  Erya start request 10; awaiting OK parameters
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya negotiated 480×640 field9=3000; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:01  Erya JPEG sent frame=1 bytes=44068
+23:45:01  飞戈已发送真实 CarPlay JPEG 画面 frame=1 bytes=44068 q=0.60
+23:45:01  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:45:01  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:45:03  POST /feedback [0 字节]
+23:45:05  POST /feedback [0 字节]
+23:45:07  POST /feedback [0 字节]
+23:45:09  POST /feedback [0 字节]
+23:45:11  POST /feedback [0 字节]
+23:45:11  Erya JPEG sent frame=100 bytes=44068
+23:45:11  飞戈已发送真实 CarPlay JPEG 画面 frame=100 bytes=44068 q=0.60
+23:45:13  POST /feedback [0 字节]
+23:45:14  App 已进入后台，CarPlay 继续运行
+23:45:15  POST /feedback [0 字节]
+23:45:17  POST /feedback [0 字节]
+23:45:19  POST /feedback [0 字节]
+23:45:21  POST /feedback [0 字节]
+23:45:21  Erya JPEG sent frame=200 bytes=44068
+23:45:21  飞戈已发送真实 CarPlay JPEG 画面 frame=200 bytes=44068 q=0.60
+23:45:22  视频渲染器将在下一个关键帧恢复：系统要求恢复视频解码
+23:45:23  POST /feedback [0 字节]
+23:45:25  POST /feedback [0 字节]
+23:45:27  POST /feedback [0 字节]
+23:45:29  POST /feedback [0 字节]
+23:45:31  POST /feedback [0 字节]
+23:45:31  已请求关键帧（回到前台等待关键帧）
+23:45:31  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，32 bytes
+23:45:31  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，32 bytes
+23:45:31  关键帧已到达（82 ms，1 次请求）
+23:45:31  南方飞戈 150解码恢复：VideoToolbox 解码失败（-12903）
+23:45:32  Erya JPEG sent frame=300 bytes=44068
+23:45:32  飞戈已发送真实 CarPlay JPEG 画面 frame=300 bytes=44068 q=0.60
+23:45:32  已请求关键帧（摩托车仪表解码恢复）
+23:45:32  关键帧已到达（1069 ms，1 次请求）
+23:45:33  POST /feedback [0 字节]
+23:45:35  POST /feedback [0 字节]
+23:45:37  POST /feedback [0 字节]
+23:45:39  POST /feedback [0 字节]
+23:45:41  POST /feedback [0 字节]
+23:45:43  POST /feedback [0 字节]
+23:45:45  POST /feedback [0 字节]
+23:45:47  POST /feedback [0 字节]
+23:45:49  POST /feedback [0 字节]
+23:45:51  POST /feedback [0 字节]
+23:45:53  POST /feedback [0 字节]
+23:45:55  POST /feedback [0 字节]
+23:45:57  POST /feedback [0 字节]
+23:45:59  POST /feedback [0 字节]
+23:46:01  POST /feedback [0 字节]
+23:46:03  POST /feedback [0 字节]
+23:46:05  POST /feedback [0 字节]
+23:46:07  POST /feedback [0 字节]
+23:46:08  后台保持已关闭
+23:46:08  CarPlay 接收已停止
+23:46:13  飞戈：已恢复发送 0x5703
+23:46:13  飞戈诊断：0x4301 将使用空密码
+23:46:15  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+23:46:15  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+23:46:15  后台保持已开启
+23:46:15  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+23:46:15  请求 480×640 @ 30 FPS，H.264；音频已关闭
+23:46:15  原生 RTSP 监听器已在端口 7000 就绪
+23:46:15  正在通过 _tds-carkit._tcp. 发布 CarWithin
+23:46:15  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+23:46:15  飞戈回连诊断：0x4301 使用空密码，回连地址 192.168.1.2
+23:46:15  已创建本机配件端点（传输类型 2），正在建立 iAP2
+23:46:15  Erya control connected
+23:46:15  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+23:46:15  本机 iOS 服务已响应 iAP2 在线探测
+23:46:15  Erya video connected
+23:46:15  Erya start request 1; awaiting OK parameters
+23:46:15  Erya control event=funSwitch 
+23:46:15  Erya control message type=1
+23:46:15  Erya control message received (content omitted)
+23:46:15  本机 iAP2 链路已连接，正在等待配件认证
+23:46:15  收到 iAP2 消息 0xAA00
+23:46:15  发送 iAP2 消息 0xAA01
+23:46:15  收到 iAP2 消息 0xAA02
+23:46:15  发送 iAP2 消息 0xAA03
+23:46:15  收到 iAP2 消息 0xAA05
+23:46:15  iOS 已接受配件认证
+23:46:15  收到 iAP2 消息 0x1D00
+23:46:15  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+23:46:15  发送 iAP2 消息 0x1D01
+23:46:15  收到 iAP2 消息 0x1D02
+23:46:15  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+23:46:15  收到 iAP2 消息 0x5702
+23:46:15  发送 iAP2 消息 0x5703
+23:46:15  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+23:46:15  收到 iAP2 消息 0x4E0D
+23:46:15  iOS 无线 CarPlay 状态：已启用
+23:46:15  收到 iAP2 消息 0x4E0E
+23:46:15  iOS 设备传输标识：08:c7:b5:15:36:e6
+23:46:15  收到 iAP2 消息 0x4300
+23:46:15  CarPlay 可用传输 0：1
+23:46:15  CarPlay 可用传输 1：1
+23:46:15  CarPlay 可用传输 2：0
+23:46:15  开始 7000 本机自连测试：192.168.1.2:7000
+23:46:15  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 192.168.1.2:7000，field4 留空
+23:46:15  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+23:46:15  发送 iAP2 消息 0x4301
+23:46:15  iOS 已确认无线 CarPlay，已请求在 192.168.1.2:7000 启动会话
+23:46:15  7000 本机自连测试：成功，监听端口可达
+23:46:15  控制 TCP 已接受，等待 RTSP 数据
+23:46:15  控制 TCP 已接受，等待 RTSP 数据
+23:46:15  收到控制连接
+23:46:15  CarPlay 控制连接已建立，正在协商会话
+23:46:15  POST /pair-setup [6 字节]
+23:46:15  Pair-Setup 状态 1，方法 0
+23:46:15  POST /pair-setup [457 字节]
+23:46:15  Pair-Setup 状态 3，方法 缺失
+23:46:15  POST /pair-setup [159 字节]
+23:46:15  Pair-Setup 状态 5，方法 缺失
+23:46:15  Pair-Setup 已完成，已保存通过验证的控制端
+23:46:15  POST /pair-verify [37 字节]
+23:46:15  POST /pair-verify [125 字节]
+23:46:15  Pair-Verify 已通过，已启用加密控制
+23:46:15  POST /auth-setup [33 字节]
+23:46:15  已生成 MFiSAP 响应，正在等待 iPhone 接受
+23:46:15  SETUP rtsp://192.168.1.2/4334916445283436421 [522 字节]
+23:46:15  SETUP 字段：deviceID, features, keepAliveLowPower, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+23:46:15  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+23:46:15  事件/时钟同步监听器已就绪：49597/64061
+23:46:15  加密事件通道已连接
+23:46:15  已通知 iPhone 切换为夜间外观
+23:46:15  GET /info [0 字节]
+23:46:15  RECORD rtsp://192.168.1.2/4334916445283436421 [0 字节]
+23:46:15  已接受 CarPlay RECORD，正在等待视频
+23:46:15  POST /command [287 字节]
+23:46:15  CarPlay 命令：modesChanged；字段：params, type
+23:46:15  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:46:15  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+23:46:15  POST /command [115 字节]
+23:46:15  CarPlay 命令：disableBluetooth；字段：params, type
+23:46:15  POST /command [287 字节]
+23:46:15  CarPlay 命令：modesChanged；字段：params, type
+23:46:15  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:46:15  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+23:46:15  SETUP rtsp://192.168.1.2/4334916445283436421 [167 字节]
+23:46:15  SETUP 字段：streams
+23:46:15  已请求媒体流 110，音频格式 无
+23:46:15  视频监听器已在端口 49599 就绪
+23:46:15  视频 TCP 通道已连接
+23:46:15  Erya start request 2; awaiting OK parameters
+23:46:15  已解码 H.264 访问单元 1（32 字节）
+23:46:15  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+23:46:15  本机显示层使用 H.264
+23:46:15  视频已送入本机显示层
+23:46:15  已解码 H.264 访问单元 2（102 字节）
+23:46:15  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，102 bytes
+23:46:15  浏览器视频格式：avc1.64001E（H.264）
+23:46:15  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，48 bytes
+23:46:15  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，3187 bytes
+23:46:15  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，387 bytes
+23:46:15  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，352 bytes
+23:46:15  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，777 bytes
+23:46:15  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+23:46:15  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，2917 bytes
+23:46:15  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，7448 bytes
+23:46:16  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，8920 bytes
+23:46:16  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，16444 bytes
+23:46:16  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，19060 bytes
+23:46:16  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，19842 bytes
+23:46:16  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，24629 bytes
+23:46:16  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，22454 bytes
+23:46:16  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，28026 bytes
+23:46:16  Erya start request 3; awaiting OK parameters
+23:46:16  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，25698 bytes
+23:46:16  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，23377 bytes
+23:46:16  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，20921 bytes
+23:46:16  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，23550 bytes
+23:46:16  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，24132 bytes
+23:46:16  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，22574 bytes
+23:46:16  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，24097 bytes
+23:46:16  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，22711 bytes
+23:46:16  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，18612 bytes
+23:46:16  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，20908 bytes
+23:46:16  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，21360 bytes
+23:46:16  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，15246 bytes
+23:46:16  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，23843 bytes
+23:46:16  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，18289 bytes
+23:46:16  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，17383 bytes
+23:46:16  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，16191 bytes
+23:46:16  Erya start request 4; awaiting OK parameters
+23:46:16  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，17634 bytes
+23:46:16  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，11995 bytes
+23:46:16  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，9410 bytes
+23:46:16  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，4780 bytes
+23:46:16  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，6483 bytes
+23:46:16  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，8272 bytes
+23:46:16  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，11940 bytes
+23:46:17  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，4685 bytes
+23:46:17  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，3857 bytes
+23:46:17  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3617 bytes
+23:46:17  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3508 bytes
+23:46:17  Erya start request 5; awaiting OK parameters
+23:46:17  POST /feedback [0 字节]
+23:46:17  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3509 bytes
+23:46:17  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3491 bytes
+23:46:17  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3503 bytes
+23:46:17  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，3490 bytes
+23:46:17  Erya start request 6; awaiting OK parameters
+23:46:18  Erya start request 7; awaiting OK parameters
+23:46:18  Erya start request 8; awaiting OK parameters
+23:46:19  Erya start request 9; awaiting OK parameters
+23:46:19  POST /feedback [0 字节]
+23:46:19  Erya start request 10; awaiting OK parameters
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya negotiated 480×640 field9=3000; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:19  Erya JPEG sent frame=1 bytes=44068
+23:46:19  飞戈已发送真实 CarPlay JPEG 画面 frame=1 bytes=44068 q=0.60
+23:46:19  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:46:19  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:46:21  POST /feedback [0 字节]
+23:46:23  POST /feedback [0 字节]
+23:46:25  POST /feedback [0 字节]
+23:46:27  POST /feedback [0 字节]
+23:46:29  POST /feedback [0 字节]
+23:46:29  Erya JPEG sent frame=100 bytes=44068
+23:46:29  飞戈已发送真实 CarPlay JPEG 画面 frame=100 bytes=44068 q=0.60
+23:46:31  POST /feedback [0 字节]
+23:46:33  POST /feedback [0 字节]
+23:46:35  POST /feedback [0 字节]
+23:46:37  POST /feedback [0 字节]
+23:46:39  POST /feedback [0 字节]
+23:46:39  Erya JPEG sent frame=200 bytes=44068
+23:46:39  飞戈已发送真实 CarPlay JPEG 画面 frame=200 bytes=44068 q=0.60
+23:46:41  POST /feedback [0 字节]
+23:46:43  POST /feedback [0 字节]
+23:46:45  POST /feedback [0 字节]
+23:46:47  POST /feedback [0 字节]
+23:46:49  POST /feedback [0 字节]
+23:46:50  Erya JPEG sent frame=300 bytes=44068
+23:46:50  飞戈已发送真实 CarPlay JPEG 画面 frame=300 bytes=44068 q=0.60
+23:46:51  POST /feedback [0 字节]
+23:46:53  POST /feedback [0 字节]
+23:46:56  POST /feedback [0 字节]
+23:46:58  POST /feedback [0 字节]
+23:47:00  POST /feedback [0 字节]
+23:47:00  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，3599 bytes
+23:47:00  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，3503 bytes
+23:47:00  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，3510 bytes
+23:47:00  CarPlay 媒体帧：总计 51，关键帧 1，编码 H.264，3491 bytes
+23:47:00  Erya JPEG sent frame=400 bytes=44053
+23:47:00  飞戈已发送真实 CarPlay JPEG 画面 frame=400 bytes=44053 q=0.60
+23:47:02  POST /feedback [0 字节]
+23:47:03  后台保持已关闭
+23:47:03  CarPlay 接收已停止
+23:47:08  飞戈诊断：0x4301 将使用已保存密码
+23:47:08  飞戈诊断：0x4301 将使用 127.0.0.1 回连
+23:47:10  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+23:47:10  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+23:47:10  后台保持已开启
+23:47:10  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+23:47:10  请求 480×640 @ 30 FPS，H.264；音频已关闭
+23:47:10  Erya control connected
+23:47:10  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+23:47:10  原生 RTSP 监听器已在端口 7000 就绪
+23:47:10  正在通过 _tds-carkit._tcp. 发布 CarWithin
+23:47:10  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+23:47:10  飞戈回连诊断：0x4301 使用已保存密码，回连地址 127.0.0.1
+23:47:10  已创建本机配件端点（传输类型 2），正在建立 iAP2
+23:47:10  Erya video connected
+23:47:10  Erya start request 1; awaiting OK parameters
+23:47:10  本机 iOS 服务已响应 iAP2 在线探测
+23:47:10  Erya control event=funSwitch 
+23:47:10  Erya control message type=1
+23:47:10  Erya control message received (content omitted)
+23:47:10  本机 iAP2 链路已连接，正在等待配件认证
+23:47:10  收到 iAP2 消息 0xAA00
+23:47:10  发送 iAP2 消息 0xAA01
+23:47:10  收到 iAP2 消息 0xAA02
+23:47:10  发送 iAP2 消息 0xAA03
+23:47:10  收到 iAP2 消息 0xAA05
+23:47:10  iOS 已接受配件认证
+23:47:10  收到 iAP2 消息 0x1D00
+23:47:10  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+23:47:10  发送 iAP2 消息 0x1D01
+23:47:10  收到 iAP2 消息 0x1D02
+23:47:10  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+23:47:10  收到 iAP2 消息 0x5702
+23:47:10  发送 iAP2 消息 0x5703
+23:47:10  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+23:47:10  收到 iAP2 消息 0x4E0D
+23:47:10  iOS 无线 CarPlay 状态：已启用
+23:47:10  收到 iAP2 消息 0x4E0E
+23:47:10  iOS 设备传输标识：08:c7:b5:15:36:e6
+23:47:10  收到 iAP2 消息 0x4300
+23:47:10  CarPlay 可用传输 0：1
+23:47:10  CarPlay 可用传输 1：1
+23:47:10  CarPlay 可用传输 2：0
+23:47:10  开始 7000 本机自连测试：192.168.1.2:7000
+23:47:10  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 127.0.0.1:7000，field4 留空
+23:47:10  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+23:47:10  发送 iAP2 消息 0x4301
+23:47:10  iOS 已确认无线 CarPlay，已请求在 127.0.0.1:7000 启动会话
+23:47:10  7000 本机自连测试：成功，监听端口可达
+23:47:10  控制 TCP 已接受，等待 RTSP 数据
+23:47:10  控制 TCP 已接受，等待 RTSP 数据
+23:47:10  收到控制连接
+23:47:10  CarPlay 控制连接已建立，正在协商会话
+23:47:10  POST /pair-setup [6 字节]
+23:47:10  Pair-Setup 状态 1，方法 0
+23:47:11  POST /pair-setup [457 字节]
+23:47:11  Pair-Setup 状态 3，方法 缺失
+23:47:11  POST /pair-setup [159 字节]
+23:47:11  Pair-Setup 状态 5，方法 缺失
+23:47:11  Pair-Setup 已完成，已保存通过验证的控制端
+23:47:11  POST /pair-verify [37 字节]
+23:47:11  POST /pair-verify [125 字节]
+23:47:11  Pair-Verify 已通过，已启用加密控制
+23:47:11  POST /auth-setup [33 字节]
+23:47:11  已生成 MFiSAP 响应，正在等待 iPhone 接受
+23:47:11  SETUP rtsp://127.0.0.1/11950278404717234123 [495 字节]
+23:47:11  SETUP 字段：deviceID, features, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+23:47:11  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+23:47:11  事件/时钟同步监听器已就绪：49658/62983
+23:47:11  加密事件通道已连接
+23:47:11  已通知 iPhone 切换为夜间外观
+23:47:11  GET /info [0 字节]
+23:47:11  RECORD rtsp://127.0.0.1/11950278404717234123 [0 字节]
+23:47:11  已接受 CarPlay RECORD，正在等待视频
+23:47:11  POST /command [287 字节]
+23:47:11  CarPlay 命令：modesChanged；字段：params, type
+23:47:11  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:47:11  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+23:47:11  POST /command [115 字节]
+23:47:11  CarPlay 命令：disableBluetooth；字段：params, type
+23:47:11  POST /command [287 字节]
+23:47:11  CarPlay 命令：modesChanged；字段：params, type
+23:47:11  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:47:11  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+23:47:11  SETUP rtsp://127.0.0.1/11950278404717234123 [167 字节]
+23:47:11  SETUP 字段：streams
+23:47:11  已请求媒体流 110，音频格式 无
+23:47:11  视频监听器已在端口 49660 就绪
+23:47:11  视频 TCP 通道已连接
+23:47:11  Erya start request 2; awaiting OK parameters
+23:47:11  已解码 H.264 访问单元 1（32 字节）
+23:47:11  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+23:47:11  本机显示层使用 H.264
+23:47:11  视频已送入本机显示层
+23:47:11  浏览器视频格式：avc1.64001E（H.264）
+23:47:11  已解码 H.264 访问单元 2（104 字节）
+23:47:11  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，104 bytes
+23:47:11  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，2085 bytes
+23:47:11  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，1498 bytes
+23:47:11  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，1021 bytes
+23:47:11  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，2935 bytes
+23:47:11  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+23:47:11  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，6690 bytes
+23:47:11  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，8196 bytes
+23:47:11  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，15314 bytes
+23:47:11  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，18197 bytes
+23:47:11  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，18084 bytes
+23:47:11  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，22802 bytes
+23:47:11  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，23522 bytes
+23:47:11  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，25331 bytes
+23:47:11  Erya start request 3; awaiting OK parameters
+23:47:11  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，23674 bytes
+23:47:11  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，24043 bytes
+23:47:11  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，21176 bytes
+23:47:11  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，23484 bytes
+23:47:11  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，24462 bytes
+23:47:11  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，22635 bytes
+23:47:11  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，24580 bytes
+23:47:12  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，22945 bytes
+23:47:12  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，18536 bytes
+23:47:12  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，21038 bytes
+23:47:12  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，21564 bytes
+23:47:12  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，15413 bytes
+23:47:12  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，19973 bytes
+23:47:12  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，16293 bytes
+23:47:12  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，20543 bytes
+23:47:12  Erya start request 4; awaiting OK parameters
+23:47:12  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，16954 bytes
+23:47:12  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，17264 bytes
+23:47:12  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，12424 bytes
+23:47:12  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，9507 bytes
+23:47:12  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，5006 bytes
+23:47:12  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，6446 bytes
+23:47:12  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，8188 bytes
+23:47:12  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，11672 bytes
+23:47:12  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，4368 bytes
+23:47:12  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，4145 bytes
+23:47:12  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，3674 bytes
+23:47:12  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，3527 bytes
+23:47:12  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3537 bytes
+23:47:12  Erya start request 5; awaiting OK parameters
+23:47:13  POST /feedback [0 字节]
+23:47:13  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3517 bytes
+23:47:13  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3522 bytes
+23:47:13  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3509 bytes
+23:47:13  Erya start request 6; awaiting OK parameters
+23:47:13  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3521 bytes
+23:47:13  Erya start request 7; awaiting OK parameters
+23:47:14  Erya start request 8; awaiting OK parameters
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya negotiated 480×640 field9=3000; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:14  Erya JPEG sent frame=1 bytes=44051
+23:47:14  飞戈已发送真实 CarPlay JPEG 画面 frame=1 bytes=44051 q=0.60
+23:47:14  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:14  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:15  POST /feedback [0 字节]
+23:47:15  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，3620 bytes
+23:47:15  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，3579 bytes
+23:47:15  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，3566 bytes
+23:47:16  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，3567 bytes
+23:47:16  CarPlay 媒体帧：总计 51，关键帧 1，编码 H.264，3543 bytes
+23:47:16  CarPlay 媒体帧：总计 52，关键帧 1，编码 H.264，3540 bytes
+23:47:16  CarPlay 媒体帧：总计 53，关键帧 1，编码 H.264，3520 bytes
+23:47:16  CarPlay 媒体帧：总计 54，关键帧 1，编码 H.264，3523 bytes
+23:47:16  CarPlay 媒体帧：总计 55，关键帧 1，编码 H.264，3510 bytes
+23:47:16  CarPlay 媒体帧：总计 56，关键帧 1，编码 H.264，3522 bytes
+23:47:17  POST /feedback [0 字节]
+23:47:19  POST /feedback [0 字节]
+23:47:21  POST /feedback [0 字节]
+23:47:23  POST /feedback [0 字节]
+23:47:25  POST /feedback [0 字节]
+23:47:27  POST /feedback [0 字节]
+23:47:29  POST /feedback [0 字节]
+23:47:31  POST /feedback [0 字节]
+23:47:33  POST /feedback [0 字节]
+23:47:35  POST /feedback [0 字节]
+23:47:37  POST /feedback [0 字节]
+23:47:39  POST /feedback [0 字节]
+23:47:41  POST /feedback [0 字节]
+23:47:43  POST /feedback [0 字节]
+23:47:44  Erya JPEG sent frame=100 bytes=44062
+23:47:44  飞戈已发送真实 CarPlay JPEG 画面 frame=100 bytes=44062 q=0.60
+23:47:45  后台保持已关闭
+23:47:45  CarPlay 接收已停止
+23:47:45  POST /feedback [0 字节]
+23:47:50  飞戈诊断：0x4301 将使用本机 Wi-Fi 地址回连
+23:47:51  飞戈诊断：0x4301 将使用空密码
+23:47:51  飞戈诊断：0x4301 将使用 127.0.0.1 回连
+23:47:54  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+23:47:54  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+23:47:54  后台保持已开启
+23:47:54  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+23:47:54  请求 480×640 @ 30 FPS，H.264；音频已关闭
+23:47:54  Erya control connected
+23:47:54  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+23:47:54  原生 RTSP 监听器已在端口 7000 就绪
+23:47:54  正在通过 _tds-carkit._tcp. 发布 CarWithin
+23:47:54  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+23:47:54  飞戈回连诊断：0x4301 使用空密码，回连地址 127.0.0.1
+23:47:54  已创建本机配件端点（传输类型 2），正在建立 iAP2
+23:47:54  Erya video connected
+23:47:54  Erya start request 1; awaiting OK parameters
+23:47:54  本机 iOS 服务已响应 iAP2 在线探测
+23:47:54  Erya control event=funSwitch 
+23:47:54  Erya control message type=1
+23:47:54  Erya control message received (content omitted)
+23:47:54  本机 iAP2 链路已连接，正在等待配件认证
+23:47:54  收到 iAP2 消息 0xAA00
+23:47:54  发送 iAP2 消息 0xAA01
+23:47:54  收到 iAP2 消息 0xAA02
+23:47:54  发送 iAP2 消息 0xAA03
+23:47:54  收到 iAP2 消息 0xAA05
+23:47:54  iOS 已接受配件认证
+23:47:54  收到 iAP2 消息 0x1D00
+23:47:54  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+23:47:54  发送 iAP2 消息 0x1D01
+23:47:54  收到 iAP2 消息 0x1D02
+23:47:54  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+23:47:54  收到 iAP2 消息 0x5702
+23:47:54  发送 iAP2 消息 0x5703
+23:47:54  已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+23:47:54  收到 iAP2 消息 0x4E0D
+23:47:54  iOS 无线 CarPlay 状态：已启用
+23:47:54  收到 iAP2 消息 0x4E0E
+23:47:54  iOS 设备传输标识：08:c7:b5:15:36:e6
+23:47:54  收到 iAP2 消息 0x4300
+23:47:54  CarPlay 可用传输 0：1
+23:47:54  CarPlay 可用传输 1：1
+23:47:54  CarPlay 可用传输 2：0
+23:47:54  开始 7000 本机自连测试：192.168.1.2:7000
+23:47:54  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 127.0.0.1:7000，field4 留空
+23:47:54  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+23:47:54  发送 iAP2 消息 0x4301
+23:47:54  iOS 已确认无线 CarPlay，已请求在 127.0.0.1:7000 启动会话
+23:47:54  7000 本机自连测试：成功，监听端口可达
+23:47:54  控制 TCP 已接受，等待 RTSP 数据
+23:47:54  控制 TCP 已接受，等待 RTSP 数据
+23:47:54  收到控制连接
+23:47:54  CarPlay 控制连接已建立，正在协商会话
+23:47:54  POST /pair-setup [6 字节]
+23:47:54  Pair-Setup 状态 1，方法 0
+23:47:54  POST /pair-setup [457 字节]
+23:47:54  Pair-Setup 状态 3，方法 缺失
+23:47:55  POST /pair-setup [159 字节]
+23:47:55  Pair-Setup 状态 5，方法 缺失
+23:47:55  Pair-Setup 已完成，已保存通过验证的控制端
+23:47:55  POST /pair-verify [37 字节]
+23:47:55  POST /pair-verify [125 字节]
+23:47:55  Pair-Verify 已通过，已启用加密控制
+23:47:55  POST /auth-setup [33 字节]
+23:47:55  已生成 MFiSAP 响应，正在等待 iPhone 接受
+23:47:55  SETUP rtsp://127.0.0.1/2707509960876182545 [495 字节]
+23:47:55  SETUP 字段：deviceID, features, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+23:47:55  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+23:47:55  事件/时钟同步监听器已就绪：49671/60187
+23:47:55  加密事件通道已连接
+23:47:55  已通知 iPhone 切换为夜间外观
+23:47:55  GET /info [0 字节]
+23:47:55  RECORD rtsp://127.0.0.1/2707509960876182545 [0 字节]
+23:47:55  已接受 CarPlay RECORD，正在等待视频
+23:47:55  POST /command [287 字节]
+23:47:55  CarPlay 命令：modesChanged；字段：params, type
+23:47:55  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:47:55  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+23:47:55  POST /command [115 字节]
+23:47:55  CarPlay 命令：disableBluetooth；字段：params, type
+23:47:55  POST /command [287 字节]
+23:47:55  CarPlay 命令：modesChanged；字段：params, type
+23:47:55  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:47:55  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+23:47:55  SETUP rtsp://127.0.0.1/2707509960876182545 [167 字节]
+23:47:55  SETUP 字段：streams
+23:47:55  已请求媒体流 110，音频格式 无
+23:47:55  视频监听器已在端口 49673 就绪
+23:47:55  视频 TCP 通道已连接
+23:47:55  Erya start request 2; awaiting OK parameters
+23:47:55  已解码 H.264 访问单元 1（32 字节）
+23:47:55  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+23:47:55  浏览器视频格式：avc1.64001E（H.264）
+23:47:55  本机显示层使用 H.264
+23:47:55  视频已送入本机显示层
+23:47:55  已解码 H.264 访问单元 2（104 字节）
+23:47:55  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，104 bytes
+23:47:55  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，2087 bytes
+23:47:55  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，1502 bytes
+23:47:55  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，763 bytes
+23:47:55  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，1056 bytes
+23:47:55  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+23:47:55  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，2913 bytes
+23:47:55  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，6568 bytes
+23:47:55  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，9215 bytes
+23:47:55  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，16570 bytes
+23:47:55  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，19019 bytes
+23:47:55  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，19716 bytes
+23:47:55  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，24759 bytes
+23:47:55  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，22609 bytes
+23:47:55  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，24964 bytes
+23:47:55  Erya start request 3; awaiting OK parameters
+23:47:55  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，24159 bytes
+23:47:55  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，23673 bytes
+23:47:55  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，20939 bytes
+23:47:55  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，23657 bytes
+23:47:55  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，24300 bytes
+23:47:55  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，22757 bytes
+23:47:55  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，24482 bytes
+23:47:55  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，23118 bytes
+23:47:56  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，18945 bytes
+23:47:56  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，21059 bytes
+23:47:56  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，21331 bytes
+23:47:56  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，15413 bytes
+23:47:56  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，20079 bytes
+23:47:56  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，20696 bytes
+23:47:56  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，17976 bytes
+23:47:56  Erya start request 4; awaiting OK parameters
+23:47:56  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，16398 bytes
+23:47:56  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，17688 bytes
+23:47:56  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，11974 bytes
+23:47:56  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，9398 bytes
+23:47:56  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:56  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:56  Erya negotiated 480×640 field9=3000; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+23:47:56  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:56  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:56  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:56  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:56  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，4834 bytes
+23:47:56  Erya JPEG sent frame=1 bytes=43529
+23:47:56  飞戈已发送真实 CarPlay JPEG 画面 frame=1 bytes=43529 q=0.60
+23:47:56  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:47:56  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:47:56  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，6482 bytes
+23:47:56  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，8306 bytes
+23:47:56  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，11789 bytes
+23:47:56  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，4669 bytes
+23:47:56  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，3882 bytes
+23:47:56  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，3619 bytes
+23:47:56  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3541 bytes
+23:47:57  POST /feedback [0 字节]
+23:47:57  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3528 bytes
+23:47:57  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3511 bytes
+23:47:57  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3522 bytes
+23:47:57  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3510 bytes
+23:47:59  POST /feedback [0 字节]
+23:48:01  POST /feedback [0 字节]
+23:48:03  POST /feedback [0 字节]
+23:48:05  POST /feedback [0 字节]
+23:48:06  Erya JPEG sent frame=100 bytes=44048
+23:48:06  飞戈已发送真实 CarPlay JPEG 画面 frame=100 bytes=44048 q=0.60
+23:48:07  POST /feedback [0 字节]
+23:48:09  POST /feedback [0 字节]
+23:48:11  POST /feedback [0 字节]
+23:48:13  POST /feedback [0 字节]
+23:48:15  POST /feedback [0 字节]
+23:48:16  Erya JPEG sent frame=200 bytes=44048
+23:48:16  飞戈已发送真实 CarPlay JPEG 画面 frame=200 bytes=44048 q=0.60
+23:48:17  POST /feedback [0 字节]
+23:48:19  POST /feedback [0 字节]
+23:48:21  POST /feedback [0 字节]
+23:48:23  POST /feedback [0 字节]
+23:48:25  POST /feedback [0 字节]
+23:48:26  Erya JPEG sent frame=300 bytes=44048
+23:48:26  飞戈已发送真实 CarPlay JPEG 画面 frame=300 bytes=44048 q=0.60
+23:48:27  POST /feedback [0 字节]
+23:48:29  POST /feedback [0 字节]
+23:48:31  后台保持已关闭
+23:48:31  CarPlay 接收已停止
+23:48:35  飞戈：已启用跳过 0x5703
+23:48:37  画面计划：480×640 @ 30 FPS H.264（南方飞戈 150）
+23:48:37  后台保持准备：类别 AVAudioSessionCategoryPlayback，模式 AVAudioSessionModeDefault，选项 1，路由 Speaker
+23:48:37  后台保持已开启
+23:48:37  Erya control TCP 192.168.1.2 → 192.168.1.1:11113 attempt=1
+23:48:37  请求 480×640 @ 30 FPS，H.264；音频已关闭
+23:48:37  Erya control connected
+23:48:37  Erya video TCP 192.168.1.2 → 192.168.1.1:11111 attempt=1
+23:48:37  原生 RTSP 监听器已在端口 7000 就绪
+23:48:37  正在通过 _tds-carkit._tcp. 发布 CarWithin
+23:48:37  Wi-Fi 凭据：密码非空，长度 8 字节（不记录内容）
+23:48:37  飞戈回连诊断：0x4301 使用空密码，回连地址 127.0.0.1
+23:48:37  已创建本机配件端点（传输类型 2），正在建立 iAP2
+23:48:37  Erya video connected
+23:48:37  Erya start request 1; awaiting OK parameters
+23:48:37  Erya control event=funSwitch 
+23:48:37  Erya control message type=1
+23:48:37  Erya control message received (content omitted)
+23:48:37  本机 iOS 服务已响应 iAP2 在线探测
+23:48:37  本机 iAP2 链路已连接，正在等待配件认证
+23:48:37  收到 iAP2 消息 0xAA00
+23:48:37  发送 iAP2 消息 0xAA01
+23:48:37  收到 iAP2 消息 0xAA02
+23:48:37  发送 iAP2 消息 0xAA03
+23:48:37  收到 iAP2 消息 0xAA05
+23:48:37  iOS 已接受配件认证
+23:48:37  收到 iAP2 消息 0x1D00
+23:48:37  下发无线识别：Bluetooth + WirelessCarPlay（kt_ap_00B868），不声明 USBHost
+23:48:37  发送 iAP2 消息 0x1D01
+23:48:37  收到 iAP2 消息 0x1D02
+23:48:37  iOS 已接受配件识别，正在等待 CarPlay 可用通知
+23:48:37  收到 iAP2 消息 0x5702
+23:48:37  飞戈专用开关已启用：跳过旧版 Wi-Fi 配置（0x5703）
+23:48:37  已跳过旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话
+23:48:37  收到 iAP2 消息 0x4E0D
+23:48:37  iOS 无线 CarPlay 状态：已启用
+23:48:37  收到 iAP2 消息 0x4E0E
+23:48:37  iOS 设备传输标识：08:c7:b5:15:36:e6
+23:48:37  收到 iAP2 消息 0x4300
+23:48:37  CarPlay 可用传输 0：1
+23:48:37  CarPlay 可用传输 1：1
+23:48:37  CarPlay 可用传输 2：0
+23:48:37  开始 7000 本机自连测试：192.168.1.2:7000
+23:48:37  下发 CarPlay 会话（第 1 次）：仅无线属性，SSID=kt_ap_00B868，信道=36，配件地址 127.0.0.1:7000，field4 留空
+23:48:37  0x4301 参数 ID：0001, 0002, 0003, 0004, 0005
+23:48:37  发送 iAP2 消息 0x4301
+23:48:37  iOS 已确认无线 CarPlay，已请求在 127.0.0.1:7000 启动会话
+23:48:37  7000 本机自连测试：成功，监听端口可达
+23:48:37  控制 TCP 已接受，等待 RTSP 数据
+23:48:37  控制 TCP 已接受，等待 RTSP 数据
+23:48:37  收到控制连接
+23:48:37  CarPlay 控制连接已建立，正在协商会话
+23:48:37  POST /pair-setup [6 字节]
+23:48:37  Pair-Setup 状态 1，方法 0
+23:48:37  POST /pair-setup [457 字节]
+23:48:37  Pair-Setup 状态 3，方法 缺失
+23:48:38  POST /pair-setup [159 字节]
+23:48:38  Pair-Setup 状态 5，方法 缺失
+23:48:38  Pair-Setup 已完成，已保存通过验证的控制端
+23:48:38  POST /pair-verify [37 字节]
+23:48:38  POST /pair-verify [125 字节]
+23:48:38  Pair-Verify 已通过，已启用加密控制
+23:48:38  POST /auth-setup [33 字节]
+23:48:38  已生成 MFiSAP 响应，正在等待 iPhone 接受
+23:48:38  SETUP rtsp://127.0.0.1/15175231319656451287 [495 字节]
+23:48:38  SETUP 字段：deviceID, features, macAddress, model, name, osBuildVersion, sessionUUID, sourceVersion, statsCollectionEnabled, timingPort, updateSessionRequest
+23:48:38  iPhone 提议的会话功能：uiContext, viewAreas, cornerMasks, focusTransfer, h.264Level5.1, mainBuffered, altScreen, enhancedSiri, hevc
+23:48:38  事件/时钟同步监听器已就绪：49683/56987
+23:48:38  加密事件通道已连接
+23:48:38  已通知 iPhone 切换为夜间外观
+23:48:38  GET /info [0 字节]
+23:48:38  RECORD rtsp://127.0.0.1/15175231319656451287 [0 字节]
+23:48:38  已接受 CarPlay RECORD，正在等待视频
+23:48:38  POST /command [287 字节]
+23:48:38  CarPlay 命令：modesChanged；字段：params, type
+23:48:38  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:48:38  CarPlay 资源：resourceID=1, entity=2, permanentEntity=2
+23:48:38  POST /command [115 字节]
+23:48:38  CarPlay 命令：disableBluetooth；字段：params, type
+23:48:38  POST /command [287 字节]
+23:48:38  CarPlay 命令：modesChanged；字段：params, type
+23:48:38  CarPlay 资源：resourceID=2, entity=2, permanentEntity=2
+23:48:38  CarPlay 资源：resourceID=1, entity=1, permanentEntity=1
+23:48:38  SETUP rtsp://127.0.0.1/15175231319656451287 [167 字节]
+23:48:38  SETUP 字段：streams
+23:48:38  已请求媒体流 110，音频格式 无
+23:48:38  视频监听器已在端口 49685 就绪
+23:48:38  视频 TCP 通道已连接
+23:48:38  Erya start request 2; awaiting OK parameters
+23:48:38  已解码 H.264 访问单元 1（32 字节）
+23:48:38  CarPlay 媒体帧：总计 1，关键帧 0，编码 H.264，32 bytes
+23:48:38  本机显示层使用 H.264
+23:48:38  视频已送入本机显示层
+23:48:38  已解码 H.264 访问单元 2（104 字节）
+23:48:38  CarPlay 媒体帧：总计 2，关键帧 1，编码 H.264，104 bytes
+23:48:38  浏览器视频格式：avc1.64001E（H.264）
+23:48:38  CarPlay 媒体帧：总计 3，关键帧 1，编码 H.264，2096 bytes
+23:48:38  CarPlay 媒体帧：总计 4，关键帧 1，编码 H.264，1489 bytes
+23:48:38  CarPlay 媒体帧：总计 5，关键帧 1，编码 H.264，769 bytes
+23:48:38  CarPlay 媒体帧：总计 6，关键帧 1，编码 H.264，1084 bytes
+23:48:38  CarPlay 媒体帧：总计 7，关键帧 1，编码 H.264，2922 bytes
+23:48:38  Bonjour 注册状态：add(CarWithin._airplay._tcp.local.)
+23:48:38  CarPlay 媒体帧：总计 8，关键帧 1，编码 H.264，6547 bytes
+23:48:38  CarPlay 媒体帧：总计 9，关键帧 1，编码 H.264，9200 bytes
+23:48:38  CarPlay 媒体帧：总计 10，关键帧 1，编码 H.264，16361 bytes
+23:48:38  CarPlay 媒体帧：总计 11，关键帧 1，编码 H.264，19172 bytes
+23:48:38  CarPlay 媒体帧：总计 12，关键帧 1，编码 H.264，19752 bytes
+23:48:38  浏览器输出收到视频：总计 300，关键帧 8，H.264，19752 bytes
+23:48:38  CarPlay 媒体帧：总计 13，关键帧 1，编码 H.264，24813 bytes
+23:48:38  CarPlay 媒体帧：总计 14，关键帧 1，编码 H.264，22466 bytes
+23:48:38  CarPlay 媒体帧：总计 15，关键帧 1，编码 H.264，24930 bytes
+23:48:38  Erya start request 3; awaiting OK parameters
+23:48:38  CarPlay 媒体帧：总计 16，关键帧 1，编码 H.264，24088 bytes
+23:48:38  CarPlay 媒体帧：总计 17，关键帧 1，编码 H.264，23662 bytes
+23:48:38  CarPlay 媒体帧：总计 18，关键帧 1，编码 H.264，21028 bytes
+23:48:38  CarPlay 媒体帧：总计 19，关键帧 1，编码 H.264，23657 bytes
+23:48:38  CarPlay 媒体帧：总计 20，关键帧 1，编码 H.264，24369 bytes
+23:48:38  CarPlay 媒体帧：总计 21，关键帧 1，编码 H.264，22744 bytes
+23:48:38  CarPlay 媒体帧：总计 22，关键帧 1，编码 H.264，24610 bytes
+23:48:38  CarPlay 媒体帧：总计 23，关键帧 1，编码 H.264，22909 bytes
+23:48:39  CarPlay 媒体帧：总计 24，关键帧 1，编码 H.264，18824 bytes
+23:48:39  CarPlay 媒体帧：总计 25，关键帧 1，编码 H.264，21009 bytes
+23:48:39  CarPlay 媒体帧：总计 26，关键帧 1，编码 H.264，21389 bytes
+23:48:39  CarPlay 媒体帧：总计 27，关键帧 1，编码 H.264，15309 bytes
+23:48:39  CarPlay 媒体帧：总计 28，关键帧 1，编码 H.264，20105 bytes
+23:48:39  CarPlay 媒体帧：总计 29，关键帧 1，编码 H.264，20497 bytes
+23:48:39  CarPlay 媒体帧：总计 30，关键帧 1，编码 H.264，18073 bytes
+23:48:39  Erya start request 4; awaiting OK parameters
+23:48:39  CarPlay 媒体帧：总计 31，关键帧 1，编码 H.264，16402 bytes
+23:48:39  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:48:39  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:48:39  Erya negotiated 480×640 field9=3000; OK raw=[E0 01 80 02 E0 01 80 02 1E B8 0B]
+23:48:39  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:48:39  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:48:39  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:48:39  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:48:39  CarPlay 媒体帧：总计 32，关键帧 1，编码 H.264，17700 bytes
+23:48:39  Erya JPEG sent frame=1 bytes=43532
+23:48:39  飞戈已发送真实 CarPlay JPEG 画面 frame=1 bytes=43532 q=0.60
+23:48:39  Erya no-ACK mode：已关闭逐帧门禁与视频接收超时
+23:48:39  Erya OK field9=3000 按码率处理，继续 JPEG 420
+23:48:39  CarPlay 媒体帧：总计 33，关键帧 1，编码 H.264，12024 bytes
+23:48:39  CarPlay 媒体帧：总计 34，关键帧 1，编码 H.264，9382 bytes
+23:48:39  CarPlay 媒体帧：总计 35，关键帧 1，编码 H.264，4746 bytes
+23:48:39  CarPlay 媒体帧：总计 36，关键帧 1，编码 H.264，6468 bytes
+23:48:39  CarPlay 媒体帧：总计 37，关键帧 1，编码 H.264，8297 bytes
+23:48:39  CarPlay 媒体帧：总计 38，关键帧 1，编码 H.264，11950 bytes
+23:48:39  CarPlay 媒体帧：总计 39，关键帧 1，编码 H.264，4740 bytes
+23:48:39  CarPlay 媒体帧：总计 40，关键帧 1，编码 H.264，3879 bytes
+23:48:39  CarPlay 媒体帧：总计 41，关键帧 1，编码 H.264，3658 bytes
+23:48:39  CarPlay 媒体帧：总计 42，关键帧 1，编码 H.264，3582 bytes
+23:48:40  POST /feedback [0 字节]
+23:48:40  CarPlay 媒体帧：总计 43，关键帧 1，编码 H.264，3568 bytes
+23:48:40  CarPlay 媒体帧：总计 44，关键帧 1，编码 H.264，3554 bytes
+23:48:40  CarPlay 媒体帧：总计 45，关键帧 1，编码 H.264，3561 bytes
+23:48:40  CarPlay 媒体帧：总计 46，关键帧 1，编码 H.264，3553 bytes
+23:48:42  POST /feedback [0 字节]
+23:48:44  POST /feedback [0 字节]
+23:48:46  POST /feedback [0 字节]
+23:48:48  POST /feedback [0 字节]
+23:48:50  POST /feedback [0 字节]
+23:48:52  POST /feedback [0 字节]
+23:48:54  POST /feedback [0 字节]
+23:48:56  POST /feedback [0 字节]
+23:48:58  POST /feedback [0 字节]
+23:49:00  CarPlay 媒体帧：总计 47，关键帧 1，编码 H.264，3564 bytes
+23:49:00  CarPlay 媒体帧：总计 48，关键帧 1，编码 H.264，3557 bytes
+23:49:00  CarPlay 媒体帧：总计 49，关键帧 1，编码 H.264，3562 bytes
+23:49:00  CarPlay 媒体帧：总计 50，关键帧 1，编码 H.264，3553 bytes
+23:49:00  POST /feedback [0 字节]
+23:49:00  后台保持已关闭
+23:49:00  CarPlay 接收已停止
