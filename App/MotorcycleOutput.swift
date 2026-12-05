@@ -145,7 +145,7 @@ final class MotorcycleOutput {
                             guard now >= nextPlaceholder else { Thread.sleep(forTimeInterval: 0.05); continue }
                             nextPlaceholder = now + 0.5
                             if eryaH264 {
-                                guard let data = try queue.sync({ try placeholderH264(at: now) }) else { continue }
+                                guard let data = try queue.sync(execute: { try placeholderH264(at: now) }) else { continue }
                                 try erya.waitWritable()
                                 try erya.sendH264(data)
                                 onLog("已发送 CarPlay H.264 占位帧保活 · \(encodeWidth)×\(encodeHeight) · \(data.count) bytes")
