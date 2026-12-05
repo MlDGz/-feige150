@@ -67,10 +67,18 @@ final class ThinkerRideBLE {
         try expect(stream.append(Data("{\"act\":\"send_pair".utf8)).isEmpty, "fragment retained")
         let objects = stream.append(Data("result\",\"result\":1}{\"a\":\"}\\\"\"}".utf8))
         try expect(objects.count == 2 && (objects[0]["result"] as? Int) == 1, "fragment assembly and escaped quote")
+        print("RUN eryaFlow")
         try eryaFlow()
+        print("PASS eryaFlow")
+        print("RUN feigeEryaFlow")
         try feigeEryaFlow()
+        print("PASS feigeEryaFlow")
+        print("RUN socketFlow")
         try socketFlow()
+        print("PASS socketFlow")
+        print("RUN thinkerFlow")
         try thinkerFlow()
+        print("PASS thinkerFlow")
         print("PASS motorcycle: Erya/Yunmo wire fixtures, bounds, JPEG, BLE framing, TCP negotiation, ACK backpressure, cancellation")
     }
     static func eryaFlow() throws {
@@ -176,10 +184,14 @@ final class ThinkerRideBLE {
                                         videoPort: video.localPort, controlPort: control.localPort)
         try expect(size == (480, 640), "Feige OK dimensions")
         try connection.waitWritable()
+        print("feige: negotiated, idle 16.2s")
         // Regression: diagnostics failed at 15 seconds even while placeholder JPEGs were sent.
         Thread.sleep(forTimeInterval: 16.2)
+        print("feige: idle done, check health")
         try connection.checkHealth()
+        print("feige: healthy, send")
         try connection.send(sample)
+        print("feige: sent, close")
         connection.close()
         try expect(done.wait(timeout: .now() + 4) == .success && peerError.get() == nil, "Feige no-ACK session survives the old 15-second timeout")
     }
