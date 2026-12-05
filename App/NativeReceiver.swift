@@ -250,6 +250,16 @@ final class NativeReceiver {
         let generation = self.generation
         do {
             let candidate = try NWListener(using: .tcp, on: port.flatMap(NWEndpoint.Port.init(rawValue:)) ?? .any)
+            let readyLock = NSLock()
+            var readyNotified = false
+            let notifyReady: (UInt16) -> Bool = { actualPort in
+                readyLock.lock()
+                guard !readyNotified else { readyLock.unlock(); return false }
+                readyNotified = true
+                readyLock.unlock()
+                DispatchQueue.main.async { onReady?(actualPort) }
+                return true
+            }
             if let airPlayIdentity {
                 let features = CarPlayInfo.features(audio: configuration.audioEnabled)
                 let txt: [String: String] = ["deviceid": configuration.deviceID,
@@ -257,7 +267,15 @@ final class NativeReceiver {
                     "flags": "0x4", "model": "TDSCarKit1,1", "srcvers": "509.11", "protovers": "1.1",
                     "pi": airPlayIdentity.identifier, "pk": airPlayIdentity.signingKey.publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined()]
                 candidate.service = NWListener.Service(name: configuration.name, type: "_airplay._tcp", txtRecord: NWTXTRecord(txt))
-                candidate.serviceRegistrationUpdateHandler = { [weak self] change in self?.log(CWL("Bonjour 注册状态：{1}", [String(describing: change)])) }
+                candidate.serviceRegistrationUpdateHandler = { [weak self, weak candidate] change in
+                    guard let self, let candidate, self.generation == generation, self.listener === candidate else { return }
+                    self.log(CWL("Bonjour 注册状态：{1}", [String(describing: change)]))
+                    // iOS 可能在 0x4301 后立即查找 AirPlay 服务。必须等 Bonjour 注册成功再启动
+                    // iAP2 会话，否则本机自连成功、真实 RTSP 回连却永远不会发生。
+                    if case .add = change, let actualPort = candidate.port?.rawValue {
+                        _ = notifyReady(actualPort)
+                    }
+                }
             }
             listener = candidate
             candidate.stateUpdateHandler = { [weak self, weak candidate] state in
@@ -276,8 +294,16 @@ final class NativeReceiver {
                                 "app": Data("TDSCarKit".utf8), "deviceid": Data(configuration.deviceID.utf8)]))
                             self.discoveryService?.stop(); self.discoveryService = service; service.publish()
                             self.onLog?(CWL("正在通过 {1} 发布 {2}", [String(describing: ReceiverConfiguration.discoveryType), String(describing: configuration.name)]))
+                            // 某些系统版本不回调 .add；超时后仍继续启动，避免永久等待。
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self, weak candidate] in
+                                guard let self, let candidate, self.generation == generation, self.listener === candidate else { return }
+                                if notifyReady(actualPort) {
+                                    self.log(CWL("Bonjour 注册确认超时，继续启动 CarPlay"))
+                                }
+                            }
+                        } else {
+                            notifyReady(actualPort)
                         }
-                        onReady?(actualPort)
                     }
                 case .failed(let error):
                     if port != nil, case .posix(.EADDRINUSE) = error {
