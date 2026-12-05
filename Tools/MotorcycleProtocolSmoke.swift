@@ -101,6 +101,9 @@ final class ThinkerRideBLE {
         try expect(Array(h264Wire[6..<8]) == [UInt8(EryaProtocol.checksum16(h264Sample) & 0xff), UInt8(EryaProtocol.checksum16(h264Sample) >> 8)], "Erya H.264 checksum")
         try expect(Array(h264Wire[8..<12]) == [10,0,0,0], "Erya H.264 payload length includes timestamp")
         try expect(h264Wire.suffix(6) == h264Sample, "Erya H.264 Annex-B payload")
+        let largeH264 = Data(repeating: 0xff, count: 100_000)
+        try expect(EryaProtocol.checksum16(largeH264) == 0x9e57, "Erya H.264 large-frame checksum matches Java short truncation")
+        try expect(EryaProtocol.h264(largeH264, milliseconds: 1, index: 1).count == 12 + 4 + largeH264.count, "Erya large H.264 frame envelope")
         try expect(EryaProtocol.widthHeight(width: 480, height: 640) == Data([0xaa,0xbb,0xcc,6,0,0,0,0,4,0,0,0,0xe0,1,0x80,2]), "Erya width/height heartbeat")
         let malformed = Box(Data([0xaa,0xbb,0xcc,15,0,0,0,0,255,255,255,255]))
         var rejected = false

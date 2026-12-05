@@ -63,7 +63,8 @@ enum EryaProtocol {
         while index < data.count { sum += UInt64(data[index]); index += 1 }
         var folded = (sum & 0xffff) + (sum >> 16)
         if folded > 0xffff { folded -= 0x10000 }
-        return UInt16(folded)
+        // 官方 Java 最后强转 short：大帧折叠一次后仍可能超过 UInt16，直接截断而不是 trap。
+        return UInt16(truncatingIfNeeded: folded)
     }
     private static func le(_ value: UInt16) -> Data {
         Data([UInt8(truncatingIfNeeded: value), UInt8(truncatingIfNeeded: value >> 8)])
