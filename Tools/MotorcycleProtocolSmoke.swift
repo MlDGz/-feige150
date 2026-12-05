@@ -150,7 +150,7 @@ final class ThinkerRideBLE {
             } catch { peerError.set(error) }
         }
         let size = try connection.start(local: "127.0.0.1", target: "127.0.0.1", videoPort: retryVideoPort, controlPort: control.localPort)
-        try expect(size.0 == 640 && size.1 == 480, "Erya OK dimensions")
+        try expect(size.0 == 480 && size.1 == 640, "Erya OK portrait dimensions")
         let firstWritable = DispatchSemaphore(value: 0), sendError = Box<Error?>(nil)
         DispatchQueue.global().async {
             defer { firstWritable.signal() }
