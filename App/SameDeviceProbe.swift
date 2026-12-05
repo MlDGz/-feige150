@@ -25,17 +25,24 @@ final class SameDeviceProbe {
     private var wirelessCarPlayEnabled: Bool?
     private var legacyWiFiSent = false
     private var skipLegacyWiFi = false
+    private var useEmptySessionPassword = false
+    private var useLoopbackSessionAddress = false
     private var airPlayPublicKeyHex = ""
     var onLog: ((String) -> Void)?
     var onFinished: ((String) -> Void)?
     var onStage: ((String) -> Void)?
 
-    func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, expectsLocalControl: Bool = true, skipLegacyWiFi: Bool = false) {
+    func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, expectsLocalControl: Bool = true, skipLegacyWiFi: Bool = false, useEmptySessionPassword: Bool = false, useLoopbackSessionAddress: Bool = false) {
         stop(); active = true; self.identity = identity; self.configuration = configuration
         self.expectsLocalControl = expectsLocalControl
         self.skipLegacyWiFi = skipLegacyWiFi
+        self.useEmptySessionPassword = useEmptySessionPassword
+        self.useLoopbackSessionAddress = useLoopbackSessionAddress
         let run = generation
         onLog?(CWL("Wi-Fi 凭据：密码{1}，长度 {2} 字节（不记录内容）", [configuration.password.isEmpty ? CWL("为空") : CWL("非空"), String(describing: configuration.password.utf8.count)]))
+        if useEmptySessionPassword || useLoopbackSessionAddress {
+            onLog?(CWL("飞戈回连诊断：0x4301 {1}，回连地址 {2}", [useEmptySessionPassword ? CWL("使用空密码") : CWL("使用已保存密码"), useLoopbackSessionAddress ? "127.0.0.1" : String(describing: configuration.address)]))
+        }
         transport.onData = { [weak self] data in self?.receive(data) }
         do {
             airPlayPublicKeyHex = try AirPlayCredentials().signingKey.publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined()
@@ -58,7 +65,7 @@ final class SameDeviceProbe {
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak self] in
                 guard let self, self.active, self.generation == run, self.expectsLocalControl, !self.controlConnected else { return }
-                self.finish(CWL("CarPlay 控制连接未建立：iOS 未确认无线 CarPlay，或未回连 {1}:{2}。", [String(describing: configuration.address), String(describing: configuration.port)]))
+                self.finish(CWL("CarPlay 控制连接未建立：iOS 未确认无线 CarPlay，或未回连 {1}:{2}。", [String(describing: self.sessionAddress(configuration)), String(describing: configuration.port)]))
             }
         } catch { finish(CWL("本机传输失败：{1}", [String(describing: error.localizedDescription)])) }
     }
@@ -66,7 +73,7 @@ final class SameDeviceProbe {
         active = false; generation = UUID(); transport.stop(); transport.onData = nil; parser = IAP2Parser()
         identity = nil; configuration = nil; messageBytes = Data(); sequence = 0x10; acknowledgement = 0
         session = 1; lastPayloadSequence = nil; linked = false; authenticated = false; identified = false; requested = false; sessionRequestCount = 0; controlConnected = false
-        carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; skipLegacyWiFi = false; airPlayPublicKeyHex = ""
+        carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; skipLegacyWiFi = false; useEmptySessionPassword = false; useLoopbackSessionAddress = false; airPlayPublicKeyHex = ""
     }
     func didConnectControl() {
         guard active else { return }
@@ -100,13 +107,18 @@ final class SameDeviceProbe {
         }
         connection.start(queue: DispatchQueue(label: "CarWithin.control-self-test"))
     }
+    private func sessionAddress(_ configuration: ReceiverConfiguration) -> String {
+        useLoopbackSessionAddress ? "127.0.0.1" : configuration.address
+    }
     private func requestSession(_ configuration: ReceiverConfiguration) throws {
-        let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: configuration.password, channel: configuration.wifiChannel)
-        let message = try AccessoryMessages.startSession(address: configuration.address, port: configuration.port,
+        let address = sessionAddress(configuration)
+        let password = useEmptySessionPassword ? "" : configuration.password
+        let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: password, channel: configuration.wifiChannel)
+        let message = try AccessoryMessages.startSession(address: address, port: configuration.port,
             deviceID: configuration.deviceID, field4Value: "", wifi: wifi)
         sessionRequestCount += 1
         onLog?(CWL("下发 CarPlay 会话（第 {1} 次）：仅无线属性，SSID={2}，信道={3}，配件地址 {4}:{5}，field4 留空", [String(describing: sessionRequestCount), String(describing: configuration.ssid),
-            String(describing: configuration.wifiChannel), String(describing: configuration.address), String(describing: configuration.port)]))
+            String(describing: configuration.wifiChannel), String(describing: address), String(describing: configuration.port)]))
         onLog?(String(format: CWL("0x4301 参数 ID：%@"), message.parameters.map { String(format: "%04X", $0.id) }.joined(separator: ", ")))
         try send(message)
     }
@@ -125,8 +137,8 @@ final class SameDeviceProbe {
             }
         }
         stage(expectsLocalControl
-            ? CWL("iOS 已确认无线 CarPlay，已请求在 {1}:{2} 启动会话", [String(describing: configuration.address), String(describing: configuration.port)])
-            : CWL("iOS 已确认无线 CarPlay，已向 {1}（{2}:{3}）请求会话", [String(describing: configuration.name), String(describing: configuration.address), String(describing: configuration.port)]))
+            ? CWL("iOS 已确认无线 CarPlay，已请求在 {1}:{2} 启动会话", [String(describing: sessionAddress(configuration)), String(describing: configuration.port)])
+            : CWL("iOS 已确认无线 CarPlay，已向 {1}（{2}:{3}）请求会话", [String(describing: configuration.name), String(describing: sessionAddress(configuration)), String(describing: configuration.port)]))
     }
     private func stage(_ message: String) { onLog?(message); onStage?(message) }
     private func finish(_ message: String) { onLog?(message); stop(); onFinished?(message) }

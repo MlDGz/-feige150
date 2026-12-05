@@ -33,6 +33,15 @@ final class AccessoryMessagesTests: XCTestCase {
         XCTAssertThrowsError(try AccessoryMessages.WiFi(ssid: "Test\0bad", password: ""))
         XCTAssertThrowsError(try AccessoryMessages.WiFi(ssid: "Test", password: "", channel: 0))
     }
+    func testWirelessSessionAllowsLoopbackAndEmptyPassword() throws {
+        let message = try AccessoryMessages.startSession(address: "127.0.0.1", port: 7000, deviceID: "02:03:04:05:06:07",
+            wifi: .init(ssid: "Feige", password: ""))
+        let decoded = try IAP2Message.parse(message.encoded())
+        let wireless = try IAP2Parameter.parse(XCTUnwrap(decoded.parameters.first { $0.id == 1 }).value)
+        XCTAssertEqual(wireless.first { $0.id == 1 }?.value, Data([0]))
+        XCTAssertEqual(wireless.first { $0.id == 3 }?.value, Data("127.0.0.1\0".utf8))
+        XCTAssertEqual(wireless.first { $0.id == 4 }?.value, Data([0]))
+    }
     func testSessionPortUsesUInt32EncodingAndNestedAddress() throws {
         let message = try AccessoryMessages.startSession(address: "127.0.0.1", port: 51962, deviceID: "02:03:04:05:06:07")
         let decoded = try IAP2Message.parse(message.encoded())
