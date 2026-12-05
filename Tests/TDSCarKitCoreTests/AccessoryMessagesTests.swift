@@ -22,6 +22,14 @@ final class AccessoryMessagesTests: XCTestCase {
             wifi: .init(ssid: "Test", password: "test-passphrase"))
         XCTAssertEqual(message.parameters.first { $0.id == 4 }?.value, Data([0]))
     }
+    func testWirelessSessionField4CarriesAirPlayPublicKey() throws {
+        let publicKey = String(repeating: "a1", count: 32)
+        let message = try AccessoryMessages.startSession(address: "192.168.1.2", port: 7000,
+            deviceID: "02:03:04:05:06:07", field4Value: publicKey,
+            wifi: .init(ssid: "Feige", password: "test-passphrase"))
+        let decoded = try IAP2Message.parse(message.encoded())
+        XCTAssertEqual(decoded.parameters.first { $0.id == 4 }?.value, Data((publicKey + "\0").utf8))
+    }
     func testOpenNetworkAndInvalidCredentials() throws {
         let message = try AccessoryMessages.startSession(address: "10.0.2.126", port: 7000, deviceID: "02:03:04:05:06:07",
             wifi: .init(ssid: "Open", password: ""))

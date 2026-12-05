@@ -115,10 +115,10 @@ final class SameDeviceProbe {
         let password = useEmptySessionPassword ? "" : configuration.password
         let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: password, channel: configuration.wifiChannel)
         let message = try AccessoryMessages.startSession(address: address, port: configuration.port,
-            deviceID: configuration.deviceID, field4Value: "", wifi: wifi)
+            deviceID: configuration.deviceID, field4Value: airPlayPublicKeyHex, wifi: wifi)
         sessionRequestCount += 1
-        onLog?(CWL("下发 CarPlay 会话（第 {1} 次）：仅无线属性，SSID={2}，信道={3}，配件地址 {4}:{5}，field4 留空", [String(describing: sessionRequestCount), String(describing: configuration.ssid),
-            String(describing: configuration.wifiChannel), String(describing: address), String(describing: configuration.port)]))
+        onLog?(CWL("下发 CarPlay 会话（第 {1} 次）：仅无线属性，SSID={2}，信道={3}，配件地址 {4}:{5}，field4=AirPlay 公钥（{6} 字节）", [String(describing: sessionRequestCount), String(describing: configuration.ssid),
+            String(describing: configuration.wifiChannel), String(describing: address), String(describing: configuration.port), String(describing: airPlayPublicKeyHex.utf8.count)]))
         onLog?(String(format: CWL("0x4301 参数 ID：%@"), message.parameters.map { String(format: "%04X", $0.id) }.joined(separator: ", ")))
         try send(message)
     }

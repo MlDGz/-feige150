@@ -45,6 +45,8 @@ public enum AccessoryMessages {
     }
     public static func startSession(address: String, port: UInt16, deviceID: String, field4Value: String = "", wifi: WiFi? = nil) throws -> IAP2Message {
         // sendCarPlayStartSessionManual calls appendU32TLV for parameter 2.
+        // Wireless CarPlay field4 carries the receiver AirPlay public key as lowercase hex.
+        // Keep the default empty for wired/local callers that do not advertise AirPlay.
         let portBytes = Data([0, 0, UInt8(truncatingIfNeeded: port >> 8), UInt8(truncatingIfNeeded: port)])
         var fields: [IAP2Parameter] = []
         if let wifi {
