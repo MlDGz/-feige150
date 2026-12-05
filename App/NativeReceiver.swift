@@ -253,9 +253,8 @@ final class NativeReceiver {
             // iOS may keep the previous CarPlay session cached under the same Bonjour name.
             // Rotate only the advertised service name so every start is rediscovered, while
             // keeping the MFi device ID and AirPlay pairing key stable.
-            let sessionSuffix = String(UUID().uuidString.prefix(4))
-            let maxNameBytes = 63 - sessionSuffix.utf8.count - 1
-            let serviceName = String(decoding: Data(configuration.name.utf8).prefix(maxNameBytes), as: UTF8.self) + " " + sessionSuffix
+            let sessionSuffix = CarPlaySessionIdentity.newSuffix()
+            let serviceName = CarPlaySessionIdentity.serviceName(baseName: configuration.name, suffix: sessionSuffix)
             self.log(CWL("CarPlay 会话标识：{1}", [sessionSuffix]))
             let readyLock = NSLock()
             var readyNotified = false
