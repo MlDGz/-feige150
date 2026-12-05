@@ -63,7 +63,8 @@ final class SameDeviceProbe {
                 guard let self, self.active, self.generation == run, !self.identified else { return }
                 self.finish(CWL("会话启动超时（链路={1}，认证={2}，识别={3}）", [String(describing: self.linked), String(describing: self.authenticated), String(describing: self.identified)]))
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak self] in
+            let controlTimeout: TimeInterval = configuration.motorcycleProfile == .feige150 ? 20 : 60
+            DispatchQueue.main.asyncAfter(deadline: .now() + controlTimeout) { [weak self] in
                 guard let self, self.active, self.generation == run, self.expectsLocalControl, !self.controlConnected else { return }
                 self.finish(CWL("CarPlay 控制连接未建立：iOS 未确认无线 CarPlay，或未回连 {1}:{2}。", [String(describing: self.sessionAddress(configuration)), String(describing: configuration.port)]))
             }

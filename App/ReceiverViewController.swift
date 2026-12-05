@@ -1016,8 +1016,14 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
         sameDevice.onLog = { [weak self] in self?.log($0) }
         sameDevice.onFinished = { [weak self] message in
-            self?.stop()
-            self?.statusLabel.text = message
+            guard let self else { return }
+            if self.outputMode == .feige150, message.contains("CarPlay 控制连接未建立"), self.autoRestarts < 2 {
+                self.statusLabel.text = message
+                self.requestRestart(reason: CWL("无线 CarPlay 回连超时，自动重试（{1}/2）", [String(describing: self.autoRestarts + 1)]))
+                return
+            }
+            self.stop()
+            self.statusLabel.text = message
         }
         #if DEBUG
         // Clears screens recorded by automated tests with a simulated browser.
