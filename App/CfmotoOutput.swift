@@ -56,7 +56,7 @@ struct CfmotoProfile: Equatable {
         let base = render.width * render.height > 640 * 854 ? 5_000_000 : 3_000_000
         let bitrate = fps >= 60 ? base * 3 / 2 : base
         return CfmotoProfile(width: render.width, height: render.height, fps: fps, bitrate: bitrate,
-                             label: "本田", sizeCap: cap)
+                             label: "通用仪表", sizeCap: cap)
     }
 
 
