@@ -81,6 +81,8 @@ final class VideoOutputServer {
     /// Frames from the latest random-access picture onward, so late viewers start at once.
     private var gop: [Frame] = []
     private var gopBytes = 0
+    private var receivedVideoFrames = 0
+    private var receivedKeyframes = 0
     private let maximumGOPBytes = 24 * 1024 * 1024
     private var width = 1280
     private var height = 720
@@ -171,6 +173,7 @@ final class VideoOutputServer {
     private func startOnQueue(port: UInt16, securePort: UInt16?, width: Int, height: Int, fps: Int, preferredViewer: UUID?,
                               browserAudio: Bool, airPlayStreamID: UUID?, airPlayAddress: String?) {
         stopOnQueue()
+        receivedVideoFrames = 0; receivedKeyframes = 0
         self.browserAudio = browserAudio
         if let airPlayStreamID, let airPlayAddress {
             hls = CarPlayHLS(id: airPlayStreamID, origin: "http://\(airPlayAddress):\(port)")
@@ -516,6 +519,11 @@ final class VideoOutputServer {
             if let format { onLog?(CWL("浏览器视频格式：{1}（{2}）", [String(describing: format.codecString), String(describing: parameters.summary)])) }
         }
         guard !picture.isEmpty else { return }
+        receivedVideoFrames += 1
+        if keyframe { receivedKeyframes += 1 }
+        if receivedVideoFrames == 1 || receivedKeyframes == 1 || receivedVideoFrames % 300 == 0 {
+            onLog?(CWL("浏览器输出收到视频：总计 {1}，关键帧 {2}，{3}，{4} bytes", [String(describing: receivedVideoFrames), String(describing: receivedKeyframes), String(describing: codec.displayName), String(describing: accessUnit.count)]))
+        }
         let sample: Data
         do { sample = try AnnexB.lengthPrefixed(picture) }
         catch { onLog?(CWL("视频帧转换失败：{1}", [String(describing: error.localizedDescription)])); return }

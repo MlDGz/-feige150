@@ -54,6 +54,8 @@ final class NativeReceiver {
     private var nightMode: Bool?
     private var generation = UUID()
     private var airPlayIdentity: AirPlayCredentials?
+    private var mediaFrameCount = 0
+    private var mediaKeyframeCount = 0
     private let videoOutput = VideoOutputServer()
     private let carLife = CarLifeOutput()
     private let zeeho = ZeehoOutput()
@@ -420,6 +422,7 @@ final class NativeReceiver {
         diagnosticGap = 0; diagnosticWork = 0; diagnosticMainDelay = 0; diagnosticMainWork = 0
         #endif
         localSkipping = false; keyframeWantedSince = nil; keyframeLastSent = nil; keyframeAttempts = 0
+        mediaFrameCount = 0; mediaKeyframeCount = 0
         touchSlots.reset()
         for connection in connections.values { connection.cancel() }
         connections.removeAll()
@@ -503,6 +506,11 @@ final class NativeReceiver {
                         work: ProcessInfo.processInfo.systemUptime - diagnosticArrival) }
                     #endif
                     let keyframe = Self.containsRandomAccess(data, codec: codec)
+                    mediaFrameCount += 1
+                    if keyframe { mediaKeyframeCount += 1 }
+                    if mediaFrameCount == 1 || mediaKeyframeCount == 1 || mediaFrameCount % 300 == 0 {
+                        log(CWL("CarPlay 媒体帧：总计 {1}，关键帧 {2}，编码 {3}，{4} bytes", [String(describing: mediaFrameCount), String(describing: mediaKeyframeCount), String(describing: codec.displayName), String(describing: data.count)]))
+                    }
                     if keyframe { self.keyframeArrived() }
                     self.videoOutput.append(data, codec: codec)
                     if configuration.zeehoAddress != nil {

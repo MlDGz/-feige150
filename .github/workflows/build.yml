@@ -2,7 +2,7 @@ name: build-ipa
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'feige150-*' ]
   workflow_dispatch:
 
 jobs:
@@ -10,6 +10,12 @@ jobs:
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
+
+      - name: 运行核心协议测试
+        run: swift test -c release --disable-sandbox
+
+      - name: 运行飞戈 no-ACK 回归测试
+        run: bash Tools/test_motorcycle.sh
 
       - name: 生成 Xcode 工程
         run: python3 Tools/generate_project.py

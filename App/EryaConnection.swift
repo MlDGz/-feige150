@@ -118,7 +118,16 @@ final class EryaConnection: @unchecked Sendable {
     private func receiveVideo(_ socket: TailingSocket) {
         do {
             while true {
-                let reply = try EryaProtocol.read { try socket.readExactly($0, timeout: 15) }
+                var firstRead = true
+                let reply = try EryaProtocol.read { count in
+                    defer { firstRead = false }
+                    condition.lock()
+                    let waitsForInstrumentReply = requiresFrameACK
+                    condition.unlock()
+                    // 飞戈 field9=3000 不回逐帧 ACK/心跳；等待首包后改为无限等待，直到主动关闭。
+                    let timeout: TimeInterval? = waitsForInstrumentReply ? 15 : nil
+                    return try socket.readExactly(count, timeout: timeout, waitForFirstByte: firstRead)
+                }
                 condition.lock()
                 switch reply {
                 case .parameters(let p):
@@ -134,7 +143,10 @@ final class EryaConnection: @unchecked Sendable {
                         // 若继续等待 JSON ack，占位帧永远发不出去，车机 8 秒后主动断开。
                         permit = true
                         // 飞戈 OK 的 field9=3000 表示码率；实测不回逐帧 ACK，不能等待。
-                        if p.encoding >= 1000 { requiresFrameACK = false }
+                        if p.encoding >= 1000 {
+                            requiresFrameACK = false
+                            log("Erya no-ACK mode：已关闭逐帧门禁与视频接收超时")
+                        }
                         lastReply = ProcessInfo.processInfo.systemUptime
                         if p.encoding != 420 {
                             log("Erya OK field9=\(p.encoding) 按码率处理，继续 JPEG 420")
