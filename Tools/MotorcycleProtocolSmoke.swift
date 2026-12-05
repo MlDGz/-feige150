@@ -176,7 +176,7 @@ final class ThinkerRideBLE {
                 try expect(v.readExactly(16) == EryaProtocol.start(width: 480, height: 640), "Feige start canvas")
                 print("feige peer: send OK")
                 // field9=3000 is the observed Feige bitrate, not an unsupported JPEG encoding.
-                try v.write(Data([0x4f, 0x4b, 0xe0, 1, 0x80, 2, 0xdf, 1, 0x7f, 2, 0xb8, 0x0b]))
+                try v.write(Data([0x4f, 0x4b, 0xe0, 1, 0x80, 2, 0xe0, 1, 0x80, 2, 0x1e, 0xb8, 0x0b]))
                 print("feige peer: wait JPEG")
                 let header = try v.readExactly(12, timeout: 20)
                 try expect(header.prefix(4) == Data([0xaa, 0xbb, 0xcc, 7]), "Feige JPEG stays writable without ACK")
