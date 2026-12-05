@@ -1,4 +1,5 @@
 import Foundation
+import Network
 
 /// Main-queue session for the direct accessory transport.
 final class SameDeviceProbe {
@@ -23,15 +24,18 @@ final class SameDeviceProbe {
     private var carPlayAvailabilitySeen = false
     private var wirelessCarPlayEnabled: Bool?
     private var legacyWiFiSent = false
+    private var skipLegacyWiFi = false
     private var airPlayPublicKeyHex = ""
     var onLog: ((String) -> Void)?
     var onFinished: ((String) -> Void)?
     var onStage: ((String) -> Void)?
 
-    func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, expectsLocalControl: Bool = true) {
+    func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, expectsLocalControl: Bool = true, skipLegacyWiFi: Bool = false) {
         stop(); active = true; self.identity = identity; self.configuration = configuration
         self.expectsLocalControl = expectsLocalControl
+        self.skipLegacyWiFi = skipLegacyWiFi
         let run = generation
+        onLog?(CWL("Wi-Fi 凭据：密码{1}，长度 {2} 字节（不记录内容）", [configuration.password.isEmpty ? CWL("为空") : CWL("非空"), String(describing: configuration.password.utf8.count)]))
         transport.onData = { [weak self] data in self?.receive(data) }
         do {
             airPlayPublicKeyHex = try AirPlayCredentials().signingKey.publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined()
@@ -62,12 +66,39 @@ final class SameDeviceProbe {
         active = false; generation = UUID(); transport.stop(); transport.onData = nil; parser = IAP2Parser()
         identity = nil; configuration = nil; messageBytes = Data(); sequence = 0x10; acknowledgement = 0
         session = 1; lastPayloadSequence = nil; linked = false; authenticated = false; identified = false; requested = false; sessionRequestCount = 0; controlConnected = false
-        carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; airPlayPublicKeyHex = ""
+        carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; skipLegacyWiFi = false; airPlayPublicKeyHex = ""
     }
     func didConnectControl() {
         guard active else { return }
         controlConnected = true
         stage(CWL("CarPlay 控制连接已建立，正在协商会话"))
+    }
+    private func runControlSelfTest(_ configuration: ReceiverConfiguration) {
+        guard expectsLocalControl else { return }
+        guard let port = NWEndpoint.Port(rawValue: configuration.port) else {
+            onLog?(CWL("7000 本机自连测试：端口无效 {1}", [String(describing: configuration.port)]))
+            return
+        }
+        onLog?(CWL("开始 7000 本机自连测试：{1}:{2}", [String(describing: configuration.address), String(describing: configuration.port)]))
+        let connection = NWConnection(host: NWEndpoint.Host(configuration.address), port: port, using: .tcp)
+        let timeout = DispatchWorkItem { [weak connection] in connection?.cancel() }
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 2, execute: timeout)
+        connection.stateUpdateHandler = { [weak self, weak connection] state in
+            switch state {
+            case .ready:
+                timeout.cancel()
+                self?.onLog?(CWL("7000 本机自连测试：成功，监听端口可达"))
+                connection?.cancel()
+            case .failed(let error):
+                timeout.cancel()
+                self?.onLog?(CWL("7000 本机自连测试：失败（{1}）", [String(describing: error.localizedDescription)]))
+            case .cancelled:
+                timeout.cancel()
+            default:
+                break
+            }
+        }
+        connection.start(queue: DispatchQueue(label: "CarWithin.control-self-test"))
     }
     private func requestSession(_ configuration: ReceiverConfiguration) throws {
         let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: configuration.password, channel: configuration.wifiChannel)
@@ -82,6 +113,7 @@ final class SameDeviceProbe {
     private func beginSessionIfReady(_ configuration: ReceiverConfiguration) throws {
         guard !requested, !controlConnected else { return }
         guard carPlayAvailabilitySeen, wirelessCarPlayEnabled == true else { return }
+        runControlSelfTest(configuration)
         try requestSession(configuration)
         requested = true
         if expectsLocalControl {
@@ -191,10 +223,15 @@ final class SameDeviceProbe {
             }
         case 0x5702:
             guard authenticated, identified else { throw ProtocolError.malformed(CWL("认证或识别完成前收到 Wi-Fi 配置请求")) }
-            let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: configuration.password, channel: configuration.wifiChannel)
-            legacyWiFiSent = true
-            try send(AccessoryMessages.wifiConfiguration(wifi: wifi))
-            stage(CWL("已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话"))
+            if skipLegacyWiFi {
+                onLog?(CWL("飞戈专用开关已启用：跳过旧版 Wi-Fi 配置（0x5703）"))
+                stage(CWL("已跳过旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话"))
+            } else {
+                let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: configuration.password, channel: configuration.wifiChannel)
+                legacyWiFiSent = true
+                try send(AccessoryMessages.wifiConfiguration(wifi: wifi))
+                stage(CWL("已发送旧版 Wi-Fi 配置（0x5703），继续等待 0x4300 / 0x4E0D 后启动会话"))
+            }
         default: onLog?(String(format: CWL("未处理的配件消息 0x%04X"), message.id))
         }
     }

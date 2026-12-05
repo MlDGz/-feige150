@@ -189,6 +189,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     /// 自动模式且从未学到尺寸时，启动前先自动探测一次（首连免重启，学到后直接用正确尺寸启动）。
 
     private let autoRestartSwitch = UISwitch()
+    private let skipLegacyWiFiSwitch = UISwitch()
+    private static let skipLegacyWiFiKey = "feigeSkipLegacyWiFi"
     private let performanceControl = ChoiceMenu(items: BrowserPerformance.allCases.map(\.title))
     private let showTouchesSwitch = UISwitch()
     private let carButtonSwitch = UISwitch()
@@ -1230,6 +1232,11 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         log(verboseLogSwitch.isOn ? CWL("详细日志已开启") : CWL("详细日志已关闭"))
     }
 
+    @objc private func skipLegacyWiFiChanged() {
+        UserDefaults.standard.set(skipLegacyWiFiSwitch.isOn, forKey: Self.skipLegacyWiFiKey)
+        log(skipLegacyWiFiSwitch.isOn ? CWL("飞戈：已启用跳过 0x5703") : CWL("飞戈：已恢复发送 0x5703"))
+    }
+
     @objc private func keepAliveChanged() {
         UserDefaults.standard.set(keepAliveSwitch.isOn, forKey: "backgroundKeepAlive")
         if !keepAliveSwitch.isOn { keepAlive.stop() }
@@ -1933,7 +1940,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 guard let self, self.running, self.localStartupID == startupID else { return }
                 var live = config; live.port = port
                 self.controlBrowser.start()
-                self.sameDevice.start(configuration: live, identity: identity)
+                self.sameDevice.start(configuration: live, identity: identity,
+                                      skipLegacyWiFi: self.outputMode == .feige150 && self.skipLegacyWiFiSwitch.isOn)
             }
             prepareExternalOutput(configuration: config)
             receiver.start(configuration: config, identity: identity, preferredViewer: primaryViewer)
@@ -2211,6 +2219,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         codecControl.isEnabled = value
         [sizeModeControl, iconSizeControl, performanceControl].forEach { $0.isEnabled = value }
         [autoRestartSwitch, showTouchesSwitch, carButtonSwitch].forEach { $0.isEnabled = value }
+        skipLegacyWiFiSwitch.isEnabled = value
         driveControl.isEnabled = value
         bluetoothSetupSwitch.isEnabled = value
         transportProbeButton.isEnabled = value
@@ -2474,6 +2483,8 @@ extension ReceiverViewController {
         autoRestartSwitch.isOn = defaults.object(forKey: "autoRestart") as? Bool ?? false
         showTouchesSwitch.isOn = defaults.bool(forKey: "showTouches")
         carButtonSwitch.isOn = defaults.object(forKey: "carButton") as? Bool ?? true
+        skipLegacyWiFiSwitch.isOn = defaults.object(forKey: Self.skipLegacyWiFiKey) as? Bool ?? false
+        skipLegacyWiFiSwitch.addTarget(self, action: #selector(skipLegacyWiFiChanged), for: .valueChanged)
         let displayControls: [UIControl] = [resolutionControl, aspectRatioControl, sizeModeControl, frameRateControl, codecControl, iconSizeControl,
                                             wuyangSizeControl, wuyangSizeField,
                                             performanceControl, autoRestartSwitch, showTouchesSwitch, carButtonSwitch]
@@ -3776,11 +3787,17 @@ extension ReceiverViewController {
         let automatic = SettingsSection(CWL("车机自动启动"), footer: CWL("默认开启。支持春风与本田：App 在前台、未运行时每 3 秒核对一次 PXC 投屏探测应答，确认是车机后自动启动 CarPlay，无需手动点启动。需先加入车机 Wi-Fi；这不是后台唤醒。手动停止后同一地址不再自动启动，可关闭再开启此开关重试。"), [
             .control(CWL("检测到车机自动启动"), icon: ("bolt.car.fill", .systemOrange), instrumentAutoStartSwitch)
         ])
-        var sections = [automatic, SettingsSection(CWL("实验性功能"), footer: CWL("检查这台 iPhone 是否允许 App 发布本机 iAP2 配件端点（本机 CarPlay 的前提）。CarPlay 运行中不能测试。"), [
+        var sections = [automatic]
+        if outputMode == .feige150 {
+            sections.append(SettingsSection(CWL("飞戈无线会话"), footer: CWL("默认关闭。开启后不响应旧版 Wi-Fi 配置请求（0x5703），适用于 iPhone 已加入飞戈热点但旧配置可能干扰 7000 回连的情况。"), [
+                .control(CWL("跳过 0x5703"), icon: ("wifi.slash", .systemOrange), skipLegacyWiFiSwitch)
+            ]))
+        }
+        sections.append(SettingsSection(CWL("实验性功能"), footer: CWL("检查这台 iPhone 是否允许 App 发布本机 iAP2 配件端点（本机 CarPlay 的前提）。CarPlay 运行中不能测试。"), [
             .action(CWL("测试本机传输能力"), icon: ("checkmark.shield.fill", .systemPink), detail: { [unowned self] in self.statusLabel.text }) { [unowned self] in
                 self.testSameDeviceTransport()
             }
-        ])]
+        ]))
         if UIDevice.current.userInterfaceIdiom == .pad {
             sections.append(SettingsSection(CWL("iPad 模式"), footer: CWL("接收其他 iPhone 的 CarPlay，或把这台设备的 CarPlay 投送到另一台 iPad。"), [.view(modeControl)]))
             if modeControl.selectedSegmentIndex == 0 {

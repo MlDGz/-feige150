@@ -299,8 +299,7 @@ final class NativeReceiver {
                     guard let self, let connection else { return }
                     switch update {
                     case .ready:
-                        self.log(CWL("收到控制连接"))
-                        DispatchQueue.main.async { [weak self] in self?.onControlConnected?() }
+                        self.log(CWL("控制 TCP 已接受，等待 RTSP 数据"))
                         self.receive(connection, id: id, state: state, configuration: configuration, identity: identity)
                     case .failed, .cancelled:
                         state.media?.stop(); self.sessions.removeValue(forKey: id); self.connections.removeValue(forKey: id)
@@ -436,6 +435,7 @@ final class NativeReceiver {
         var cipher: ControlCipher?
         var media: CarPlayMediaSession?
         var peerAddress = ""
+        var controlAnnounced = false
         init(credentials: AirPlayCredentials?) {
             if let credentials {
                 setup = PairSetup(identifier: credentials.identifier, signingKey: credentials.signingKey) {
@@ -453,6 +453,11 @@ final class NativeReceiver {
             guard let self, self.connections[id] != nil else { return }
             do {
                 if let data, !data.isEmpty {
+                    if !state.controlAnnounced {
+                        state.controlAnnounced = true
+                        self.log(CWL("收到控制连接"))
+                        DispatchQueue.main.async { [weak self] in self?.onControlConnected?() }
+                    }
                     var input = data
                     while true {
                         let plaintext = try state.cipher?.receive(input) ?? input
