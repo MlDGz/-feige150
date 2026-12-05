@@ -24,7 +24,10 @@ enum WiFiCredentials {
             return SymmetricKey(data: data)
         }
         var key = Data(count: 32)
-        let result = key.withUnsafeMutableBytes { SecRandomCopyBytes(kSecRandomDefault, 32, $0.baseAddress) }
+        let result = key.withUnsafeMutableBytes { bytes -> OSStatus in
+            guard let baseAddress = bytes.baseAddress else { return errSecParam }
+            return SecRandomCopyBytes(kSecRandomDefault, 32, baseAddress)
+        }
         guard result == errSecSuccess else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(result)) }
         try FileManager.default.createDirectory(at: fallbackDirectory, withIntermediateDirectories: true)
         try key.write(to: keyFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
@@ -34,11 +37,11 @@ enum WiFiCredentials {
     private static func saveFallback(_ password: String, for ssid: String) throws {
         let sealed = try AES.GCM.seal(Data(password.utf8), using: fallbackKey())
         var payload = Data([0x43, 0x57, 0x46, 0x01])
-        payload.append(sealed.nonce)
-        payload.append(sealed.ciphertext)
-        payload.append(sealed.tag)
+        payload.append(contentsOf: sealed.nonce)
+        payload.append(contentsOf: sealed.ciphertext)
+        payload.append(contentsOf: sealed.tag)
         try FileManager.default.createDirectory(at: fallbackDirectory, withIntermediateDirectories: true)
-        let file = fallbackFile(for: ssid)
+        var file = fallbackFile(for: ssid)
         try payload.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         var values = URLResourceValues(); values.isExcludedFromBackup = true
         try file.setResourceValues(values)
@@ -53,9 +56,9 @@ enum WiFiCredentials {
             throw NSError(domain: "WiFiCredentials", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "已保存的 Wi-Fi 凭据格式无效"])
         }
-        let nonce = AES.GCM.Nonce(data: Data(payload[4..<16]))
+        let nonce = try AES.GCM.Nonce(data: Data(payload[4..<16]))
         let ciphertext = Data(payload[16..<(payload.count - 16)])
-        let tag = Data(suffix(16))
+        let tag = Data(payload.suffix(16))
         let box = try AES.GCM.SealedBox(nonce: nonce, ciphertext: ciphertext, tag: tag)
         let data = try AES.GCM.open(box, using: fallbackKey())
         guard let password = String(data: data, encoding: .utf8) else {
