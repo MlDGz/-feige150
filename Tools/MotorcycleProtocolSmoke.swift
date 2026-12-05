@@ -21,6 +21,7 @@ final class ThinkerRideBLE {
 }
 @main struct MotorcycleProtocolTests {
     static func main() throws {
+        setbuf(stdout, nil)
         try expect(MotorcycleProfile.allCases.count == 16, "profile list")
         try expect(MotorcycleProfile.feige150.transport == .erya, "Feige uses Erya transport")
         try expect(MotorcycleProfile.kove625X.transport == .yunmo && MotorcycleProfile.kove450Rally.transport == .thinkerRide, "KOVE transports isolated")
