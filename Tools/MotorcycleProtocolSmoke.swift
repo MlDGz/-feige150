@@ -115,23 +115,31 @@ final class ThinkerRideBLE {
                 try expect(v.readExactly(16) == EryaProtocol.start(), "Erya start on video TCP")
                 // Split OK across writes to exercise exact TCP reads.
                 try v.write(Data([0x4f])); try v.write(Data([0x4b,0xe0,1,0x80,2,0x80,2,0xe0,1,10,0xa4,1]))
+                let first = try v.readExactly(20)
+                try expect(first.prefix(12) == wire.prefix(12) && first.suffix(4) == wire.suffix(4), "OK parameters permit first Erya frame")
                 try expect(mayAck.wait(timeout: .now() + 3) == .success, "Erya ack gate")
                 try v.write(Data([0xaa,0xbb,0xcc,15,0,0,0,0,9,0,0,0]) + Data("{\"ack\":1}".utf8))
-                let jpeg = try v.readExactly(20)
-                try expect(jpeg.prefix(12) == wire.prefix(12) && jpeg.suffix(4) == wire.suffix(4), "Erya frame on TCP")
+                let second = try v.readExactly(20)
+                try expect(second.prefix(12) == wire.prefix(12) && second.suffix(4) == wire.suffix(4), "Erya ACK releases next frame")
                 try expect(v.readExactly(12) == EryaProtocol.packet(5), "Erya stop packet")
             } catch { peerError.set(error) }
         }
         let size = try connection.start(local: "127.0.0.1", target: "127.0.0.1", videoPort: retryVideoPort, controlPort: control.localPort)
         try expect(size.0 == 640 && size.1 == 480, "Erya OK dimensions")
-        let writable = DispatchSemaphore(value: 0), sendError = Box<Error?>(nil)
+        let firstWritable = DispatchSemaphore(value: 0), sendError = Box<Error?>(nil)
         DispatchQueue.global().async {
-            defer { writable.signal() }
+            defer { firstWritable.signal() }
             do { try connection.waitWritable(); try connection.send(Data([255,216,255,217])) } catch { sendError.set(error) }
         }
-        try expect(writable.wait(timeout: .now() + 0.1) == .timedOut, "Erya waits for first ACK")
+        try expect(firstWritable.wait(timeout: .now() + 3) == .success && sendError.get() == nil, "OK parameters release first frame")
+        let secondWritable = DispatchSemaphore(value: 0)
+        DispatchQueue.global().async {
+            defer { secondWritable.signal() }
+            do { try connection.waitWritable(); try connection.send(Data([255,216,255,217])) } catch { sendError.set(error) }
+        }
+        try expect(secondWritable.wait(timeout: .now() + 0.1) == .timedOut, "Erya consumes one permit")
         mayAck.signal()
-        try expect(writable.wait(timeout: .now() + 3) == .success && sendError.get() == nil, "Erya ACK releases frame")
+        try expect(secondWritable.wait(timeout: .now() + 3) == .success && sendError.get() == nil, "Erya ACK releases frame")
         let cancelled = DispatchSemaphore(value: 0)
         DispatchQueue.global().async { defer { cancelled.signal() }; do { try connection.waitWritable(); sendError.set(Failure.failed("extra permit")) } catch {} }
         try expect(cancelled.wait(timeout: .now() + 0.1) == .timedOut, "Erya consumes one permit")
