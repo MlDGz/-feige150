@@ -159,7 +159,7 @@ final class ThinkerRideBLE {
     static func feigeEryaFlow() throws {
         let control = try TailingSocket.listening(localIP: "127.0.0.1", port: 0)
         let video = try TailingSocket.listening(localIP: "127.0.0.1", port: 0)
-        let connection = EryaConnection(log: { _ in })
+        let connection = EryaConnection(log: { print("feige erya: \($0)") })
         defer { connection.close(); control.close(); video.close() }
         let done = DispatchSemaphore(value: 0)
         let peerError = Box<Error?>(nil)
@@ -167,13 +167,17 @@ final class ThinkerRideBLE {
         DispatchQueue.global().async {
             defer { done.signal() }
             do {
+                print("feige peer: accept control")
                 let c = try control.accept(remoteIP: "127.0.0.1")
                 defer { c.close() }
+                print("feige peer: accept video")
                 let v = try video.accept(remoteIP: "127.0.0.1")
                 defer { v.close() }
                 try expect(v.readExactly(16) == EryaProtocol.start(width: 480, height: 640), "Feige start canvas")
+                print("feige peer: send OK")
                 // field9=3000 is the observed Feige bitrate, not an unsupported JPEG encoding.
                 try v.write(Data([0x4f, 0x4b, 0xe0, 1, 0x80, 2, 0xdf, 1, 0x7f, 2, 0xb8, 0x0b]))
+                print("feige peer: wait JPEG")
                 let header = try v.readExactly(12, timeout: 20)
                 try expect(header.prefix(4) == Data([0xaa, 0xbb, 0xcc, 7]), "Feige JPEG stays writable without ACK")
                 let length = Int(header[8]) | Int(header[9]) << 8 | Int(header[10]) << 16 | Int(header[11]) << 24
@@ -181,8 +185,10 @@ final class ThinkerRideBLE {
                 try expect(v.readExactly(12) == EryaProtocol.packet(5), "Feige stop packet")
             } catch { peerError.set(error) }
         }
+        print("feige: start connection")
         let size = try connection.start(local: "127.0.0.1", target: "127.0.0.1",
                                         videoPort: video.localPort, controlPort: control.localPort)
+        print("feige: start returned \(size)")
         try expect(size == (480, 640), "Feige OK dimensions")
         try connection.waitWritable()
         print("feige: negotiated, idle 16.2s")
