@@ -2,22 +2,85 @@ import Foundation
 import CryptoKit
 import Security
 
-/// Persist passwords in Keychain when available; an entitlement fallback stays in process memory.
+/// Persist Wi-Fi credentials on-device. Keychain is preferred; sideloaded builds without
+/// Keychain access use an encrypted, file-protected fallback instead of plaintext defaults.
 enum WiFiCredentials {
-    // Some sideloading signatures cannot access Keychain. Keep only the current process's
-    // Wi-Fi password in memory in that case; never write a plaintext fallback to defaults.
     private static let temporaryLock = NSLock()
     private static var temporaryPasswords: [String: String] = [:]
+
+    private static var fallbackDirectory: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("WiFiCredentials", isDirectory: true)
+    }
+
+    private static func fallbackFile(for ssid: String) -> URL {
+        let name = SHA256.hash(data: Data(ssid.utf8)).map { String(format: "%02x", $0) }.joined()
+        return fallbackDirectory.appendingPathComponent(name + ".wifi")
+    }
+
+    private static func fallbackKey() throws -> SymmetricKey {
+        let keyFile = fallbackDirectory.appendingPathComponent("fallback.key")
+        if let data = try? Data(contentsOf: keyFile), data.count == 32 {
+            return SymmetricKey(data: data)
+        }
+        var key = Data(count: 32)
+        let result = key.withUnsafeMutableBytes { SecRandomCopyBytes(kSecRandomDefault, 32, $0.baseAddress) }
+        guard result == errSecSuccess else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(result)) }
+        try FileManager.default.createDirectory(at: fallbackDirectory, withIntermediateDirectories: true)
+        try key.write(to: keyFile, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        return SymmetricKey(data: key)
+    }
+
+    private static func saveFallback(_ password: String, for ssid: String) throws {
+        let sealed = try AES.GCM.seal(Data(password.utf8), using: fallbackKey())
+        var payload = Data([0x43, 0x57, 0x46, 0x01])
+        payload.append(sealed.nonce)
+        payload.append(sealed.ciphertext)
+        payload.append(sealed.tag)
+        try FileManager.default.createDirectory(at: fallbackDirectory, withIntermediateDirectories: true)
+        let file = fallbackFile(for: ssid)
+        try payload.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        var values = URLResourceValues(); values.isExcludedFromBackup = true
+        try file.setResourceValues(values)
+    }
+
+    private static func readFallback(for ssid: String) throws -> String? {
+        let payload: Data
+        do { payload = try Data(contentsOf: fallbackFile(for: ssid)) }
+        catch CocoaError.fileReadNoSuchFile { return nil }
+        guard payload.count > 4 + 12 + 16,
+              payload.prefix(4) == Data([0x43, 0x57, 0x46, 0x01]) else {
+            throw NSError(domain: "WiFiCredentials", code: 1,
+                          userInfo: [NSLocalizedDescriptionKey: "已保存的 Wi-Fi 凭据格式无效"])
+        }
+        let nonce = AES.GCM.Nonce(data: Data(payload[4..<16]))
+        let ciphertext = Data(payload[16..<(payload.count - 16)])
+        let tag = Data(suffix(16))
+        let box = try AES.GCM.SealedBox(nonce: nonce, ciphertext: ciphertext, tag: tag)
+        let data = try AES.GCM.open(box, using: fallbackKey())
+        guard let password = String(data: data, encoding: .utf8) else {
+            throw NSError(domain: "WiFiCredentials", code: 2,
+                          userInfo: [NSLocalizedDescriptionKey: "已保存的 Wi-Fi 密码无法读取"])
+        }
+        return password
+    }
+
+    private static func removeFallback(for ssid: String) throws {
+        let file = fallbackFile(for: ssid)
+        if FileManager.default.fileExists(atPath: file.path) {
+            try FileManager.default.removeItem(at: file)
+        }
+    }
 
     static func isTemporary(for ssid: String) -> Bool {
         temporaryLock.lock(); defer { temporaryLock.unlock() }
         return temporaryPasswords[ssid] != nil
     }
 
-    static let temporaryNotice = CWL("当前签名无法访问钥匙串（-34018）。密码仅在本次 App 运行期间保留，App 重新启动后需重新输入。若要长期保存，请使用具有钥匙串访问权限的有效签名重新安装。")
+    static let temporaryNotice = CWL("当前签名无法访问钥匙串，且本机加密保存失败。密码仅在本次 App 运行期间保留，App 重新启动后需重新输入。")
 
     static func savedMessage(for ssid: String) -> String {
-        isTemporary(for: ssid) ? temporaryNotice : CWL("Wi-Fi 密码已保存到 Keychain")
+        isTemporary(for: ssid) ? temporaryNotice : CWL("Wi-Fi 名称和密码已保存到本机")
     }
 
     private static func query(_ ssid: String) -> [String: Any] {
@@ -34,12 +97,14 @@ enum WiFiCredentials {
         var lookup = query(ssid); lookup[kSecReturnData as String] = true
         var result: CFTypeRef?
         let status = SecItemCopyMatching(lookup as CFDictionary, &result)
-        if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess, let data = result as? Data,
-              let password = String(data: data, encoding: .utf8) else {
-            throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
+        if status == errSecSuccess, let data = result as? Data,
+           let password = String(data: data, encoding: .utf8) {
+            return password
         }
-        return password
+        if status == errSecItemNotFound || status == errSecMissingEntitlement {
+            return try readFallback(for: ssid)
+        }
+        throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
     }
     static func save(_ password: String, for ssid: String) throws {
         let attributes: [String: Any] = [kSecValueData as String: Data(password.utf8),
@@ -48,20 +113,26 @@ enum WiFiCredentials {
         if status == errSecItemNotFound {
             status = SecItemAdd(query(ssid).merging(attributes) { _, value in value } as CFDictionary, nil)
         }
-        guard status == errSecSuccess || status == errSecMissingEntitlement else {
+        if status == errSecSuccess || status == errSecItemNotFound {
+            try? removeFallback(for: ssid)
+        } else if status == errSecMissingEntitlement {
+            do { try saveFallback(password, for: ssid) }
+            catch {
+                temporaryLock.lock(); temporaryPasswords[ssid] = password; temporaryLock.unlock()
+                return
+            }
+        } else {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
         }
-        temporaryLock.lock(); defer { temporaryLock.unlock() }
-        if status == errSecMissingEntitlement { temporaryPasswords[ssid] = password }
-        else { temporaryPasswords.removeValue(forKey: ssid) }
+        temporaryLock.lock(); temporaryPasswords.removeValue(forKey: ssid); temporaryLock.unlock()
     }
     static func forget(_ ssid: String) throws {
         let status = SecItemDelete(query(ssid) as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else {
+        if status != errSecSuccess && status != errSecItemNotFound && status != errSecMissingEntitlement {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
         }
-        temporaryLock.lock(); defer { temporaryLock.unlock() }
-        temporaryPasswords.removeValue(forKey: ssid)
+        try removeFallback(for: ssid)
+        temporaryLock.lock(); temporaryPasswords.removeValue(forKey: ssid); temporaryLock.unlock()
     }
 }
 

@@ -2412,7 +2412,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         if lines.count > cap { lines.removeFirst(lines.count - cap) }
         if logView.window != nil {
             logView.text = lines.joined(separator: "\n")
-            if !logView.text.isEmpty { logView.scrollRangeToVisible(NSRange(location: logView.text.utf16.count - 1, length: 1)) }
         }
         LocalDiagnosticLog.append("\(timestamp)  \(message)")
         NSLog("[CarWithin] %@", message)
@@ -3769,7 +3768,6 @@ extension ReceiverViewController {
         logView.constraints.filter { $0.firstAttribute == .height }.forEach { $0.constant = 380 }
         controller.onAppear = { [unowned self] in
             self.logView.text = self.lines.joined(separator: "\n")
-            if !self.logView.text.isEmpty { self.logView.scrollRangeToVisible(NSRange(location: self.logView.text.utf16.count - 1, length: 1)) }
         }
         return controller
     }
