@@ -28,7 +28,7 @@ struct AppRelease: Decodable, Identifiable, Sendable {
     let assets: [Asset]
     var update: IOSUpdateMetadata?
 
-    static let repository = URL(string: "https://github.com/dabaodejian/CarWithin-feige150")!
+    static let repository = URL(string: "https://github.com/MlDGz/xmz28")!
     var version: String { tag_name.hasPrefix("v") ? String(tag_name.dropFirst()) : tag_name }
     var pageURL: URL { Self.repository.appendingPathComponent("releases/tag").appendingPathComponent(tag_name) }
     var isStable: Bool { !draft && !prerelease && ReleaseVersion(version) != nil }

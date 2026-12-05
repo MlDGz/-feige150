@@ -1,190 +1,41 @@
-# CarWithin · 南方飞戈 150（Erya）
+# 南方飞戈 CarPlay
 
-> 本仓库 fork 自 [gcjer/CarWithin-wuyang](https://github.com/gcjer/CarWithin-wuyang)，其上游是 [xmz28/CarWithin](https://github.com/xmz28/CarWithin)。
-> 目标：把 iPhone 上的 CarPlay 投到**南方飞戈 150** 的安卓车机，走 Erya（与凯越 / 官方「南方智行」同源）通道，按仪表协商自动选择 H.264 或 JPEG。
->
-> - 包名：`com.dabaodejian.CarWithinFeige150`
-> - 当前版本：**1.2.19（构建 62）**
-> - 车机：`192.168.1.1`；画面 `11111`、控制 `11113`、辅助 `11114`
+> 专属 **南方飞戈 150 Pro** 的 CarPlay 投屏 App。当前版本 **1.2.20（构建 63）**，内置已验收的 1.2.19 无线 CarPlay 回连修复。
 
-[English](README.en.md) · **简体中文**
+- 包名：`com.dabaodejian.CarWithinFeige150`
+- 输出：飞戈 150 Pro 仪表、局域网浏览器
+- 协议：Erya · H.264 · 480×640 · 30 FPS
+- 车机：`192.168.1.1`；画面 `11111`、控制 `11113`、辅助 `11114`
+- 仓库：<https://github.com/MlDGz/xmz28>
 
-[![Platform: iOS 16.0+](https://img.shields.io/badge/iOS-16.0%2B-blue)](#下载与安装) [![Release](https://img.shields.io/github/v/release/dabaodejian/CarWithin-feige150?label=release)](https://github.com/dabaodejian/CarWithin-feige150/releases/latest)
+## 使用
 
-CarWithin 在同一台 iPhone 上启动、显示和投送本机 CarPlay。装上后可以在摩托车的仪表屏上看到并操作 iPhone 的导航、音乐等 CarPlay 应用。
+1. 仪表上打开「手机互联 / 投屏」页面，保持等待状态。
+2. iPhone 加入车机 Wi-Fi（本机网段通常为 `192.168.1.x`）。
+3. 打开「南方飞戈 CarPlay」，当前输出选择「南方飞戈 150 Pro」或「浏览器」。
+4. 点「启动南方飞戈 CarPlay」。
 
-## 南方飞戈 150（本分支）
+浏览器模式用于在局域网内先验证 iPhone 本机 CarPlay、视频编码和触控链路；飞戈仪表模式走 Erya TCP 通道。
 
-| 项目 | 值 |
-|---|---|
-| 车机 | `192.168.1.1`（安卓，AP 模式） |
-| 协议 | Erya（官方「南方智行」内置 `com.eryanet.ite` SDK） |
-| 画面 | TCP `11111`，按 OK 参数选择 H.264 / JPEG；飞戈返回 `bitRate=3000`，使用 H.264 |
-| 控制 | TCP `11113`，`EY` 开头的 JSON 帧 |
-| 辅助 | TCP `11114`（官方 ClientSocket 与 11111 同时使用；本分支只做端口自检，不参与投屏） |
+## 1.2.20 裁剪范围
 
-App 里「当前输出」默认选中**南方飞戈 150**，IP 默认 `192.168.1.1`。端口不确定时：
+- 只保留飞戈 150 Pro 仪表输出和浏览器输出。
+- 移除赞赏、收款二维码、赞赏名单、反馈问卷、抖音和作者关注入口。
+- 移除电池 / BMS 设置入口与 App 内 BMS 控制器。
+- 画中画开启时机默认关闭。
+- 保留 1.2.19 的 AirPlay 公钥、H.264 大帧校验和、Erya 会话和车机 H.264 输出修复。
 
-1. 电脑连车机 Wi-Fi，运行 `python Tools/feige_probe.py scan`，再运行 `python Tools/feige_probe.py mirror`；
-2. 或在 App「设置 → 输出设置 → 南方飞戈 150 → 端口自检」看三个端口通不通。
+## 构建与校验
 
-协议细节、排查表和构建方法见 [docs/飞戈150适配.md](docs/飞戈150适配.md)。
+GitHub Actions 使用 macOS 15 Intel 构建未签名 arm64 IPA：
 
-> Erya 实现来自社区对官方 App 的协议还原，飞戈 150 尚未实车验证；车机固件升级可能改变握手字段。
+1. `swift test -c release --disable-sandbox`
+2. `bash Tools/test_motorcycle.sh`
+3. `python3 Tools/generate_project.py`
+4. `xcodebuild -project TDSCarKit.xcodeproj -scheme TDSCarKit -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO`
 
-## 上游本田分支说明（保留）
+构建产物由工作流上传；IPA 未签名，安装时需使用 Sideloadly、AltStore 等自签工具并完成开发者信任。
 
-本分支同时保留 gcjer 分支的本田 PXC / EasyConn 适配代码（默认菜单里不显示）。
+## 许可
 
-## 实测车型
-
-新大洲本田和五羊本田**支持投屏的车型**均可使用。以下车型已实车验证：
-
-| 品牌 | 车型 | 触屏 |
-|---|---|---|
-| 五羊本田 | **NWF / NWT / NWG** | — |
-| 五羊本田 | **NWZ** | ✅ 支持触屏操作 |
-| 新大洲本田 | **小拉 / 大拉** | — |
-| 新大洲本田 | **NS150ES / NS150XC** | — |
-| 新大洲本田 | **SDH-C6FD90 / SDH-CNFDN** | — |
-
-尺寸由仪表自行上报，换车型无需手动配置；其他走 PXC / EasyConn 协议的本田仪表一般也能直接用。
-
-## 本分支做了什么
-
-| 能力 | 说明 |
-|---|---|
-| **仪表投屏** | 走 PXC / EasyConn（TCP 10920 / 10921 / 10922 + 探测 10930） |
-| **尺寸自适应** | 回包跟随仪表上报，渲染用学到的尺寸，换车即插即用 |
-| **触屏支持** | 带触摸的仪表（如 NWZ150）可直接点按、滑动操作 CarPlay |
-| **日夜模式** | 仪表上报夜间状态时，CarPlay 自动切深色外观 |
-| **网络自适应** | 仪表 IP 留空时按本机网段推断网关，兼容 `192.168.0.1` / `192.168.49.1` 等 |
-| **默认本田** | 全新安装后输出已选中「本田」，不用手动挑 |
-
-### 仪表投屏
-
-仪表走的是本田的 PXC（EasyConn）协议，和春风、极核同源：
-
-- App 起 TCP 服务并主动探测 `仪表IP:10930`
-- 仪表回连 `10922`(控制) / `10921`(媒体) / `10920`(视频)
-- 媒体协商时仪表会上报分辨率（例如 NWF125 报 `480×638`、NWZ150 报 `816×480`）
-- App 按仪表要求逐帧推送 H.264
-
-**尺寸学习**：连过一次后，App 会记住这台仪表的尺寸（按 HUID 区分），下次启动直接用，不再缩放。
-
-### 触屏支持
-
-带触摸的仪表会在媒体通道下发命令 `32`，格式是：
-
-```
-u16 action（1=按下，2/3=移动） + u16 x + u16 y + u16 保留 + u32 时间戳 + 6B 填充
-```
-
-App 把它换算成归一化坐标后喂给 CarPlay 的 HID 通道，和浏览器、CarLife 的触控走同一套逻辑。50ms 无新事件即视为抬手，100ms 内的重复按下只算一次（避免输入时 `a` 变 `aa`）。
-
-### 日夜模式
-
-控制通道命令 `0x10200` 带一段 JSON：
-
-```json
-{"night": true}
-```
-
-App 收到后切换 CarPlay 的深色外观。
-
-### 稳定性修复
-
-- 放开媒体协商的 `fps=0` 校验（仪表上报 0 表示由手机决定帧率）
-- H.264 首帧补 8 字节 `0x00` 前缀（缺了会被仪表在 3 帧内掐断）
-- 控制通道未知命令统一回 `+1`（缺应答会在 10–11 秒后断开）
-- 编码器故障（`-12903`）时重发上一帧保活，切后台不黑屏
-- 缩放缓冲改用 `CVPixelBufferPool` + 每帧 `autoreleasepool`（修复 5 分钟内闪退）
-- 重连前重新解析本机 IP（熄火 / 换 Wi-Fi 后不再无限报 `49`）
-
-## 下载与安装
-
-- 从 [Releases](https://github.com/gcjer/CarWithin-wuyang/releases/latest) 下载 `CarWithin-honda-adaptive-1.0.8.ipa`
-- 用 Sideloadly / AltStore 等工具自签安装（**包内已内置 MFi 配件身份**，不需要自己注入）
-- 需要 iOS / iPadOS **16.0 – 18.x**，arm64。**iOS 26 目前不支持**（CarPlay 接收链路在 iOS 26 上失效）
-- 按设备提示完成开发者信任或开启开发者模式
-
-## 使用（本田车机）
-
-1. 仪表上打开「手机互联 / 投屏」页面，保持在等待状态
-2. iPhone 加入仪表的 Wi-Fi（常见 `192.168.0.x` 或 `192.168.49.x`）
-3. 打开 CarWithin，输出选「本田 → 五羊新大洲本田」
-4. 点「启动本机 CarPlay」
-5. 看到画面后即可在仪表上触摸操作
-
-**顺序很重要**：先启动投屏，再播放蓝牙音乐。A2DP 音频路由会让 CarPlay 会话建立失败。
-
-### 尺寸对不上怎么办
-
-首次连接某台车会先学一次尺寸。如果画面比例不对或掉帧：
-
-```
-画面 → 车机尺寸 → 或自定义：填仪表上报的分辨率（如 816x480）
-```
-
-或换车后点「画面 → 探测 → 清除学习记录」，重新连一次。
-
-## 已知问题
-
-- **iOS 26 不支持**：CarPlay 接收用的私有链路在 iOS 26 上失效，请使用 iOS 16–18
-- **部分车机不发逐帧请求**（如 SDH-C6FD90）：它等主机主动推帧，当前实现只处理「车机请求」模式，回 113 后 10 秒超时断开
-- **换车后第一次可能用旧尺寸**：学习值是全局的最近一条，换车请先「清除学习记录」
-- **蓝牙音乐与投屏冲突**：连着蓝牙耳机或车机 A2DP 放歌时 CarPlay 可能起不来，先投屏再放歌
-- **仪表 IP 不是 `.1` 时需要手填**：自动推断只覆盖网段的 `.1`
-- **部分仪表按键不上报**：目前实测 NWF125 的 ▲▼SET 不通过 PXC 上报，暂无按钮控制
-
-## 其他输出方式
-
-除了仪表，CarWithin 原项目支持这些接收方式，本分支同样保留：
-
-- **浏览器**：局域网内用手机 / 平板 / 电脑打开网页看画面，支持触控回传
-- **CarLife**：无线 CarLife 车机
-- **AirPlay**：实验性
-- **九号 / 台铃 / 极核 / 春风**等其他仪表（沿用上游适配）
-
-具体用法见上游文档。
-
-## 常见问题
-
-**点击启动后 CarPlay 一直起不来（日志里 0x4301 反复重试，没有 SETUP）**
-
-大概率是 iPhone 里还留着这台虚拟配件的旧配对记录。处理：
-
-```
-设置 → 通用 → CarPlay → 我的车
-把里面和本 App 相关的条目左滑删除
-回到 App 重新点启动
-```
-
-删掉一次之后就会自动连接，后续不用再操作。
-
-**装完打不开 / 闪退**
-签名或信任没完成。重新侧载，或在「设置 → 通用 → VPN 与设备管理」里信任开发者证书。
-
-**仪表一直显示连接中**
-确认仪表停在投屏等待页面；确认 iPhone 真的连的是仪表 Wi-Fi（不是家里的）；确认仪表 IP 正确。
-
-**画面卡顿掉帧**
-先看渲染尺寸和仪表上报是否一致（画面 → 车机尺寸）。不一致时每帧都要缩放，帧率会掉到个位数。
-
-**触摸延迟**
-WiFi 投屏本身有 100–200ms 延迟，属于协议链路固有。有线 CarPlay 是 20–50ms。
-
-## 工作原理与许可
-
-本分支沿用上游的实现思路：在 iPhone 上同时扮演 CarPlay 接收端和仪表配件两端，把 CarPlay 的画面重新编码后通过 PXC 协议推给仪表。
-
-- 上游项目：[xmz28/CarWithin](https://github.com/xmz28/CarWithin)（AGPL-3.0）
-- 许可证：[AGPL-3.0](LICENSE)
-- 本项目使用 iOS 私有接口，系统升级后可能需要重新适配
-
-## 作者
-
-- GitHub：[gcjer](https://github.com/gcjer)
-- 抖音：贝贝南瓜狗
-
-问题反馈请开 [Issue](https://github.com/gcjer/CarWithin-wuyang/issues)，附上诊断日志（App 内「设置 → 诊断」可导出）。
+本项目基于上游 CarWithin 的 AGPL-3.0 实现思路二次定制；协议、许可声明和第三方声明保留在 `LICENSE`、`THIRD_PARTY_NOTICES.txt`、`LICENSES` 及各 `App/*-LICENSE.txt` 中。

@@ -24,7 +24,7 @@ enum MotorcycleProfile: String, CaseIterable {
             .zontes368G: "升仕 368G", .zontes703RR: "升仕 703RR", .qjSRT550: "钱江 SRT550",
             .kove625X: "凯越 625X", .moriniXCape1200: "摩托莫里尼 X-Cape 1200",
             .kove450Rally: "凯越 450 Rally", .kove800X: "凯越 800X", .shouqu: "首驱 480×208", .koveInstrument: "凯越仪表",
-            .feige150: "南方飞戈 150"
+            .feige150: "南方飞戈 150 Pro"
         ]
         return CWL(names[self]!)
     }
@@ -58,7 +58,7 @@ enum MotorcycleProfile: String, CaseIterable {
     var instructions: String {
         var text: String
         if self == .feige150 {
-            text = CWL("南方飞戈 150 走 Erya 投屏，和官方「南方智行」是同一套 SDK。先在仪表上打开「手机互联 / 投屏」并停在等待页，iPhone 加入车机 Wi-Fi（本机为 192.168.1.x），再点「启动本机 CarPlay」。")
+            text = CWL("南方飞戈 150 Pro 走 Erya 投屏，和官方「南方智行」是同一套 SDK。先在仪表上打开「手机互联 / 投屏」并停在等待页，iPhone 加入车机 Wi-Fi（本机为 192.168.1.x），再点「启动南方飞戈 CarPlay」。")
         } else if self == .shouqu {
             text = CWL("首驱 480×208 已收到实车投屏成功反馈。先让 iPhone 加入仪表 Wi-Fi，启动仪表互联页面，再在这里启动 CarPlay。声音沿用 iPhone 或蓝牙。")
         } else {

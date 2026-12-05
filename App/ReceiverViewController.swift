@@ -12,7 +12,6 @@ import Security
 
 final class ReceiverViewController: UIViewController, CLLocationManagerDelegate {
     private let receiver = NativeReceiver()
-    private let antBMS = ANTBMSController()
     private let bluetooth = BLEBootstrap()
     private let sameDevice = SameDeviceProbe()
     private let transportProbe = DirectAccessoryTransport()
@@ -427,7 +426,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             case .cfmoto5: return CWL("春风 5 寸")
             case .cfmoto62: return CWL("春风 6.2 寸")
             case .honda: return CWL("本田(全适配)")
-            case .feige150: return CWL("南方飞戈 150")
+            case .feige150: return CWL("南方飞戈 150 Pro")
             default: return motorcycleProfile?.menuTitle ?? ""
             }
         }
@@ -537,13 +536,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var updateTimer: Timer?
     private weak var updateSheet: UIViewController?
     private var updateSheetAutomatic = false
-    private static let projectURL = URL(string: "https://github.com/dabaodejian/CarWithin-feige150")!
+    private static let projectURL = URL(string: "https://github.com/MlDGz/xmz28")!
     private static let releasesURL = projectURL.appendingPathComponent("releases")
-    private static let authorURL = URL(string: "https://www.douyin.com/search/%E8%B4%9D%E8%B4%9D%E5%8D%97%E7%93%9C%E7%8B%97")!
-
-    @objc private func openAuthorGitHub() {
-        UIApplication.shared.open(Self.projectURL)
-    }
     private var lines: [String] = []
     private var launchedTransportTest = false
 
@@ -571,9 +565,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 "vehicle": vehiclePage, "sound": soundPage, "output": headUnitPage,
                 "tailing": { [unowned self] in self.headUnitOutput.selectedSegmentIndex = HeadUnitOutput.visibleModes.firstIndex(of: .feige150) ?? 0; self.refreshVideoOutputSummary(); return self.headUnitPage() },
                 "web": headUnitPage, "log": logPage, "lab": diagnosticsPage, "about": aboutPage,
-                "usage": usagePage, "updates": aboutPage, "https": httpsSettingsPage,
-                "thanks": { DonateViewController() }, "support": { DonateViewController() }, "support-auto": { DonateViewController() },
-                "support-info": { SupportInformationViewController() }]
+                "usage": usagePage, "updates": aboutPage, "https": httpsSettingsPage]
             if arguments.indices.contains(index + 1), let make = pages[arguments[index + 1]] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
                     self?.settingsNavigation?.pushViewController(make(), animated: false)
@@ -665,7 +657,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         applyAppearance()
         refreshVideoOutputSummary()
 
-        startButton.configuration = .filled(); startButton.setTitle(CWL("启动本田 CarPlay"), for: .normal)
+        startButton.configuration = .filled(); startButton.setTitle(CWL("启动南方飞戈 CarPlay"), for: .normal)
         startButton.addTarget(self, action: #selector(toggleReceiver), for: .touchUpInside)
         startButton.configuration?.cornerStyle = .large
         startButton.configuration?.image = UIImage(systemName: "play.fill")
@@ -673,16 +665,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         startButton.configuration?.contentInsets = NSDirectionalEdgeInsets(top: 18, leading: 24, bottom: 18, trailing: 24)
         heroStack.addArrangedSubview(startButton)
 
-        // 首页作者信息（二次开发署名，保留原项目在「关于」页）
         let creditLabel = UILabel()
-        creditLabel.text = "基于 CarWithin 二次开发 · gcjer ｜ 抖音：贝贝南瓜狗"
+        creditLabel.text = CWL("南方飞戈 150 Pro 专属 CarPlay")
         creditLabel.font = .preferredFont(forTextStyle: .caption2)
         creditLabel.textColor = .tertiaryLabel
         creditLabel.textAlignment = .center
         creditLabel.numberOfLines = 0
         creditLabel.adjustsFontForContentSizeCategory = true
-        creditLabel.isUserInteractionEnabled = true
-        creditLabel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(openAuthorGitHub)))
         heroStack.addArrangedSubview(creditLabel)
 
         let browserIcon = UIImageView(image: UIImage(systemName: "globe"))
@@ -902,11 +891,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 self.log(CWL("视频显示失败：{1}", [String(describing: error.localizedDescription)]))
             }
         }
-        antBMS.onLog = { [weak self] in self?.log($0) }
-        antBMS.onImage = { [weak self] image, configuration in
-            self?.receiver.setBMSOverlay(image, configuration: configuration)
-        }
-        antBMS.attach(to: videoSurface)
         videoSurface.onLog = { [weak self] in self?.log($0) }
         videoSurface.onKeyframeNeeded = { [weak self] reason in
             guard let self else { return }
@@ -1215,13 +1199,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         (settingsNavigation?.topViewController as? SettingsPageController)?.reload()
     }
     private func updateVideoAspect() {
-        antBMS.recordingVehicleName = headUnitOutput.selectedTitle
-        if let profile = outputMode.zeehoProfile {
-            let size = profile == .zeehoSEPlus ? selectedZeehoCanvas.size : profile.preferredSize
-            antBMS.aspectRatio = CGFloat(size.width) / CGFloat(size.height)
-        } else {
-            antBMS.aspectRatio = outputMode == .ninebotSeven ? 1024 / 600 : outputMode == .ninebot43 ? 480 / 272 : 848 / 480
-        }
         guard videoHeight != nil else { return }
         let plan = running ? (liveDisplay ?? planDisplay(for: targetScreen)) : planDisplay(for: targetScreen)
         let width = plan.width, height = plan.height
@@ -1907,8 +1884,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             guard saveSettings(config) else { return }
             if keepAliveSwitch.isOn { keepAlive.start() }
             view.endEditing(true); running = true; modeControl.isEnabled = false; setEditing(false)
-            antBMS.recordingVehicleName = headUnitOutput.selectedTitle
-            antBMS.setReceiving(true)
             receiverPicker.isEnabled = false; receiverBrowser.stop()
             UIApplication.shared.isIdleTimerDisabled = true
             startButton.setTitle(CWL("停止 iPad 连接"), for: .normal)
@@ -1942,8 +1917,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             if keepAliveSwitch.isOn { keepAlive.start() }
             view.endEditing(true)
             running = true; modeControl.isEnabled = false; setEditing(false)
-            antBMS.recordingVehicleName = headUnitOutput.selectedTitle
-            antBMS.setReceiving(true)
             startButton.setTitle(CWL("停止 CarPlay"), for: .normal)
             startButton.configuration?.image = UIImage(systemName: "stop.fill")
             statusLabel.text = CWL("正在启动本田 CarPlay…")
@@ -1983,8 +1956,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         if keepAliveSwitch.isOn { keepAlive.start() }
         view.endEditing(true)
         running = true; modeControl.isEnabled = false; setEditing(false)
-        antBMS.recordingVehicleName = headUnitOutput.selectedTitle
-        antBMS.setReceiving(true)
         startButton.setTitle(CWL("停止接收"), for: .normal)
         startButton.configuration?.image = UIImage(systemName: "stop.fill")
         UIApplication.shared.isIdleTimerDisabled = true; statusLabel.text = CWL("正在启动接收服务…")
@@ -2078,9 +2049,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         probeSkipped = false
         instrumentAutoStartGeneration = UUID()
         instrumentAutoStartSuppressed = instrumentAutoStartEndpoint()?.key
-        if !keepVehicleNavigation {
-            antBMS.setReceiving(false)
-        }
         localStartupID = nil
         networkStartupTask?.cancel()
         networkStartupTask = nil
@@ -2523,8 +2491,7 @@ extension ReceiverViewController {
         httpsTokenField.addTarget(self, action: #selector(saveHTTPSFields), for: .editingDidEnd)
         passwordField.textContentType = .password
         ipField.keyboardType = .decimalPad
-        let legacyPiPEnabled = defaults.object(forKey: "pictureInPictureEnabled") as? Bool ?? true
-        pictureInPictureTiming.selectedSegmentIndex = defaults.object(forKey: "pictureInPictureTiming") as? Int ?? (legacyPiPEnabled ? 1 : 0)
+        pictureInPictureTiming.selectedSegmentIndex = defaults.object(forKey: "pictureInPictureTiming") as? Int ?? 0
         pictureInPictureTiming.addTarget(self, action: #selector(pictureInPictureTimingChanged), for: .valueChanged)
         keepAliveSwitch.isOn = defaults.object(forKey: "backgroundKeepAlive") as? Bool ?? true
         verboseLogSwitch.isOn = defaults.bool(forKey: DiagnosticLog.defaultsKey)
@@ -2805,49 +2772,40 @@ extension ReceiverViewController {
 
     private func aboutLinks() -> [SettingsRow] {
         [
-            .externalLink(CWL("我的 GitHub"), icon: ("chevron.left.forwardslash.chevron.right", .systemIndigo)) {
+            .externalLink(CWL("GitHub 仓库"), icon: ("chevron.left.forwardslash.chevron.right", .systemIndigo)) {
                 UIApplication.shared.open(Self.projectURL)
-            },
-            .externalLink(CWL("抖音：贝贝南瓜狗"), icon: ("play.rectangle.fill", .systemPink)) {
-                UIApplication.shared.open(Self.authorURL)
-            },
-            .externalLink(CWL("原作者 GitHub"), icon: ("person.crop.circle", .systemGray)) {
-                if let url = URL(string: "https://github.com/xmz28/CarWithin") {
-                    UIApplication.shared.open(url)
-                }
             },
             .action(CWL("检查更新"), icon: ("arrow.clockwise.circle.fill", .systemBlue), detail: { [unowned self] in
                 self.checkingForUpdates ? CWL("检查中…") : nil
             }) { [unowned self] in self.checkForUpdates() },
             .action(CWL("版本记录"), icon: ("clock.arrow.circlepath", .systemPurple)) { [unowned self] in
                 self.showVersionHistory()
-            },
-            .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() }
+            }
         ]
     }
 
     private func usagePage() -> SettingsPageController {
         page(CWL("使用说明")) {
             [
-                SettingsSection(CWL("1. 先连 Wi-Fi"), [
-                    .guide(CWL("让 iPhone 加入 Wi-Fi"), icon: ("wifi", .systemBlue),
-                           CWL("路由器、车机 Wi-Fi 或另一台手机的热点都可以。有网、没网都能投屏。运行 CarWithin 的 iPhone 需要实际加入 Wi-Fi，自己开热点不能代替这一步。")),
+                SettingsSection(CWL("1. 先连飞戈车机 Wi-Fi"), [
+                    .guide(CWL("让 iPhone 加入车机 Wi-Fi"), icon: ("wifi", .systemBlue),
+                           CWL("iPhone 需要实际加入飞戈车机发出的 Wi-Fi，本机网段通常为 192.168.1.x；自己开热点不能代替这一步。")),
                     .guide(CWL("选择同名预设"), icon: ("list.bullet", .systemBlue),
-                           CWL("回到 CarWithin，在「Wi-Fi 预设」选择刚连的网络。第一次用，在「Wi-Fi 与网络」添加。"))
+                           CWL("回到 App，在「Wi-Fi 预设」选择刚连的网络。第一次用，在「Wi-Fi 与网络」添加。"))
                 ]),
-                SettingsSection(CWL("2. 选一种输出"), [
+                SettingsSection(CWL("2. 选择输出"), [
+                    .guide(CWL("南方飞戈 150 Pro"), icon: ("car.fill", .systemIndigo),
+                           CWL("先在仪表上打开「手机互联 / 投屏」等待页，再回到 App 启动 CarPlay。")),
                     .guide(CWL("浏览器"), icon: ("globe", .systemTeal),
-                           CWL("车机连同一个 Wi-Fi。在「当前输出」选浏览器，启动 CarPlay，再用车机打开首页显示的 HTTP 地址。")),
-                    .guide(CWL("车机或仪表"), icon: ("car.fill", .systemIndigo),
-                           CWL("使用仪表时先加入仪表 Wi-Fi，再按首页连接卡的顺序操作。CarLife 先打开车机上的 CarLife；AirPlay 在首页选接收设备。"))
+                           CWL("用于局域网验证 CarPlay、视频编码和触控；启动后在同 Wi-Fi 设备上打开首页显示的 HTTP 地址。"))
                 ]),
                 SettingsSection(CWL("3. 常见问题"), [
                     .guide(CWL("卡在正在连接"), icon: ("arrow.clockwise", .systemOrange),
-                           CWL("核对 iPhone 连的 Wi-Fi 和预设是否同名。仍连不上，关开一次 Wi-Fi，回到 App 重新启动。")),
+                           CWL("核对 iPhone 连的是飞戈车机 Wi-Fi，仪表停在投屏等待页；仍连不上时关开一次 Wi-Fi 后重新启动。")),
                     .guide(CWL("网页打不开或没有画面"), icon: ("exclamationmark.circle", .systemOrange),
-                           CWL("先核对两台设备的 Wi-Fi 和首页地址。能打开但没画面时，先试 HTTP，再把画面设为 H.264、720P、30 帧。")),
+                           CWL("先核对两台设备是否在同一 Wi-Fi、首页地址是否正确；浏览器验证可先使用 HTTP。")),
                     .guide(CWL("仪表没有画面"), icon: ("display", .systemPurple),
-                           CWL("确认选对仪表型号、仪表已打开投屏，并在「输出设置」核对仪表 IP。先结束其他投屏。"))
+                           CWL("确认当前输出是南方飞戈 150 Pro，仪表 IP 为 192.168.1.1，并先退出官方「南方智行」等其他投屏 App。"))
                 ])
             ]
         }
@@ -2981,23 +2939,13 @@ extension ReceiverViewController {
                     .control(CWL("驾驶位"), icon: ("steeringwheel", .systemTeal), driveControl),
                     .page(CWL("车辆"), icon: ("car.fill", .systemTeal)) { [unowned self] in self.vehiclePage() }
                 ]),
-                SettingsSection("电池", [
-                    .page("电池与 BMS", icon: ("battery.100", .systemGreen)) { [unowned self] in self.antBMS.settingsPage() }
-                ]),
-                SettingsSection(CWL("后台与画中画"), footer: CWL("锁屏前，请在 iPhone「设置 › 通用 › CarPlay › CarWithin」中打开「锁定时允许 CarPlay」。后台运行会增加耗电。画中画仅显示实时画面。离开 App 时自动开启需打开 iPhone「设置 › 通用 › 画中画」中的自动选项。"), [
+                SettingsSection(CWL("后台与画中画"), footer: CWL("锁屏前，请在 iPhone「设置 › 通用 › CarPlay › 南方飞戈 CarPlay」中打开「锁定时允许 CarPlay」。后台运行会增加耗电。画中画仅显示实时画面，默认关闭。"), [
                     .control(CWL("锁屏与后台继续运行"), icon: ("lock.fill", .systemPurple), keepAliveSwitch),
                     .control(CWL("画中画开启时机"), icon: ("pip.fill", .systemIndigo), pictureInPictureTiming)
                 ]),
-                SettingsSection(CWL("帮助与支持"), [
+                SettingsSection(CWL("帮助"), [
                     .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() },
-                    .page(CWL("支持作者"), icon: ("cup.and.saucer.fill", .systemPink)) { DonateViewController() },
-                    .externalLink(CWL("关注作者"), icon: ("heart.fill", .systemRed), detail: CWL("抖音")) {
-                        UIApplication.shared.open(Self.authorURL)
-                    },
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
-                    .externalLink(CWL("反馈与建议"), icon: ("bubble.left.and.bubble.right.fill", .systemBlue)) {
-                        UIApplication.shared.open(URL(string: "https://v.wjx.cn/vm/e5IX6eZ.aspx")!)
-                    },
                     .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() }
                 ])
             ]
@@ -3854,16 +3802,13 @@ extension ReceiverViewController {
         page(CWL("关于")) { [unowned self] in
             [
                 SettingsSection([.view(self.aboutIdentityCard())]),
-                SettingsSection(CWL("本分支"), [
-                    .info(CWL("作者"), "gcjer ｜ 抖音：贝贝南瓜狗"),
-                    .info(CWL("适配"), CWL("本田系仪表（五羊 / 新大洲 / 其他 PXC 车机）")),
-                    .info(CWL("更新"), "github.com/dabaodejian/CarWithin-feige150")
+                SettingsSection(CWL("专版信息"), [
+                    .info(CWL("适用车型"), CWL("南方飞戈 150 Pro")),
+                    .info(CWL("输出方式"), CWL("飞戈仪表 / 局域网浏览器")),
+                    .info(CWL("协议"), "Erya · H.264 · 480×640 · 30 FPS"),
+                    .info(CWL("更新"), "github.com/MlDGz/xmz28")
                 ]),
-                SettingsSection(CWL("原项目"), [
-                    .info(CWL("基于"), "xmz28/CarWithin v1.0.6"),
-                    .info(CWL("地址"), "github.com/xmz28/CarWithin")
-                ]),
-                SettingsSection(footer: "二次开发 © 2026 gcjer · 原项目 © 2026 xmz28", self.aboutLinks())
+                SettingsSection(footer: CWL("南方飞戈 150 Pro 专属 CarPlay；内置 1.2.19 无线 CarPlay 回连修复。"), self.aboutLinks())
             ]
         }
     }
@@ -3884,7 +3829,7 @@ extension ReceiverViewController {
             icon.heightAnchor.constraint(equalTo: icon.widthAnchor)
         ])
         let name = UILabel()
-        name.text = "CarWithin"
+        name.text = (info["CFBundleDisplayName"] as? String) ?? "南方飞戈 CarPlay"
         name.font = .preferredFont(forTextStyle: .title2)
         name.adjustsFontForContentSizeCategory = true
         name.accessibilityTraits.insert(.header)
