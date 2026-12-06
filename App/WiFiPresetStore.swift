@@ -10,6 +10,29 @@ enum WiFiPresetStore {
     private static let presetsKey = "wifiPresets.v1"
     private static let selectedKey = "selectedWiFiPreset"
 
+    /// Adds the factory Wi-Fi preset once without changing an existing user selection.
+    /// The password is saved through the same Keychain/encrypted fallback as user-entered
+    /// credentials and is never written to UserDefaults or the public source tree.
+    static func seedFactoryPresetIfNeeded() {
+        guard !FactoryWiFiPreset.password.isEmpty else { return }
+        let existing = presets()
+        guard !existing.contains(where: { $0.ssid == FactoryWiFiPreset.ssid }) else { return }
+        do {
+            try WiFiCredentials.save(FactoryWiFiPreset.password, for: FactoryWiFiPreset.ssid)
+        } catch {
+            return
+        }
+        var values = existing
+        values.append(WiFiPreset(ssid: FactoryWiFiPreset.ssid, channel: FactoryWiFiPreset.channel,
+                                 isOpen: FactoryWiFiPreset.isOpen))
+        persist(values)
+        if existing.isEmpty {
+            UserDefaults.standard.set(FactoryWiFiPreset.ssid, forKey: "wifiSSID")
+            UserDefaults.standard.set(Int(FactoryWiFiPreset.channel), forKey: "wifiChannel")
+            UserDefaults.standard.set(FactoryWiFiPreset.ssid, forKey: selectedKey)
+        }
+    }
+
     static func presets() -> [WiFiPreset] {
         var values: [WiFiPreset] = []
         if let data = UserDefaults.standard.data(forKey: presetsKey),

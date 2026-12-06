@@ -11,6 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 注入内置 Wi-Fi 预设
+        env:
+          FEIGE_WIFI_PASSWORD: ${{ secrets.FEIGE_WIFI_PASSWORD }}
+        run: python3 Tools/write_factory_wifi_preset.py
+
       - name: 运行核心协议测试
         run: swift test -c release --disable-sandbox
 

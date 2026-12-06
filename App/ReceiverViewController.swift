@@ -1048,6 +1048,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         if AirPlayCredentials.resetForNewInstallIfNeeded() {
             log(CWL("首次安装或升级：已重置 AirPlay 配对身份，将重新建立配对"))
         }
+        WiFiPresetStore.seedFactoryPresetIfNeeded()
         loadIdentity()
         loadWiFiPassword()
         modeChanged()
