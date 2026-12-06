@@ -10,6 +10,12 @@ final class CarPlaySessionIdentityTests: XCTestCase {
         XCTAssertNotEqual(first, second)
     }
 
+    func testServiceNameIsStableForSameSuffix() {
+        let first = CarPlaySessionIdentity.serviceName(baseName: "CarWithin", suffix: "A1B2")
+        let second = CarPlaySessionIdentity.serviceName(baseName: "CarWithin", suffix: "A1B2")
+        XCTAssertEqual(first, second)
+    }
+
     func testServiceNameUppercasesAndLimitsSuffix() {
         XCTAssertEqual(CarPlaySessionIdentity.serviceName(baseName: "CarWithin", suffix: "abcd"),
                        "CarWithin ABCD")

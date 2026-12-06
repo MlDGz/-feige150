@@ -25,7 +25,10 @@ struct ReceiverConfiguration {
     /// Keep one stable identity. Rotating the underlying iAP2/BT ID after every idle event
     /// leaves multiple stale vehicle records on iOS and can prevent all future connections.
     var carPlayDeviceID: String { deviceID }
-    var carPlayServiceName: String { name }
+    var carPlayServiceName: String {
+        let suffix = deviceID.split(separator: ":").suffix(2).joined()
+        return CarPlaySessionIdentity.serviceName(baseName: name, suffix: suffix)
+    }
     /// Experimental CarLife output to a head unit; needs H.264 at or below 1920×1080.
     var carLifeEnabled = false
     /// Head unit IPv4 for CarLife discovery; nil sweeps the local network.
@@ -137,10 +140,19 @@ struct ReceiverConfiguration {
     }
 
     private static let rotateIdentityKey = "rotateCarPlayIdentityOnNextStart"
+    private static let deviceIDMigrationKey = "stableDeviceIDV2"
 
     static func persistentDeviceID() -> String {
         // Discard the experimental rotation flag left by 1.2.28/1.2.29.
         UserDefaults.standard.removeObject(forKey: rotateIdentityKey)
+        // One-time migration to a fresh stable identity. Reinstalling the app clears
+        // UserDefaults and therefore performs the same clean migration again.
+        if !UserDefaults.standard.bool(forKey: deviceIDMigrationKey) {
+            let value = generateDeviceID()
+            UserDefaults.standard.set(value, forKey: "receiverDeviceID")
+            UserDefaults.standard.set(true, forKey: deviceIDMigrationKey)
+            return value
+        }
         if let existing = UserDefaults.standard.string(forKey: "receiverDeviceID") { return existing }
         let value = generateDeviceID()
         UserDefaults.standard.set(value, forKey: "receiverDeviceID")

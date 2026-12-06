@@ -257,8 +257,8 @@ final class NativeReceiver {
         let generation = self.generation
         do {
             let candidate = try NWListener(using: .tcp, on: port.flatMap(NWEndpoint.Port.init(rawValue:)) ?? .any)
-            // Keep the advertised identity stable. Session teardown and automatic reconnect,
-            // not identity rotation, are what make iOS release the previous CarPlay session.
+            // The Bonjour name is derived from the stable per-install device ID. It changes
+            // only after a one-time install migration, never on ordinary restarts.
             let serviceName = configuration.carPlayServiceName
             self.log(CWL("AirPlay Bonjour 服务名：{1}", [serviceName]))
             let readyLock = NSLock()
