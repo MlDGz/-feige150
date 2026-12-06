@@ -7,6 +7,7 @@ final class SameDeviceProbe {
     private var parser = IAP2Parser()
     private var generation = UUID()
     private var active = false
+    private var paused = false
     private var linked = false
     private var authenticated = false
     private var identified = false
@@ -32,7 +33,13 @@ final class SameDeviceProbe {
     var onFinished: ((String) -> Void)?
     var onStage: ((String) -> Void)?
 
-    func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, expectsLocalControl: Bool = true, skipLegacyWiFi: Bool = false, useEmptySessionPassword: Bool = false, useLoopbackSessionAddress: Bool = false) {
+    func start(configuration: ReceiverConfiguration, identity: AccessoryIdentity, expectsLocalControl: Bool = true, skipLegacyWiFi: Bool = false, useEmptySessionPassword: Bool = false, useLoopbackSessionAddress: Bool = false, reuseTransport: Bool = false) {
+        if reuseTransport && transport.active && active && linked && authenticated && identified {
+            resumeAfterAirPlayRestart(configuration: configuration, identity: identity, expectsLocalControl: expectsLocalControl,
+                                      skipLegacyWiFi: skipLegacyWiFi, useEmptySessionPassword: useEmptySessionPassword,
+                                      useLoopbackSessionAddress: useLoopbackSessionAddress)
+            return
+        }
         stop(); active = true; self.identity = identity; self.configuration = configuration
         self.expectsLocalControl = expectsLocalControl
         self.skipLegacyWiFi = skipLegacyWiFi
@@ -71,9 +78,51 @@ final class SameDeviceProbe {
             }
         } catch { finish(CWL("本机传输失败：{1}", [String(describing: error.localizedDescription)])) }
     }
+    /// Keep the CoreAccessories endpoint and authenticated iAP2 session alive while AirPlay restarts.
+    /// This follows Apple's fast-reconnect order: reuse the existing iAP2 link before reconnecting Bluetooth.
+    func pauseForAirPlayRestart() -> Bool {
+        guard active, linked, authenticated, identified, transport.active else { return false }
+        paused = true
+        generation = UUID()
+        requested = false
+        sessionRequestCount = 0
+        controlConnected = false
+        parser = IAP2Parser()
+        messageBytes = Data()
+        lastPayloadSequence = nil
+        onLog?(CWL("仪表连接中断：保留 iAP2 配件端点，仅重启 AirPlay/Bonjour"))
+        return true
+    }
+    private func resumeAfterAirPlayRestart(configuration: ReceiverConfiguration, identity: AccessoryIdentity,
+                                           expectsLocalControl: Bool, skipLegacyWiFi: Bool,
+                                           useEmptySessionPassword: Bool, useLoopbackSessionAddress: Bool) {
+        paused = false
+        generation = UUID()
+        self.identity = identity
+        self.configuration = configuration
+        self.expectsLocalControl = expectsLocalControl
+        self.skipLegacyWiFi = skipLegacyWiFi
+        self.useEmptySessionPassword = useEmptySessionPassword
+        self.useLoopbackSessionAddress = useLoopbackSessionAddress
+        requested = false
+        sessionRequestCount = 0
+        controlConnected = false
+        onLog?(CWL("iAP2 链路保持：在同一配件会话上重新请求 AirPlay，无需重建蓝牙/iAP2 身份"))
+        let run = generation
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            guard let self, self.active, !self.paused, self.generation == run else { return }
+            do { try self.beginSessionIfReady(configuration) }
+            catch { self.finish(CWL("AirPlay 快速重连失败：{1}", [String(describing: error.localizedDescription)])) }
+        }
+        let controlTimeout: TimeInterval = configuration.motorcycleProfile == .feige150 ? 20 : 60
+        DispatchQueue.main.asyncAfter(deadline: .now() + controlTimeout) { [weak self] in
+            guard let self, self.active, !self.paused, self.generation == run, self.expectsLocalControl, !self.controlConnected else { return }
+            self.finish(CWL("CarPlay 快速重连超时：iOS 未回连 {1}:{2}。", [String(describing: self.sessionAddress(configuration)), String(describing: configuration.port)]))
+        }
+    }
     /// Stop processing iAP2 immediately but keep the transport alive until AirPlay has closed.
     func deactivate() {
-        active = false; generation = UUID(); parser = IAP2Parser()
+        active = false; paused = false; generation = UUID(); parser = IAP2Parser()
         identity = nil; configuration = nil; messageBytes = Data(); sequence = 0x10; acknowledgement = 0
         session = 1; lastPayloadSequence = nil; linked = false; authenticated = false; identified = false; requested = false; sessionRequestCount = 0; controlConnected = false
         carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; skipLegacyWiFi = false; useEmptySessionPassword = false; useLoopbackSessionAddress = false; airPlayPublicKeyHex = ""
@@ -102,7 +151,7 @@ final class SameDeviceProbe {
         try send(message)
     }
     private func beginSessionIfReady(_ configuration: ReceiverConfiguration) throws {
-        guard !requested, !controlConnected else { return }
+        guard active, !paused, !requested, !controlConnected else { return }
         guard carPlayAvailabilitySeen, wirelessCarPlayEnabled == true else { return }
         try requestSession(configuration)
         requested = true
@@ -130,7 +179,7 @@ final class SameDeviceProbe {
         onLog?(String(format: CWL("发送 iAP2 消息 0x%04X"), message.id))
     }
     private func receive(_ data: Data) {
-        guard active else { return }
+        guard active, !paused else { return }
         do {
             for event in try parser.append(data) {
                 switch event {

@@ -10,6 +10,10 @@
 @end
 
 @implementation DirectAccessoryTransport
+- (BOOL)active
+{
+    return self.endpoint != nil && self.client != nil;
+}
 static BOOL Failed(NSError **error, NSString *message) {
     if (error) *error = [NSError errorWithDomain:@"TDSCarKit.DirectTransport" code:1
                                       userInfo:@{NSLocalizedDescriptionKey:message}];

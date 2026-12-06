@@ -220,6 +220,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var pendingRestartReason: String?
     private var iAP2TeardownGeneration = UUID()
     private var iAP2TeardownTask: DispatchWorkItem?
+    private var pendingTransportReuse = false
     private let appearanceControl = ChoiceMenu(items: ReceiverConfiguration.Appearance.allCases.map(\.title))
     /// CarPlay keys under the inline video.
     private let controlBar = UIStackView()
@@ -1023,7 +1024,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         sameDevice.onLog = { [weak self] in self?.log($0) }
         sameDevice.onFinished = { [weak self] message in
             guard let self else { return }
-            if self.outputMode == .feige150, message.contains("CarPlay 控制连接未建立"), self.autoRestarts < 2 {
+            if self.outputMode == .feige150, (message.contains("CarPlay 控制连接未建立") || message.contains("CarPlay 快速重连超时")), self.autoRestarts < 2 {
                 self.statusLabel.text = message
                 self.requestRestart(reason: CWL("无线 CarPlay 回连超时，自动重试（{1}/2）", [String(describing: self.autoRestarts + 1)]))
                 return
@@ -1851,7 +1852,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
     @objc private func toggleReceiver() {
         iAP2TeardownTask?.cancel(); iAP2TeardownTask = nil; iAP2TeardownGeneration = UUID()
-        if running || waitingForNetwork { stop(); return }
+        if running || waitingForNetwork { pendingTransportReuse = false; stop(); return }
         // 首次连接（还没有学习值）先探测一次仪表尺寸，避免用默认 480×624 渲染导致全程缩放。
         // 探测最多 6 秒就强制释放 10921（probeDashboardSizeCore 里做了超时），
         // 失败则回退到默认尺寸直接启动，不会卡死。
@@ -1976,10 +1977,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 guard let self, self.running, self.localStartupID == startupID else { return }
                 var live = config; live.port = port
                 self.controlBrowser.start()
+                let reuseTransport = self.pendingTransportReuse
+                self.pendingTransportReuse = false
                 self.sameDevice.start(configuration: live, identity: identity,
                                       skipLegacyWiFi: self.outputMode == .feige150 && self.skipLegacyWiFiSwitch.isOn,
                                       useEmptySessionPassword: self.outputMode == .feige150 && self.emptySessionPasswordSwitch.isOn,
-                                      useLoopbackSessionAddress: self.outputMode == .feige150 && self.loopbackSessionAddressSwitch.isOn)
+                                      useLoopbackSessionAddress: self.outputMode == .feige150 && self.loopbackSessionAddressSwitch.isOn,
+                                      reuseTransport: reuseTransport)
             }
             prepareExternalOutput(configuration: config)
             receiver.start(configuration: config, identity: identity, preferredViewer: primaryViewer)
@@ -2056,7 +2060,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         guard running else { return }
         let restartReason = CWL("仪表掉电或网络断开（{1}），重新建立 CarPlay 会话", [reason])
         if autoRestartSwitch.isOn, autoRestarts < 2 {
-            requestRestart(reason: restartReason)
+            requestRestart(reason: restartReason, preserveTransport: true)
         } else {
             log(CWL("仪表连接已断开，停止 CarPlay；下次启动将使用稳定车辆身份"))
             stop()
@@ -2122,7 +2126,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
 
-    private func stop(keepVehicleNavigation: Bool = false) {
+    private func stop(keepVehicleNavigation: Bool = false, preserveTransport: Bool = false) {
         // 用户主动停止后，允许下次启动重新尝试自动探测。
         probeSkipped = false
         instrumentAutoStartGeneration = UUID()
@@ -2157,20 +2161,24 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         displayedVideo = false; didRequestImmediatePiP = false
         videoSurface.reset(); inlineVideoContainer.isHidden = true
         receiver.onListening = nil; bluetooth.stop(); controlBrowser.stop()
-        // AirPlay must close first. Destroying the iAP2 endpoint immediately leaves iOS with
-        // a stale active CarPlay session after idle/background stops.
-        sameDevice.deactivate()
+        // AirPlay closes first. For an instrument power cycle we keep the authenticated iAP2
+        // endpoint alive so iOS can fast-reconnect instead of caching a dead accessory session.
+        let preservedTransport = preserveTransport && sameDevice.pauseForAirPlayRestart()
+        pendingTransportReuse = preservedTransport
+        if !preservedTransport { sameDevice.deactivate() }
         receiver.stop()
         iAP2TeardownTask?.cancel()
-        let teardownGeneration = UUID(); iAP2TeardownGeneration = teardownGeneration
-        let teardown = DispatchWorkItem { [weak self] in
-            guard let self, self.iAP2TeardownGeneration == teardownGeneration else { return }
-            self.sameDevice.stop()
-            self.iAP2TeardownTask = nil
-            self.log(CWL("iAP2 配件连接已释放"))
+        if !preservedTransport {
+            let teardownGeneration = UUID(); iAP2TeardownGeneration = teardownGeneration
+            let teardown = DispatchWorkItem { [weak self] in
+                guard let self, self.iAP2TeardownGeneration == teardownGeneration else { return }
+                self.sameDevice.stop()
+                self.iAP2TeardownTask = nil
+                self.log(CWL("iAP2 配件连接已释放"))
+            }
+            iAP2TeardownTask = teardown
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.85, execute: teardown)
         }
-        iAP2TeardownTask = teardown
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85, execute: teardown)
         receiverBrowser.stop()
         modeControl.isEnabled = true
         UIApplication.shared.isIdleTimerDisabled = false; setEditing(true)
@@ -2343,7 +2351,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         if running, keepAliveSwitch.isOn { keepAlive.start() }
         if let reason = pendingRestartReason {
             pendingRestartReason = nil
-            restartCarPlay(reason: reason, forPerformance: true)
+            let preserveTransport = pendingTransportReuse
+            pendingTransportReuse = false
+            restartCarPlay(reason: reason, forPerformance: true, preserveTransport: preserveTransport)
         } else {
             scheduleScreenAdaptation()
         }
@@ -2409,15 +2419,17 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         lightLevel += 1
         requestRestart(reason: lightLevel == 1 ? CWL("画面卡顿，改用 30 FPS") : CWL("画面卡顿，改用 720P"))
     }
-    private func requestRestart(reason: String) {
+    private func requestRestart(reason: String, preserveTransport: Bool = false) {
         guard autoRestarts < 2 else { log(CWL("本次连接已自动重启 2 次，不再重启：{1}", [String(describing: reason)])); return }
         // Restarting off screen would drop the background keep-alive; wait until the app is back.
         guard UIApplication.shared.applicationState == .active else {
-            pendingRestartReason = reason; log(CWL("回到 CarWithin 后重启：{1}", [String(describing: reason)])); return
+            pendingRestartReason = reason
+            pendingTransportReuse = preserveTransport
+            log(CWL("回到 CarWithin 后重启：{1}", [String(describing: reason)])); return
         }
-        restartCarPlay(reason: reason, forPerformance: true)
+        restartCarPlay(reason: reason, forPerformance: true, preserveTransport: preserveTransport)
     }
-    private func restartCarPlay(reason: String, forPerformance: Bool = false) {
+    private func restartCarPlay(reason: String, forPerformance: Bool = false, preserveTransport: Bool = false) {
         guard running, modeControl.selectedSegmentIndex == 1 else { return }
         if forPerformance {
             guard autoRestarts < 2 else { return }
@@ -2425,7 +2437,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
         log(CWL("自动重启 CarPlay：{1}", [String(describing: reason)]))
         let keepScreen = reportedScreen, keepViewer = primaryViewer, level = lightLevel, count = autoRestarts
-        stop()
+        stop(preserveTransport: preserveTransport)
         statusLabel.text = CWL("正在按新的画面设置重启 CarPlay…")
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             guard let self, !self.running else { return }
