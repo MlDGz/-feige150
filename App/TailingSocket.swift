@@ -208,6 +208,15 @@ final class TailingSocket: @unchecked Sendable {
         var enabled: Int32 = 1
         _ = setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &enabled, socklen_t(MemoryLayout<Int32>.size))
         _ = setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &enabled, socklen_t(MemoryLayout<Int32>.size))
+        // Detect a powered-off instrument quickly instead of waiting for the TCP send buffer
+        // to fill. iOS uses seconds for TCP_KEEPALIVE; 3 s idle + 3 probes × 2 s ≈ 9 s.
+        _ = setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &enabled, socklen_t(MemoryLayout<Int32>.size))
+        var keepIdle: Int32 = 3
+        var keepInterval: Int32 = 2
+        var keepCount: Int32 = 3
+        _ = setsockopt(fd, IPPROTO_TCP, TCP_KEEPALIVE, &keepIdle, socklen_t(MemoryLayout<Int32>.size))
+        _ = setsockopt(fd, IPPROTO_TCP, TCP_KEEPINTVL, &keepInterval, socklen_t(MemoryLayout<Int32>.size))
+        _ = setsockopt(fd, IPPROTO_TCP, TCP_KEEPCNT, &keepCount, socklen_t(MemoryLayout<Int32>.size))
     }
 
     private static func bind(_ fd: Int32, ip: String, port: UInt16) throws {

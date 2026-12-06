@@ -92,6 +92,7 @@ final class NativeReceiver {
     var onAirPlayReady: ((UUID) -> Void)?
     var onVideoOutputState: ((String) -> Void)?
     var onFailure: (() -> Void)?
+    var onOutputFailure: ((String) -> Void)?
 
     /// BMS updates are serialized with output startup; CoreGraphics images are
     /// immutable and reused by the instrument encoder until the next update.
@@ -188,7 +189,10 @@ final class NativeReceiver {
                     self.motorcycle.start(localAddress: configuration.address, targetAddress: target,
                         device: configuration.motorcycleBluetoothID, profile: profile,
                         eryaVideoPort: configuration.eryaVideoPort, eryaControlPort: configuration.eryaControlPort,
-                        onState: state, onLog: log, requestKeyframe: keyframe)
+                        onState: state, onLog: log, requestKeyframe: keyframe,
+                        onFailure: { [weak self] message in
+                            DispatchQueue.main.async { self?.onOutputFailure?(message) }
+                        })
                 }
             }
             if let target = configuration.ninebotAddress {

@@ -552,6 +552,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var displayedVideo = false
     private var identity: AccessoryIdentity?
     private var running = false
+    private var activeCarPlayAddress: String?
     private var lines: [String] = []
     private var launchedTransportTest = false
 
@@ -984,6 +985,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             self?.hideFullscreen()
         }
         receiver.onFailure = { [weak self] in self?.stop() }
+        receiver.onOutputFailure = { [weak self] message in
+            self?.handleInstrumentOutputFailure(message)
+        }
         bluetooth.onFailure = { [weak self] message in
             self?.stop()
             self?.statusLabel.text = message
@@ -1036,7 +1040,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
         #endif
         wifiPathMonitor.pathUpdateHandler = { [weak self] _ in
-            DispatchQueue.main.async { self?.refreshNetworkAddresses() }
+            DispatchQueue.main.async {
+                self?.refreshNetworkAddresses()
+                self?.handleWiFiPathChange()
+            }
         }
         wifiPathMonitor.start(queue: DispatchQueue(label: "CarWithin.wifiPath"))
         loadIdentity()
@@ -1931,7 +1938,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 return
             }
             let nextIdentity = ReceiverConfiguration.identityForNextStart()
-            if nextIdentity.rotated { log(CWL("检测到上次闲置或后台断开，本次使用新的 CarPlay 车辆身份")) }
+            if nextIdentity.rotated { log(CWL("检测到上次仪表掉电、闲置或后台断开，本次使用新的 CarPlay 车辆身份")) }
             var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: address,
                 ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone,
                 videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
@@ -1951,6 +1958,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             // Waiting until willResignActive can fail to acquire an audio session on CarAudio.
             if keepAliveSwitch.isOn { keepAlive.start() }
             view.endEditing(true)
+            activeCarPlayAddress = address
             running = true; modeControl.isEnabled = false; setEditing(false)
             startButton.setTitle(CWL("停止 CarPlay"), for: .normal)
             startButton.configuration?.image = UIImage(systemName: "stop.fill")
@@ -2022,6 +2030,36 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
 
+    private func handleInstrumentOutputFailure(_ message: String) {
+        guard running, displayedVideo, outputMode == .feige150 else { return }
+        log(CWL("检测到仪表输出断开：{1}", [message]))
+        recoverFromInstrumentDisconnect(reason: message)
+    }
+
+    private func handleWiFiPathChange() {
+        guard running, displayedVideo, outputMode == .feige150, let activeAddress = activeCarPlayAddress else { return }
+        let path = wifiPathMonitor.currentPath
+        let currentAddress = ReceiverConfiguration.wifiIPv4Address()
+        guard path.status == .satisfied, let currentAddress else {
+            recoverFromInstrumentDisconnect(reason: CWL("仪表 Wi-Fi 已断开"))
+            return
+        }
+        guard currentAddress != activeAddress else { return }
+        recoverFromInstrumentDisconnect(reason: CWL("Wi-Fi 地址从 {1} 变为 {2}", [activeAddress, currentAddress]))
+    }
+
+    private func recoverFromInstrumentDisconnect(reason: String) {
+        guard running else { return }
+        ReceiverConfiguration.rotateIdentityOnNextStart()
+        let restartReason = CWL("仪表掉电或网络断开（{1}），重新建立 CarPlay 会话", [reason])
+        if autoRestartSwitch.isOn, autoRestarts < 2 {
+            requestRestart(reason: restartReason)
+        } else {
+            log(CWL("仪表连接已断开，停止 CarPlay；下次启动将使用新车辆身份"))
+            stop()
+        }
+    }
+
     private func waitForLocalNetwork(waitingForVehicle: Bool) {
         waitingForNetwork = true
         modeControl.isEnabled = false
@@ -2090,6 +2128,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         instrumentAutoStartGeneration = UUID()
         instrumentAutoStartSuppressed = instrumentAutoStartEndpoint()?.key
         localStartupID = nil
+        activeCarPlayAddress = nil
         networkStartupTask?.cancel()
         networkStartupTask = nil
         waitingForNetwork = false

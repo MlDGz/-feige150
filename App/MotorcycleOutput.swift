@@ -16,11 +16,11 @@ final class MotorcycleOutput {
     func start(localAddress: String, targetAddress: String, device: UUID?, profile: MotorcycleProfile,
                eryaVideoPort: UInt16 = 11111, eryaControlPort: UInt16 = 11113,
                onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
-               requestKeyframe: @escaping () -> Void) {
+               requestKeyframe: @escaping () -> Void, onFailure: @escaping (String) -> Void) {
         stop()
         let next = Session(queue: queue, localAddress: localAddress, targetAddress: targetAddress,
                            device: device, profile: profile, eryaVideoPort: eryaVideoPort, eryaControlPort: eryaControlPort,
-                           onState: onState, onLog: onLog, requestKeyframe: requestKeyframe)
+                           onState: onState, onLog: onLog, requestKeyframe: requestKeyframe, onFailure: onFailure)
         session = next
         next.start()
     }
@@ -43,6 +43,7 @@ final class MotorcycleOutput {
         let onState: (String) -> Void
         let onLog: (String) -> Void
         let requestKeyframe: () -> Void
+        let onFailure: (String) -> Void
         private let lock = NSLock()
         private var cancelled = false
         private var acceptingFrames = true
@@ -81,7 +82,7 @@ final class MotorcycleOutput {
 
         init(queue: DispatchQueue, localAddress: String, targetAddress: String, device: UUID?,
              profile: MotorcycleProfile, eryaVideoPort: UInt16, eryaControlPort: UInt16, onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
-             requestKeyframe: @escaping () -> Void) {
+             requestKeyframe: @escaping () -> Void, onFailure: @escaping (String) -> Void) {
             self.queue = queue
             self.eryaVideoPort = eryaVideoPort; self.eryaControlPort = eryaControlPort
             self.erya = profile.transport == .erya ? EryaConnection(log: onLog) : nil
@@ -97,6 +98,7 @@ final class MotorcycleOutput {
             self.onState = onState
             self.onLog = onLog
             self.requestKeyframe = requestKeyframe
+            self.onFailure = onFailure
         }
 
         func start() {
@@ -248,8 +250,10 @@ final class MotorcycleOutput {
                     }
                 } catch {
                     if active {
-                        onLog("\(profile.title)输出失败：\(error.localizedDescription)")
+                        let message = "\(profile.title)输出中断：\(error.localizedDescription)"
+                        onLog(message)
                         report("\(profile.title)连接失败：\(error.localizedDescription)")
+                        onFailure(message)
                     }
                 }
                 erya?.close(); yunmo?.close(); thinker?.close(); shouqu?.close()
