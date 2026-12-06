@@ -22,6 +22,10 @@ struct ReceiverConfiguration {
     /// HTTPS (WebCodecs) port; nil disables it. Defaults to the HTTP port + 1.
     var secureVideoOutputPort: UInt16?
     let deviceID: String
+    /// New for every receiver start; advertised to iOS as this session's CarPlay identity.
+    var sessionUUID = UUID()
+    var sessionSuffix: String { String(sessionUUID.uuidString.prefix(8)).uppercased() }
+    var carPlayDeviceID: String { CarPlaySessionIdentity.deviceID(stableDeviceID: deviceID, sessionUUID: sessionUUID) }
     /// Experimental CarLife output to a head unit; needs H.264 at or below 1920×1080.
     var carLifeEnabled = false
     /// Head unit IPv4 for CarLife discovery; nil sweeps the local network.

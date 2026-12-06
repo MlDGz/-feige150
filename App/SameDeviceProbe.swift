@@ -46,6 +46,7 @@ final class SameDeviceProbe {
         transport.onData = { [weak self] data in self?.receive(data) }
         do {
             airPlayPublicKeyHex = try AirPlayCredentials().signingKey.publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined()
+            onLog?(CWL("CarPlay 会话设备 ID：{1}", [configuration.carPlayDeviceID]))
             // 测试：改用传输类型 8（非 Wi-Fi 端点），避免 iOS 按「无线 CarPlay」重置 Wi-Fi。
             // 原值 2 = Wi-Fi 配件，实测在无互联网 Wi-Fi（iOS 26）上会导致系统断开该网络。
             try transport.start(withIdentifier: configuration.deviceID, transportType: 2)
@@ -116,7 +117,7 @@ final class SameDeviceProbe {
         let password = useEmptySessionPassword ? "" : configuration.password
         let wifi = try AccessoryMessages.WiFi(ssid: configuration.ssid, password: password, channel: configuration.wifiChannel)
         let message = try AccessoryMessages.startSession(address: address, port: configuration.port,
-            deviceID: configuration.deviceID, field4Value: airPlayPublicKeyHex, wifi: wifi)
+            deviceID: configuration.carPlayDeviceID, field4Value: airPlayPublicKeyHex, wifi: wifi)
         sessionRequestCount += 1
         onLog?(CWL("下发 CarPlay 会话（第 {1} 次）：仅无线属性，SSID={2}，信道={3}，配件地址 {4}:{5}，field4=AirPlay 公钥（{6} 字节）", [String(describing: sessionRequestCount), String(describing: configuration.ssid),
             String(describing: configuration.wifiChannel), String(describing: address), String(describing: configuration.port), String(describing: airPlayPublicKeyHex.utf8.count)]))
@@ -199,7 +200,7 @@ final class SameDeviceProbe {
         case 0xaa05: authenticated = true; stage(CWL("iOS 已接受配件认证"))
         case 0x1d00:
             onLog?(CWL("下发无线识别：Bluetooth + WirelessCarPlay（{1}），不声明 USBHost", [String(describing: configuration.ssid)]))
-            try send(AccessoryMessages.identification(name: configuration.name, deviceID: configuration.deviceID, ssid: configuration.ssid))
+            try send(AccessoryMessages.identification(name: configuration.name, deviceID: configuration.carPlayDeviceID, ssid: configuration.ssid))
         case 0x1d02: identified = true; stage(CWL("iOS 已接受配件识别，正在等待 CarPlay 可用通知"))
         case 0x1d03:
             let rejected = message.parameters.map { String(format: "%04X:%@", $0.id, $0.value.prefix(32).map { String(format: "%02X", $0) }.joined()) }.joined(separator: ",")

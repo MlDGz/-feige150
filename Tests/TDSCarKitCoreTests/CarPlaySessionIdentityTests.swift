@@ -28,4 +28,16 @@ final class CarPlaySessionIdentityTests: XCTestCase {
         XCTAssertEqual(Set(suffixes).count, suffixes.count)
         XCTAssertTrue(suffixes.allSatisfy { $0.count == 8 })
     }
+
+    func testSessionDeviceIDIsValidAndRotates() {
+        let first = CarPlaySessionIdentity.deviceID(stableDeviceID: "02:03:04:05:06:07",
+                                                    sessionUUID: UUID())
+        let second = CarPlaySessionIdentity.deviceID(stableDeviceID: "02:03:04:05:06:07",
+                                                     sessionUUID: UUID())
+        XCTAssertNotEqual(first, second)
+        XCTAssertTrue(first.hasPrefix("02:03:04:"))
+        XCTAssertTrue(second.hasPrefix("02:03:04:"))
+        XCTAssertEqual(first.split(separator: ":").count, 6)
+        XCTAssertTrue(first.split(separator: ":").allSatisfy { $0.count == 2 })
+    }
 }

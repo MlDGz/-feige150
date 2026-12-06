@@ -18,6 +18,20 @@ public enum CarPlaySessionIdentity {
         return truncatedUTF8(baseName, maxBytes: maxBaseBytes) + " " + normalizedSuffix
     }
 
+    /// Creates a valid locally administered MAC-like CarPlay device ID for one session.
+    /// The stable prefix preserves vendor identity while the UUID-derived suffix makes
+    /// iOS treat a later start as a fresh receiver instead of reusing a stale car record.
+    public static func deviceID(stableDeviceID: String, sessionUUID: UUID) -> String {
+        let stableBytes = stableDeviceID.split(separator: ":").compactMap { UInt8($0, radix: 16) }
+        let prefix = stableBytes.prefix(3)
+        let uuid = sessionUUID.uuid
+        let randomBytes: [UInt8] = [uuid.0, uuid.1, uuid.2]
+        var bytes = Array(prefix) + randomBytes
+        while bytes.count < 6 { bytes.append(UInt8.random(in: 0...255)) }
+        bytes[0] = (bytes[0] | 0x02) & 0xfe
+        return bytes.prefix(6).map { String(format: "%02X", $0) }.joined(separator: ":")
+    }
+
     private static func truncatedUTF8(_ value: String, maxBytes: Int) -> String {
         var scalars: [Unicode.Scalar] = []
         var byteCount = 0
