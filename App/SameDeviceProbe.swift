@@ -46,7 +46,7 @@ final class SameDeviceProbe {
         transport.onData = { [weak self] data in self?.receive(data) }
         do {
             airPlayPublicKeyHex = try AirPlayCredentials().signingKey.publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined()
-            onLog?(CWL("CarPlay 会话设备 ID：{1}", [configuration.carPlayDeviceID]))
+            onLog?(CWL("CarPlay/iAP2 设备 ID：{1}", [configuration.carPlayDeviceID]))
             // 测试：改用传输类型 8（非 Wi-Fi 端点），避免 iOS 按「无线 CarPlay」重置 Wi-Fi。
             // 原值 2 = Wi-Fi 配件，实测在无互联网 Wi-Fi（iOS 26）上会导致系统断开该网络。
             try transport.start(withIdentifier: configuration.deviceID, transportType: 2)

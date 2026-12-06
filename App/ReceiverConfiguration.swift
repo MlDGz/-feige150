@@ -22,9 +22,13 @@ struct ReceiverConfiguration {
     /// HTTPS (WebCodecs) port; nil disables it. Defaults to the HTTP port + 1.
     var secureVideoOutputPort: UInt16?
     let deviceID: String
-    /// CarPlay identity must stay stable across starts. Rotating it while the underlying MFi
-    /// transport identifier remains stable can make iOS keep an obsolete active session.
+    /// The iAP2 transport ID and CarPlay device ID must always match. After an idle/background
+    /// disconnect the next start rotates both, so iOS treats the receiver as a fresh car.
     var carPlayDeviceID: String { deviceID }
+    var carPlayServiceName: String {
+        let suffix = deviceID.split(separator: ":").last.map(String.init) ?? ""
+        return CarPlaySessionIdentity.serviceName(baseName: name, suffix: suffix)
+    }
     /// Experimental CarLife output to a head unit; needs H.264 at or below 1920×1080.
     var carLifeEnabled = false
     /// Head unit IPv4 for CarLife discovery; nil sweeps the local network.
@@ -135,14 +139,35 @@ struct ReceiverConfiguration {
         return result
     }
 
+    private static let rotateIdentityKey = "rotateCarPlayIdentityOnNextStart"
+
     static func persistentDeviceID() -> String {
         if let existing = UserDefaults.standard.string(forKey: "receiverDeviceID") { return existing }
+        let value = generateDeviceID()
+        UserDefaults.standard.set(value, forKey: "receiverDeviceID")
+        return value
+    }
+
+    /// Marks the next start as a recovery from an idle/background disconnect. The new ID is
+    /// persisted only when consumed, so ordinary foreground stops keep the same car identity.
+    static func rotateIdentityOnNextStart() {
+        UserDefaults.standard.set(true, forKey: rotateIdentityKey)
+    }
+
+    static func identityForNextStart() -> (deviceID: String, rotated: Bool) {
+        let rotated = UserDefaults.standard.bool(forKey: rotateIdentityKey)
+        UserDefaults.standard.removeObject(forKey: rotateIdentityKey)
+        guard rotated else { return (persistentDeviceID(), false) }
+        let value = generateDeviceID()
+        UserDefaults.standard.set(value, forKey: "receiverDeviceID")
+        return (value, true)
+    }
+
+    private static func generateDeviceID() -> String {
         var random = [UInt8](repeating: 0, count: 6)
         _ = SecRandomCopyBytes(kSecRandomDefault, random.count, &random)
         random[0] = (random[0] | 2) & 0xfe
-        let value = random.map { String(format: "%02X", $0) }.joined(separator: ":")
-        UserDefaults.standard.set(value, forKey: "receiverDeviceID")
-        return value
+        return random.map { String(format: "%02X", $0) }.joined(separator: ":")
     }
 
     func validate(requiresLocalAddress: Bool = true, requiresWiFiCredentials: Bool = true) throws {
