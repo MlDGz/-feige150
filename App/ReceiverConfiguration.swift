@@ -22,11 +22,14 @@ struct ReceiverConfiguration {
     /// HTTPS (WebCodecs) port; nil disables it. Defaults to the HTTP port + 1.
     var secureVideoOutputPort: UInt16?
     let deviceID: String
+    /// Per-session AirPlay suffix. The vehicle ID remains stable; only the AirPlay
+    /// pairing session and its Bonjour name change when CarPlay starts again.
+    var airPlayServiceSuffix: String? = nil
     /// Keep one stable identity. Rotating the underlying iAP2/BT ID after every idle event
     /// leaves multiple stale vehicle records on iOS and can prevent all future connections.
     var carPlayDeviceID: String { deviceID }
     var carPlayServiceName: String {
-        let suffix = deviceID.split(separator: ":").suffix(2).joined()
+        let suffix = airPlayServiceSuffix ?? deviceID.split(separator: ":").suffix(2).joined()
         return CarPlaySessionIdentity.serviceName(baseName: name, suffix: suffix)
     }
     /// Experimental CarLife output to a head unit; needs H.264 at or below 1920×1080.

@@ -159,6 +159,24 @@ final class AirPlayCredentials {
         return true
     }
 
+    /// Starts a fresh AirPlay pairing session while preserving the MFi/CarPlay vehicle ID.
+    /// This prevents iOS from reusing a cached RTSP session after the instrument Wi-Fi drops.
+    static func rotateForNewSession() throws -> AirPlayCredentials {
+        let queries: [[String: Any]] = [
+            [kSecClass as String: kSecClassGenericPassword,
+             kSecAttrService as String: "local.tds.carkit.airplay", kSecAttrAccount as String: "identity"],
+            [kSecClass as String: kSecClassGenericPassword,
+             kSecAttrService as String: "local.tds.carkit.controllers"]
+        ]
+        for query in queries {
+            let status = SecItemDelete(query as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else {
+                throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
+            }
+        }
+        return try AirPlayCredentials()
+    }
+
     let signingKey: Curve25519.Signing.PrivateKey
     let identifier: String
     private func pairingQuery(_ identifier: String) -> [String: Any] {

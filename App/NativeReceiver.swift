@@ -336,7 +336,7 @@ final class NativeReceiver {
                     guard let self, let connection else { return }
                     switch update {
                     case .ready:
-                        self.log(CWL("控制 TCP 已接受，等待 RTSP 数据"))
+                        self.log(CWL("控制 TCP 已接受，等待 RTSP 数据（来源 {1}）", [state.peerAddress ?? CWL("未知")]))
                         self.receive(connection, id: id, state: state, configuration: configuration, identity: identity)
                     case .failed, .cancelled:
                         state.media?.stop(); self.sessions.removeValue(forKey: id); self.connections.removeValue(forKey: id)

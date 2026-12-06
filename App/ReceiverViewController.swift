@@ -1939,10 +1939,19 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 waitForLocalNetwork(waitingForVehicle: false)
                 return
             }
+            let airPlaySession: AirPlayCredentials
+            do {
+                airPlaySession = try AirPlayCredentials.rotateForNewSession()
+                log(CWL("本轮 AirPlay 配对身份已刷新；车辆 ID 保持不变"))
+            } catch {
+                log(CWL("无法刷新 AirPlay 配对身份：{1}", [String(describing: error.localizedDescription)]))
+                revealSettings(); statusLabel.text = CWL("无法刷新 AirPlay 配对身份"); return
+            }
+            let airPlaySuffix = CarPlaySessionIdentity.airPlaySuffix(publicKey: airPlaySession.signingKey.publicKey.rawRepresentation)
             var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: address,
                 ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone,
                 videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
-                deviceID: ReceiverConfiguration.persistentDeviceID())
+                deviceID: ReceiverConfiguration.persistentDeviceID(), airPlayServiceSuffix: airPlaySuffix)
             if !restartingAutomatically { autoRestarts = 0; lightLevel = 0; reportedScreen = nil; primaryViewer = nil }
             configureDisplay(&config)
             do { try config.validate(requiresWiFiCredentials: requiresWiFiCredentials) } catch {

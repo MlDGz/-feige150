@@ -86,33 +86,6 @@ final class SameDeviceProbe {
         controlConnected = true
         stage(CWL("CarPlay 控制连接已建立，正在协商会话"))
     }
-    private func runControlSelfTest(_ configuration: ReceiverConfiguration) {
-        guard expectsLocalControl else { return }
-        guard let port = NWEndpoint.Port(rawValue: configuration.port) else {
-            onLog?(CWL("7000 本机自连测试：端口无效 {1}", [String(describing: configuration.port)]))
-            return
-        }
-        onLog?(CWL("开始 7000 本机自连测试：{1}:{2}", [String(describing: configuration.address), String(describing: configuration.port)]))
-        let connection = NWConnection(host: NWEndpoint.Host(configuration.address), port: port, using: .tcp)
-        let timeout = DispatchWorkItem { [weak connection] in connection?.cancel() }
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 2, execute: timeout)
-        connection.stateUpdateHandler = { [weak self, weak connection] state in
-            switch state {
-            case .ready:
-                timeout.cancel()
-                self?.onLog?(CWL("7000 本机自连测试：成功，监听端口可达"))
-                connection?.cancel()
-            case .failed(let error):
-                timeout.cancel()
-                self?.onLog?(CWL("7000 本机自连测试：失败（{1}）", [String(describing: error.localizedDescription)]))
-            case .cancelled:
-                timeout.cancel()
-            default:
-                break
-            }
-        }
-        connection.start(queue: DispatchQueue(label: "CarWithin.control-self-test"))
-    }
     private func sessionAddress(_ configuration: ReceiverConfiguration) -> String {
         useLoopbackSessionAddress ? "127.0.0.1" : configuration.address
     }
@@ -131,7 +104,6 @@ final class SameDeviceProbe {
     private func beginSessionIfReady(_ configuration: ReceiverConfiguration) throws {
         guard !requested, !controlConnected else { return }
         guard carPlayAvailabilitySeen, wirelessCarPlayEnabled == true else { return }
-        runControlSelfTest(configuration)
         try requestSession(configuration)
         requested = true
         if expectsLocalControl {
@@ -143,8 +115,8 @@ final class SameDeviceProbe {
             }
         }
         stage(expectsLocalControl
-            ? CWL("iOS 已确认无线 CarPlay，已请求在 {1}:{2} 启动会话", [String(describing: sessionAddress(configuration)), String(describing: configuration.port)])
-            : CWL("iOS 已确认无线 CarPlay，已向 {1}（{2}:{3}）请求会话", [String(describing: configuration.name), String(describing: sessionAddress(configuration)), String(describing: configuration.port)]))
+            ? CWL("已向 iOS 请求在 {1}:{2} 启动新的 AirPlay 会话", [String(describing: sessionAddress(configuration)), String(describing: configuration.port)])
+            : CWL("已向 iOS 请求在 {1}（{2}:{3}）启动新的 AirPlay 会话", [String(describing: configuration.name), String(describing: sessionAddress(configuration)), String(describing: configuration.port)]))
     }
     private func stage(_ message: String) { onLog?(message); onStage?(message) }
     private func finish(_ message: String) { onLog?(message); stop(); onFinished?(message) }

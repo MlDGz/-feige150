@@ -1,11 +1,17 @@
 import Foundation
 
 /// CarPlay advertises an AirPlay Bonjour service on every start. iOS can keep the
-/// previous session cached under an unchanged service name, so only the display
-/// name is rotated; the MFi device ID and AirPlay pairing key remain stable.
+/// previous session cached under an unchanged service name. The display suffix is
+/// derived from the per-session AirPlay key, while the MFi device ID stays stable.
 public enum CarPlaySessionIdentity {
     public static func newSuffix() -> String {
         String(UUID().uuidString.prefix(8)).uppercased()
+    }
+
+    /// Uses the AirPlay public key so every new pairing session also gets a new
+    /// Bonjour name, without changing the vehicle identity stored by iOS.
+    public static func airPlaySuffix(publicKey: Data) -> String {
+        String(publicKey.suffix(2).map { String(format: "%02X", $0) }.joined())
     }
 
     /// Builds a Bonjour-safe service name no longer than 63 UTF-8 bytes.

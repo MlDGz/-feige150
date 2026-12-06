@@ -2,6 +2,11 @@ import XCTest
 @testable import TDSCarKitCore
 
 final class CarPlaySessionIdentityTests: XCTestCase {
+    func testAirPlaySuffixUsesLastTwoPublicKeyBytes() {
+        XCTAssertEqual(CarPlaySessionIdentity.airPlaySuffix(publicKey: Data([0x01, 0x02, 0xAB, 0xCD])), "ABCD")
+        XCTAssertEqual(CarPlaySessionIdentity.airPlaySuffix(publicKey: Data([0xAB, 0xCD])), "ABCD")
+    }
+
     func testServiceNameRotatesWithSuffix() {
         let first = CarPlaySessionIdentity.serviceName(baseName: "CarWithin", suffix: "A1B2")
         let second = CarPlaySessionIdentity.serviceName(baseName: "CarWithin", suffix: "C3D4")
