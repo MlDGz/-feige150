@@ -2062,7 +2062,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
 
     private func handleInstrumentOutputFailure(_ message: String) {
-        guard running, displayedVideo, outputMode == .feige150 else { return }
+        guard running, outputMode == .feige150 else { return }
+        if message.contains("仪表请求停止投屏") {
+            log(CWL("仪表已退出投屏，自动停止 CarWithin 并清理会话"))
+            stop()
+            return
+        }
+        guard displayedVideo else { return }
         log(CWL("检测到仪表输出断开：{1}", [message]))
         recoverFromInstrumentDisconnect(reason: message)
     }
@@ -2781,7 +2787,7 @@ extension ReceiverViewController {
         eryaControlPortField.text = defaults.string(forKey: motorcycleAddressKey + "-controlPort") ?? String(profile?.eryaControlPort ?? 11113)
         eryaAuxPortField.text = defaults.string(forKey: motorcycleAddressKey + "-auxPort") ?? String(profile?.eryaAuxPort ?? 11114)
         motorcycleAddressField.text = defaults.string(forKey: motorcycleAddressKey) ?? profile?.defaultAddress ?? ""
-        updateMotorcycleStatus(profile == .feige150 ? CWL("飞戈：先开仪表投屏页，再启动；端口不确定时点「端口自检」。") : CWL("新增车型待实测。"))
+        updateMotorcycleStatus(profile == .feige150 ? CWL("飞戈：先在南方智行点导航投屏，再启动；不用时先停止 CarWithin。端口不确定时点「端口自检」。") : CWL("新增车型待实测。"))
     }
     @objc private func saveMotorcycleAddress() {
         guard let key = motorcycleLoadedAddressKey else { return }
