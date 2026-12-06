@@ -16,7 +16,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
-        let navigation = UINavigationController(rootViewController: ReceiverViewController())
+        let receiver = ReceiverViewController()
+        let navigation = UINavigationController(rootViewController: receiver)
         let appearance = UINavigationBarAppearance()
         appearance.configureWithDefaultBackground()
         appearance.titleTextAttributes = [.foregroundColor: UIColor.label]
@@ -26,5 +27,15 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = navigation
         window.makeKeyAndVisible()
         self.window = window
+        if let url = connectionOptions.urlContexts.first?.url {
+            receiver.pendingAutomationURL = url
+        }
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let url = URLContexts.first?.url else { return }
+        let navigation = window?.rootViewController as? UINavigationController
+        let receiver = navigation?.viewControllers.first as? ReceiverViewController
+        receiver?.handleAutomationURL(url)
     }
 }

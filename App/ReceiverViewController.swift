@@ -556,10 +556,15 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var activeCarPlayAddress: String?
     private var lines: [String] = []
     private var launchedTransportTest = false
+    var pendingAutomationURL: URL?
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         if !running { modeChanged() }
+        if let url = pendingAutomationURL {
+            pendingAutomationURL = nil
+            handleAutomationURL(url)
+        }
         #if DEBUG
         if !launchedTransportTest, ProcessInfo.processInfo.arguments.contains("--test-same-device-transport") {
             launchedTransportTest = true
@@ -586,6 +591,24 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             }
         }
         #endif
+    }
+
+    func handleAutomationURL(_ url: URL) {
+        guard url.scheme?.lowercased() == "carwithin" else { return }
+        let command = (url.host ?? url.lastPathComponent ?? "").lowercased()
+        switch command {
+        case "start":
+            guard !running, !waitingForNetwork else { return }
+            log(CWL("自动化：连接仪表热点，启动 CarPlay"))
+            DispatchQueue.main.async { [weak self] in self?.toggleReceiver() }
+        case "stop":
+            guard running || waitingForNetwork else { return }
+            log(CWL("自动化：离开仪表热点，停止 CarPlay"))
+            pendingTransportReuse = false
+            stop()
+        default:
+            break
+        }
     }
 
     override func viewDidLoad() {
