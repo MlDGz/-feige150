@@ -22,17 +22,12 @@ struct ReceiverConfiguration {
     /// HTTPS (WebCodecs) port; nil disables it. Defaults to the HTTP port + 1.
     var secureVideoOutputPort: UInt16?
     let deviceID: String
-    /// Bonjour suffix derived from the persistent AirPlay receiver public key.
-    /// The receiver key and vehicle ID stay stable across restarts; only stale controller
-    /// trust is cleared before a new CarPlay session.
-    var airPlayServiceSuffix: String? = nil
     /// Keep one stable identity. Rotating the underlying iAP2/BT ID after every idle event
     /// leaves multiple stale vehicle records on iOS and can prevent all future connections.
     var carPlayDeviceID: String { deviceID }
-    var carPlayServiceName: String {
-        let suffix = airPlayServiceSuffix ?? deviceID.split(separator: ":").suffix(2).joined()
-        return CarPlaySessionIdentity.serviceName(baseName: name, suffix: suffix)
-    }
+    /// The AirPlay Bonjour name must match the accessory name advertised over iAP2.
+    /// A suffix broke fresh-install discovery: iOS accepted 0x4301 but never opened RTSP.
+    var carPlayServiceName: String { name }
     /// Experimental CarLife output to a head unit; needs H.264 at or below 1920×1080.
     var carLifeEnabled = false
     /// Head unit IPv4 for CarLife discovery; nil sweeps the local network.

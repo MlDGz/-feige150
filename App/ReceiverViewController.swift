@@ -1948,11 +1948,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 log(CWL("无法刷新 AirPlay 会话信任：{1}", [String(describing: error.localizedDescription)]))
                 revealSettings(); statusLabel.text = CWL("无法刷新 AirPlay 会话信任"); return
             }
-            let airPlaySuffix = CarPlaySessionIdentity.airPlaySuffix(publicKey: airPlaySession.signingKey.publicKey.rawRepresentation)
             var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: address,
                 ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone,
                 videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
-                deviceID: ReceiverConfiguration.persistentDeviceID(), airPlayServiceSuffix: airPlaySuffix)
+                deviceID: ReceiverConfiguration.persistentDeviceID())
             if !restartingAutomatically { autoRestarts = 0; lightLevel = 0; reportedScreen = nil; primaryViewer = nil }
             configureDisplay(&config)
             do { try config.validate(requiresWiFiCredentials: requiresWiFiCredentials) } catch {
