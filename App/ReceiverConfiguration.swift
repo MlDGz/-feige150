@@ -22,8 +22,9 @@ struct ReceiverConfiguration {
     /// HTTPS (WebCodecs) port; nil disables it. Defaults to the HTTP port + 1.
     var secureVideoOutputPort: UInt16?
     let deviceID: String
-    /// Per-session AirPlay suffix. The vehicle ID remains stable; only the AirPlay
-    /// pairing session and its Bonjour name change when CarPlay starts again.
+    /// Bonjour suffix derived from the persistent AirPlay receiver public key.
+    /// The receiver key and vehicle ID stay stable across restarts; only stale controller
+    /// trust is cleared before a new CarPlay session.
     var airPlayServiceSuffix: String? = nil
     /// Keep one stable identity. Rotating the underlying iAP2/BT ID after every idle event
     /// leaves multiple stale vehicle records on iOS and can prevent all future connections.

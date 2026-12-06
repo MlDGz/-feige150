@@ -8,8 +8,8 @@ public enum CarPlaySessionIdentity {
         String(UUID().uuidString.prefix(8)).uppercased()
     }
 
-    /// Uses the AirPlay public key so every new pairing session also gets a new
-    /// Bonjour name, without changing the vehicle identity stored by iOS.
+    /// Uses the persistent AirPlay public key so the Bonjour suffix follows the stable
+    /// receiver identity, without changing the vehicle ID stored by iOS.
     public static func airPlaySuffix(publicKey: Data) -> String {
         String(publicKey.suffix(2).map { String(format: "%02X", $0) }.joined())
     }

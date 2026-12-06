@@ -1941,11 +1941,11 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             }
             let airPlaySession: AirPlayCredentials
             do {
-                airPlaySession = try AirPlayCredentials.rotateForNewSession()
-                log(CWL("本轮 AirPlay 配对身份已刷新；车辆 ID 保持不变"))
+                airPlaySession = try AirPlayCredentials.refreshSessionTrust()
+                log(CWL("AirPlay 控制器信任已刷新；接收端身份和车辆 ID 保持不变"))
             } catch {
-                log(CWL("无法刷新 AirPlay 配对身份：{1}", [String(describing: error.localizedDescription)]))
-                revealSettings(); statusLabel.text = CWL("无法刷新 AirPlay 配对身份"); return
+                log(CWL("无法刷新 AirPlay 会话信任：{1}", [String(describing: error.localizedDescription)]))
+                revealSettings(); statusLabel.text = CWL("无法刷新 AirPlay 会话信任"); return
             }
             let airPlaySuffix = CarPlaySessionIdentity.airPlaySuffix(publicKey: airPlaySession.signingKey.publicKey.rawRepresentation)
             var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: address,
