@@ -218,6 +218,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var lightLevel = 0
     private var restartingAutomatically = false
     private var pendingRestartReason: String?
+    private var iAP2TeardownGeneration = UUID()
+    private var iAP2TeardownTask: DispatchWorkItem?
     private let appearanceControl = ChoiceMenu(items: ReceiverConfiguration.Appearance.allCases.map(\.title))
     /// CarPlay keys under the inline video.
     private let controlBar = UIStackView()
@@ -1840,6 +1842,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
     @objc private func toggleReceiver() {
+        iAP2TeardownTask?.cancel(); iAP2TeardownTask = nil; iAP2TeardownGeneration = UUID()
         if running || waitingForNetwork { stop(); return }
         // 首次连接（还没有学习值）先探测一次仪表尺寸，避免用默认 480×624 渲染导致全程缩放。
         // 探测最多 6 秒就强制释放 10921（probeDashboardSizeCore 里做了超时），
@@ -2106,7 +2109,21 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         hideFullscreen(); videoActions.isHidden = true; controlBar.isHidden = true
         displayedVideo = false; didRequestImmediatePiP = false
         videoSurface.reset(); inlineVideoContainer.isHidden = true
-        receiver.onListening = nil; bluetooth.stop(); sameDevice.stop(); controlBrowser.stop(); receiver.stop()
+        receiver.onListening = nil; bluetooth.stop(); controlBrowser.stop()
+        // AirPlay must close first. Destroying the iAP2 endpoint immediately leaves iOS with
+        // a stale active CarPlay session after idle/background stops.
+        sameDevice.deactivate()
+        receiver.stop()
+        iAP2TeardownTask?.cancel()
+        let teardownGeneration = UUID(); iAP2TeardownGeneration = teardownGeneration
+        let teardown = DispatchWorkItem { [weak self] in
+            guard let self, self.iAP2TeardownGeneration == teardownGeneration else { return }
+            self.sameDevice.stop()
+            self.iAP2TeardownTask = nil
+            self.log(CWL("iAP2 配件连接已释放"))
+        }
+        iAP2TeardownTask = teardown
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85, execute: teardown)
         receiverBrowser.stop()
         modeControl.isEnabled = true
         UIApplication.shared.isIdleTimerDisabled = false; setEditing(true)

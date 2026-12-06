@@ -53,6 +53,7 @@ final class NativeReceiver {
     private var displaySize: (width: Int, height: Int)?
     private var nightMode: Bool?
     private var generation = UUID()
+    private var stopInProgress = false
     private var airPlayIdentity: AirPlayCredentials?
     private var mediaFrameCount = 0
     private var mediaKeyframeCount = 0
@@ -108,7 +109,9 @@ final class NativeReceiver {
         let listening = onListening
         queue.async { [weak self] in
             guard let self else { return }
+            self.stopInProgress = false
             self.stopOnQueue()
+            self.stopInProgress = false
             self.videoOutput.onLog = { [weak self] in self?.log($0) }
             self.videoOutput.onAirPlayReady = { [weak self] id in
                 DispatchQueue.main.async { [weak self] in self?.onAirPlayReady?(id) }
@@ -250,12 +253,9 @@ final class NativeReceiver {
         let generation = self.generation
         do {
             let candidate = try NWListener(using: .tcp, on: port.flatMap(NWEndpoint.Port.init(rawValue:)) ?? .any)
-            // iOS may keep the previous CarPlay session cached under the same Bonjour name.
-            // Rotate only the advertised service name so every start is rediscovered, while
-            // keeping the MFi device ID and AirPlay pairing key stable.
-            let sessionSuffix = configuration.sessionSuffix
-            let serviceName = CarPlaySessionIdentity.serviceName(baseName: configuration.name, suffix: sessionSuffix)
-            self.log(CWL("CarPlay 会话标识：{1}", [sessionSuffix]))
+            // Keep the advertised identity stable. Session teardown, not identity rotation,
+            // is what makes iOS release the previous CarPlay session.
+            let serviceName = configuration.name
             let readyLock = NSLock()
             var readyNotified = false
             let notifyReady: (UInt16) -> Bool = { actualPort in
@@ -433,6 +433,8 @@ final class NativeReceiver {
         (try? AnnexB.units(in: accessUnit))?.contains { codec.isRandomAccess($0) } ?? false
     }
     private func stopOnQueue() {
+        guard !stopInProgress else { return }
+        stopInProgress = true
         DispatchQueue.main.async { [weak self] in self?.discoveryService?.stop(); self?.discoveryService = nil }
         generation = UUID(); listener?.cancel(); listener = nil
         videoOutput.stop()
@@ -455,9 +457,31 @@ final class NativeReceiver {
         localSkipping = false; keyframeWantedSince = nil; keyframeLastSent = nil; keyframeAttempts = 0
         mediaFrameCount = 0; mediaKeyframeCount = 0
         touchSlots.reset()
-        for connection in connections.values { connection.cancel() }
-        connections.removeAll()
-        sessions.values.forEach { $0.media?.stop() }; sessions.removeAll()
+
+        // Tell iOS to end the AirPlay/CarPlay session before the iAP2 endpoint is destroyed.
+        // The old order (iAP2 first, RTSP second) left iOS believing a session was still active.
+        let closing = Array(connections)
+        for (id, connection) in closing {
+            guard let state = sessions[id] else { continue }
+            state.terminating = true
+            state.media?.stop(); state.media = nil
+            guard let cipher = state.cipher, state.controlAnnounced else { continue }
+            state.controlCSeq += 1
+            let request = CarPlaySessionTermination.request(target: state.sessionTarget ?? "", cseq: state.controlCSeq)
+            let wire = (try? cipher.encrypt(request)) ?? request
+            connection.send(content: wire, completion: .contentProcessed { [weak self] error in
+                if let error { self?.log(CWL("CarPlay 结束通知发送失败：{1}", [String(describing: error.localizedDescription)])) }
+            })
+            log(CWL("已发送 CarPlay 结束通知（TEARDOWN），先释放 AirPlay 会话"))
+        }
+        queue.asyncAfter(deadline: .now() + 0.65) { [weak self] in
+            guard let self else { return }
+            for (id, connection) in closing {
+                connection.cancel()
+                self.connections.removeValue(forKey: id)
+                self.sessions.removeValue(forKey: id)
+            }
+        }
     }
     private final class SessionState {
         var parser = RTSPParser()
@@ -468,6 +492,9 @@ final class NativeReceiver {
         var media: CarPlayMediaSession?
         var peerAddress = ""
         var controlAnnounced = false
+        var controlCSeq = 0
+        var sessionTarget: String?
+        var terminating = false
         init(credentials: AirPlayCredentials?) {
             if let credentials {
                 setup = PairSetup(identifier: credentials.identifier, signingKey: credentials.signingKey) {
@@ -482,7 +509,7 @@ final class NativeReceiver {
     private func receive(_ connection: NWConnection, id: UUID, state: SessionState,
                          configuration: ReceiverConfiguration, identity: AccessoryIdentity) {
         connection.receive(minimumIncompleteLength: 1, maximumLength: 32768) { [weak self] data, _, complete, error in
-            guard let self, self.connections[id] != nil else { return }
+            guard let self, !state.terminating, self.connections[id] != nil else { return }
             do {
                 if let data, !data.isEmpty {
                     if !state.controlAnnounced {
@@ -525,6 +552,7 @@ final class NativeReceiver {
             guard state.cipher != nil, state.authenticated, let secret = state.verify?.mediaSecret else {
                 throw ProtocolError.malformed(CWL("在配件会话通过验证前收到 SETUP"))
             }
+            state.sessionTarget = request.target
             if state.media == nil {
                 let media = CarPlayMediaSession(queue: queue, secret: secret, peerAddress: state.peerAddress,
                                                 audioEnabled: configuration.audioEnabled, hevc: configuration.videoCodec == .h265)

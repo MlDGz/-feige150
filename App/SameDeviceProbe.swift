@@ -71,11 +71,15 @@ final class SameDeviceProbe {
             }
         } catch { finish(CWL("本机传输失败：{1}", [String(describing: error.localizedDescription)])) }
     }
-    func stop() {
-        active = false; generation = UUID(); transport.stop(); transport.onData = nil; parser = IAP2Parser()
+    /// Stop processing iAP2 immediately but keep the transport alive until AirPlay has closed.
+    func deactivate() {
+        active = false; generation = UUID(); parser = IAP2Parser()
         identity = nil; configuration = nil; messageBytes = Data(); sequence = 0x10; acknowledgement = 0
         session = 1; lastPayloadSequence = nil; linked = false; authenticated = false; identified = false; requested = false; sessionRequestCount = 0; controlConnected = false
         carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; skipLegacyWiFi = false; useEmptySessionPassword = false; useLoopbackSessionAddress = false; airPlayPublicKeyHex = ""
+    }
+    func stop() {
+        deactivate(); transport.stop(); transport.onData = nil
     }
     func didConnectControl() {
         guard active else { return }
