@@ -141,24 +141,6 @@ enum WiFiCredentials {
 
 /// Persistent receiver key, independent of the accessory certificate identity.
 final class AirPlayCredentials {
-    private static let resetKey = "airPlayIdentityResetV2"
-
-    /// Run once per install/update migration. Deleting and reinstalling the app clears
-    /// UserDefaults, so a fresh install always gets a fresh AirPlay pairing identity.
-    static func resetForNewInstallIfNeeded() -> Bool {
-        guard !UserDefaults.standard.bool(forKey: resetKey) else { return false }
-        let identityQuery: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "local.tds.carkit.airplay", kSecAttrAccount as String: "identity"]
-        let controllerQuery: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "local.tds.carkit.controllers"]
-        let identityStatus = SecItemDelete(identityQuery as CFDictionary)
-        let controllerStatus = SecItemDelete(controllerQuery as CFDictionary)
-        guard identityStatus == errSecSuccess || identityStatus == errSecItemNotFound,
-              controllerStatus == errSecSuccess || controllerStatus == errSecItemNotFound else { return false }
-        UserDefaults.standard.set(true, forKey: resetKey)
-        return true
-    }
-
     /// Clears stale controller trust from the previous dropped session, but keeps the receiver
     /// signing key and identifier persistent. Rotating the receiver key too made iOS treat the
     /// stable vehicle as a different receiver and aborted pair-setup after the first TLV message.

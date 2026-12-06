@@ -139,23 +139,50 @@ struct ReceiverConfiguration {
     }
 
     private static let rotateIdentityKey = "rotateCarPlayIdentityOnNextStart"
-    private static let deviceIDMigrationKey = "stableDeviceIDV2"
+    private static let legacyDeviceIDKey = "receiverDeviceID"
+    private static let deviceIDService = "local.tds.carkit.deviceid"
+    private static let deviceIDAccount = "receiver"
 
+    /// Keep the vehicle identity in the Keychain so deleting and reinstalling the app does
+    /// not create another stale car record on iOS. UserDefaults is only a migration fallback.
     static func persistentDeviceID() -> String {
         // Discard the experimental rotation flag left by 1.2.28/1.2.29.
         UserDefaults.standard.removeObject(forKey: rotateIdentityKey)
-        // One-time migration to a fresh stable identity. Reinstalling the app clears
-        // UserDefaults and therefore performs the same clean migration again.
-        if !UserDefaults.standard.bool(forKey: deviceIDMigrationKey) {
-            let value = generateDeviceID()
-            UserDefaults.standard.set(value, forKey: "receiverDeviceID")
-            UserDefaults.standard.set(true, forKey: deviceIDMigrationKey)
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: deviceIDService, kSecAttrAccount as String: deviceIDAccount,
+            kSecAttrSynchronizable as String: false]
+        var lookup = query; lookup[kSecReturnData as String] = true
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(lookup as CFDictionary, &result)
+        if status == errSecSuccess, let data = result as? Data,
+           let value = String(data: data, encoding: .utf8), isValidDeviceID(value) {
+            UserDefaults.standard.set(value, forKey: legacyDeviceIDKey)
             return value
         }
-        if let existing = UserDefaults.standard.string(forKey: "receiverDeviceID") { return existing }
+        if let legacy = UserDefaults.standard.string(forKey: legacyDeviceIDKey), isValidDeviceID(legacy) {
+            _ = saveDeviceID(legacy, query: query)
+            return legacy
+        }
         let value = generateDeviceID()
-        UserDefaults.standard.set(value, forKey: "receiverDeviceID")
+        _ = saveDeviceID(value, query: query)
+        UserDefaults.standard.set(value, forKey: legacyDeviceIDKey)
         return value
+    }
+
+    private static func saveDeviceID(_ value: String, query: [String: Any]) -> Bool {
+        let data = Data(value.utf8)
+        let attributes: [String: Any] = [kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        let status = SecItemAdd(query.merging(attributes) { _, new in new } as CFDictionary, nil)
+        if status == errSecDuplicateItem {
+            return SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary) == errSecSuccess
+        }
+        return status == errSecSuccess
+    }
+
+    private static func isValidDeviceID(_ value: String) -> Bool {
+        let parts = value.split(separator: ":")
+        return parts.count == 6 && parts.allSatisfy { $0.count == 2 && UInt8($0, radix: 16) != nil }
     }
 
     private static func generateDeviceID() -> String {
