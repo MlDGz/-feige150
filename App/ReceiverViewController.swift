@@ -1024,7 +1024,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         sameDevice.onFinished = { [weak self] message in
             guard let self else { return }
             if self.outputMode == .feige150, message.contains("CarPlay 控制连接未建立"), self.autoRestarts < 2 {
-                ReceiverConfiguration.rotateIdentityOnNextStart()
                 self.statusLabel.text = message
                 self.requestRestart(reason: CWL("无线 CarPlay 回连超时，自动重试（{1}/2）", [String(describing: self.autoRestarts + 1)]))
                 return
@@ -1937,12 +1936,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 waitForLocalNetwork(waitingForVehicle: false)
                 return
             }
-            let nextIdentity = ReceiverConfiguration.identityForNextStart()
-            if nextIdentity.rotated { log(CWL("检测到上次仪表掉电、闲置或后台断开，本次使用新的 CarPlay 车辆身份")) }
             var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: address,
                 ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone,
                 videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
-                deviceID: nextIdentity.deviceID)
+                deviceID: ReceiverConfiguration.persistentDeviceID())
             if !restartingAutomatically { autoRestarts = 0; lightLevel = 0; reportedScreen = nil; primaryViewer = nil }
             configureDisplay(&config)
             do { try config.validate(requiresWiFiCredentials: requiresWiFiCredentials) } catch {
@@ -1983,12 +1980,10 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         guard let identity else { return }
         let addresses = ReceiverConfiguration.localIPv4Addresses()
         if !addresses.contains(ipField.text ?? "") { ipField.text = browserAddress ?? addresses.first }
-        let nextIdentity = ReceiverConfiguration.identityForNextStart()
-        if nextIdentity.rotated { log(CWL("检测到上次闲置或后台断开，本次使用新的 CarPlay 车辆身份")) }
         var config = ReceiverConfiguration(name: nameField.text ?? "CarWithin", address: ipField.text ?? "",
             ssid: ssidField.text ?? "", password: password, wifiChannel: channel, audioEnabled: soundOutput != .phone,
             videoOutputPort: outputPort, secureVideoOutputPort: httpsPort,
-            deviceID: nextIdentity.deviceID)
+            deviceID: ReceiverConfiguration.persistentDeviceID())
         configureDisplay(&config)
         do { try config.validate(requiresWiFiCredentials: needsNetworkDetails) } catch {
             statusLabel.text = error.localizedDescription
@@ -2050,12 +2045,11 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
 
     private func recoverFromInstrumentDisconnect(reason: String) {
         guard running else { return }
-        ReceiverConfiguration.rotateIdentityOnNextStart()
         let restartReason = CWL("仪表掉电或网络断开（{1}），重新建立 CarPlay 会话", [reason])
         if autoRestartSwitch.isOn, autoRestarts < 2 {
             requestRestart(reason: restartReason)
         } else {
-            log(CWL("仪表连接已断开，停止 CarPlay；下次启动将使用新车辆身份"))
+            log(CWL("仪表连接已断开，停止 CarPlay；下次启动将使用稳定车辆身份"))
             stop()
         }
     }
@@ -2120,9 +2114,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
 
     private func stop(keepVehicleNavigation: Bool = false) {
-        if UIApplication.shared.applicationState == .background {
-            ReceiverConfiguration.rotateIdentityOnNextStart()
-        }
         // 用户主动停止后，允许下次启动重新尝试自动探测。
         probeSkipped = false
         instrumentAutoStartGeneration = UUID()

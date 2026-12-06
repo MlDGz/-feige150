@@ -22,13 +22,10 @@ struct ReceiverConfiguration {
     /// HTTPS (WebCodecs) port; nil disables it. Defaults to the HTTP port + 1.
     var secureVideoOutputPort: UInt16?
     let deviceID: String
-    /// The iAP2 transport ID and CarPlay device ID must always match. After an idle/background
-    /// disconnect the next start rotates both, so iOS treats the receiver as a fresh car.
+    /// Keep one stable identity. Rotating the underlying iAP2/BT ID after every idle event
+    /// leaves multiple stale vehicle records on iOS and can prevent all future connections.
     var carPlayDeviceID: String { deviceID }
-    var carPlayServiceName: String {
-        let suffix = deviceID.split(separator: ":").last.map(String.init) ?? ""
-        return CarPlaySessionIdentity.serviceName(baseName: name, suffix: suffix)
-    }
+    var carPlayServiceName: String { name }
     /// Experimental CarLife output to a head unit; needs H.264 at or below 1920×1080.
     var carLifeEnabled = false
     /// Head unit IPv4 for CarLife discovery; nil sweeps the local network.
@@ -142,25 +139,12 @@ struct ReceiverConfiguration {
     private static let rotateIdentityKey = "rotateCarPlayIdentityOnNextStart"
 
     static func persistentDeviceID() -> String {
+        // Discard the experimental rotation flag left by 1.2.28/1.2.29.
+        UserDefaults.standard.removeObject(forKey: rotateIdentityKey)
         if let existing = UserDefaults.standard.string(forKey: "receiverDeviceID") { return existing }
         let value = generateDeviceID()
         UserDefaults.standard.set(value, forKey: "receiverDeviceID")
         return value
-    }
-
-    /// Marks the next start as a recovery from an idle/background disconnect. The new ID is
-    /// persisted only when consumed, so ordinary foreground stops keep the same car identity.
-    static func rotateIdentityOnNextStart() {
-        UserDefaults.standard.set(true, forKey: rotateIdentityKey)
-    }
-
-    static func identityForNextStart() -> (deviceID: String, rotated: Bool) {
-        let rotated = UserDefaults.standard.bool(forKey: rotateIdentityKey)
-        UserDefaults.standard.removeObject(forKey: rotateIdentityKey)
-        guard rotated else { return (persistentDeviceID(), false) }
-        let value = generateDeviceID()
-        UserDefaults.standard.set(value, forKey: "receiverDeviceID")
-        return (value, true)
     }
 
     private static func generateDeviceID() -> String {
