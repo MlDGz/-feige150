@@ -134,12 +134,8 @@ final class SameDeviceProbe {
         deactivate()
         if shouldNotifyCarKit, let hostIdentifier {
             do {
-                let notified = try DirectAccessoryTransport.notifyCarPlaySessionStopped(hostIdentifier: hostIdentifier)
-                if notified {
-                    onLog?(CWL("CarKit 会话清理接口已调用（host={1}）", [hostIdentifier]))
-                } else {
-                    onLog?(CWL("CarKit 会话清理接口未执行"))
-                }
+                try DirectAccessoryTransport.notifyCarPlaySessionStopped(hostIdentifier: hostIdentifier)
+                onLog?(CWL("CarKit 会话清理接口已调用（host={1}）", [hostIdentifier]))
             } catch {
                 onLog?(CWL("CarKit 会话清理接口不可用：{1}", [error.localizedDescription]))
             }
