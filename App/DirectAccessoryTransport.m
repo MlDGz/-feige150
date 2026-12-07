@@ -92,30 +92,6 @@ static BOOL HasMethod(id object, NSString *name, NSUInteger arguments) {
         return Failed(error, [NSString stringWithFormat:@"CoreAccessories write exception: %@", exception.name]);
     }
 }
-+ (BOOL)notifyCarPlaySessionStoppedWithHostIdentifier:(NSString *)identifier error:(NSError **)error {
-    if (identifier.length == 0) return Failed(error, @"CarKit session host identifier is empty.");
-#if TARGET_OS_MACCATALYST || TARGET_OS_SIMULATOR
-    return Failed(error, @"CarKit session cleanup requires a physical iPhone.");
-#else
-    @try {
-        Class cls = NSClassFromString(@"CARSessionRequestClient");
-        if (!cls) {
-            [[NSBundle bundleWithPath:@"/System/Library/PrivateFrameworks/CarKit.framework"] load];
-            cls = NSClassFromString(@"CARSessionRequestClient");
-        }
-        if (!cls || !HasMethod(cls, @"sharedClient", 0))
-            return Failed(error, @"CarKit CARSessionRequestClient is unavailable on this iOS build.");
-        id client = ((id (*)(id, SEL))objc_msgSend)(cls, NSSelectorFromString(@"sharedClient"));
-        if (!client || !HasMethod(client, @"stoppedSessionForHostIdentifier:", 1))
-            return Failed(error, @"CarKit stoppedSessionForHostIdentifier: is unavailable or has changed.");
-        ((void (*)(id, SEL, id))objc_msgSend)(client,
-            NSSelectorFromString(@"stoppedSessionForHostIdentifier:"), identifier);
-        return YES;
-    } @catch (NSException *exception) {
-        return Failed(error, [NSString stringWithFormat:@"CarKit session cleanup exception: %@", exception.name]);
-    }
-#endif
-}
 - (void)stop {
     self.generation = nil;
     @try {

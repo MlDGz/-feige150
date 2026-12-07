@@ -135,17 +135,20 @@ final class MotorcycleOutput {
                     while active {
                         try erya?.checkHealth(); try yunmo?.checkHealth(); try thinker?.checkHealth(); try shouqu?.checkHealth()
                         let now = ProcessInfo.processInfo.systemUptime
-                        if let erya, eryaH264, now >= nextHeartbeat {
+                        // 心跳/健康检查：官方 ScreenRecorder 首帧后每 2 秒发送 WIDTH_HEIGHT（功能 6）。
+                        // JPEG 与 H.264 模式都保持这条心跳，防止车机把静默控制通道判为失联。
+                        if let erya, now >= nextHeartbeat {
                             try erya.sendWidthHeight(width: encodeWidth, height: encodeHeight)
                             nextHeartbeat = now + 2
                         }
                         let ready = queue.sync { latest != nil }
                         if !ready {
-                            // CarPlay 从认证到出画要 3–8 秒，飞戈这类车机 3 秒收不到帧就主动断开。
-                            // 出画之前按 2 FPS 补发同尺寸、同编码的占位帧保活。
+                            // CarPlay 从认证到出画要 3–8 秒，飞戈这类车机收不到帧就会主动断开。
+                            // 出画之前按 200ms（5 FPS）节奏补发同尺寸、同编码的占位帧保活，
+                            // 与 CarWithin-feige150（gcjer）实测有效的节奏一致。
                             guard let erya else { Thread.sleep(forTimeInterval: 0.05); continue }
                             guard now >= nextPlaceholder else { Thread.sleep(forTimeInterval: 0.05); continue }
-                            nextPlaceholder = now + 0.5
+                            nextPlaceholder = now + 0.2
                             if eryaH264 {
                                 guard let data = try queue.sync(execute: { try placeholderH264(at: now) }) else { continue }
                                 try erya.waitWritable()

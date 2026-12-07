@@ -484,6 +484,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private var airPlayItemObservation: NSKeyValueObservation?
     private var airPlayHealthTimer: Timer?
     private var airPlayLastVideoAt: TimeInterval?
+    // 1.2.41 帧看门狗：长时间收不到 CarPlay 新画面时判定 iOS 会话卡死并自动恢复（限 2 次）。
+    private var frameWatchdogTimer: Timer?
+    private var instrumentLastVideoAt: TimeInterval?
     private var airPlayWaitingSince: TimeInterval?
     private var airPlaySourceWasStale = false
     private var airPlayTimeObservation: NSKeyValueObservation?
@@ -895,6 +898,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         receiver.onControlConnected = { [weak self] in self?.sameDevice.didConnectControl() }
         receiver.onVideo = { [weak self] data, codec in
             guard let self, self.running else { return }
+            self.instrumentLastVideoAt = ProcessInfo.processInfo.systemUptime
             if self.outputMode == .airPlay { self.airPlayLastVideoAt = ProcessInfo.processInfo.systemUptime }
             // Nothing local is visible in the background without PiP: save the decoding work.
             // The browser output is fed before this callback and keeps running.
@@ -2010,6 +2014,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             }
             prepareExternalOutput(configuration: config)
             receiver.start(configuration: config, identity: identity, preferredViewer: primaryViewer)
+            startFrameWatchdog()
             watchStartupAddress(address)
             return
         }
@@ -2085,11 +2090,37 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         recoverFromInstrumentDisconnect(reason: CWL("Wi-Fi 地址从 {1} 变为 {2}", [activeAddress, currentAddress]))
     }
 
+    // 1.2.41 帧看门狗：出画后长时间收不到新画面，判定 iOS 会话卡死，走“断开即摘”恢复（限 2 次）。
+    private func startFrameWatchdog() {
+        frameWatchdogTimer?.invalidate()
+        instrumentLastVideoAt = ProcessInfo.processInfo.systemUptime
+        frameWatchdogTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            self?.frameWatchdogTick()
+        }
+    }
+
+    private func frameWatchdogTick() {
+        guard running, outputMode == .feige150 else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        // 后台挂起期间计时器与帧回调都可能停摆，回前台以当前时间为基线，避免误判。
+        guard UIApplication.shared.applicationState == .active else {
+            instrumentLastVideoAt = now; return
+        }
+        guard displayedVideo, let last = instrumentLastVideoAt, now - last > 10 else { return }
+        instrumentLastVideoAt = now
+        log(CWL("帧看门狗：{1} 秒未收到新画面，判定 CarPlay 会话卡死，自动恢复", [String(Int(now - last))]))
+        recoverFromInstrumentDisconnect(reason: CWL("帧看门狗：{1} 秒未收到新画面", [String(Int(now - last))]))
+    }
+
     private func recoverFromInstrumentDisconnect(reason: String) {
         guard running else { return }
         let restartReason = CWL("仪表掉电或网络断开（{1}），重新建立 CarPlay 会话", [reason])
         if autoRestartSwitch.isOn, autoRestarts < 2 {
-            requestRestart(reason: restartReason, preserveTransport: true)
+            // 1.2.41 断开即摘：立即销毁 iAP2 配件端点（等同划掉 App），
+            // 让 iOS 自行清掉残留会话；重连时重建全新端点，不再保留旧端点。
+            sameDevice.stop()
+            log(CWL("断开即摘：已立即释放 iAP2 配件端点，重连时重建全新会话"))
+            requestRestart(reason: restartReason)
         } else {
             log(CWL("仪表连接已断开，停止 CarPlay；下次启动将使用稳定车辆身份"))
             stop()
@@ -2172,6 +2203,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         airPlayTimeObservation = nil
         airPlayHealthTimer?.invalidate(); airPlayHealthTimer = nil
         airPlayLastVideoAt = nil; airPlayWaitingSince = nil
+        frameWatchdogTimer?.invalidate(); frameWatchdogTimer = nil
+        instrumentLastVideoAt = nil
         airPlaySourceWasStale = false
         airPlayPlayer?.pause()
         airPlayPlayer?.replaceCurrentItem(with: nil)
