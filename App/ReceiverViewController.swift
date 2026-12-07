@@ -2787,7 +2787,7 @@ extension ReceiverViewController {
         eryaControlPortField.text = defaults.string(forKey: motorcycleAddressKey + "-controlPort") ?? String(profile?.eryaControlPort ?? 11113)
         eryaAuxPortField.text = defaults.string(forKey: motorcycleAddressKey + "-auxPort") ?? String(profile?.eryaAuxPort ?? 11114)
         motorcycleAddressField.text = defaults.string(forKey: motorcycleAddressKey) ?? profile?.defaultAddress ?? ""
-        updateMotorcycleStatus(profile == .feige150 ? CWL("飞戈：先在南方智行点导航投屏，再启动；不用时先停止 CarWithin。端口不确定时点「端口自检」。") : CWL("新增车型待实测。"))
+        updateMotorcycleStatus(profile == .feige150 ? CWL("飞戈：先用南方智行连接车机 Wi-Fi，连上后可划掉南方智行；再启动 CarWithin。不用时先停止 CarWithin。端口不确定时点「端口自检」。") : CWL("新增车型待实测。"))
     }
     @objc private func saveMotorcycleAddress() {
         guard let key = motorcycleLoadedAddressKey else { return }

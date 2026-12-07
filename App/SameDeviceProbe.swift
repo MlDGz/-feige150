@@ -29,6 +29,7 @@ final class SameDeviceProbe {
     private var useEmptySessionPassword = false
     private var useLoopbackSessionAddress = false
     private var airPlayPublicKeyHex = ""
+    private var lastCarPlayHostIdentifier: String?
     var onLog: ((String) -> Void)?
     var onFinished: ((String) -> Void)?
     var onStage: ((String) -> Void)?
@@ -128,10 +129,27 @@ final class SameDeviceProbe {
         carPlayAvailabilitySeen = false; wirelessCarPlayEnabled = nil; legacyWiFiSent = false; skipLegacyWiFi = false; useEmptySessionPassword = false; useLoopbackSessionAddress = false; airPlayPublicKeyHex = ""
     }
     func stop() {
-        deactivate(); transport.stop(); transport.onData = nil
+        let hostIdentifier = lastCarPlayHostIdentifier
+        let shouldNotifyCarKit = hostIdentifier != nil && transport.active
+        deactivate()
+        if shouldNotifyCarKit, let hostIdentifier {
+            do {
+                let notified = try DirectAccessoryTransport.notifyCarPlaySessionStopped(hostIdentifier: hostIdentifier)
+                if notified {
+                    onLog?(CWL("CarKit 会话清理接口已调用（host={1}）", [hostIdentifier]))
+                } else {
+                    onLog?(CWL("CarKit 会话清理接口未执行"))
+                }
+            } catch {
+                onLog?(CWL("CarKit 会话清理接口不可用：{1}", [error.localizedDescription]))
+            }
+        }
+        lastCarPlayHostIdentifier = nil
+        transport.stop(); transport.onData = nil
     }
     func didConnectControl() {
         guard active else { return }
+        lastCarPlayHostIdentifier = configuration?.carPlayDeviceID
         controlConnected = true
         stage(CWL("CarPlay 控制连接已建立，正在协商会话"))
     }

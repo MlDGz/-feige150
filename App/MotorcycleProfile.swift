@@ -58,14 +58,14 @@ enum MotorcycleProfile: String, CaseIterable {
     var instructions: String {
         var text: String
         if self == .feige150 {
-            text = CWL("飞戈 150 Pro 走 Erya 投屏。先在手机上打开「南方智行」并点击「导航投屏」，等 iPhone 加入车机 Wi-Fi（本机为 192.168.1.x），再点「启动 CarPlay」。不用时先在这里停止 CarPlay，再退出南方智行投屏。")
+            text = CWL("飞戈 150 Pro 走 Erya 投屏。先用「南方智行」连接车机 Wi-Fi，连上后可以把南方智行划掉；车机热点和 11111/11113 端口不会因此关闭。然后点「启动 CarPlay」。不用时先在 CarWithin 停止 CarPlay。")
         } else if self == .shouqu {
             text = CWL("首驱 480×208 已收到实车投屏成功反馈。先让 iPhone 加入仪表 Wi-Fi，启动仪表互联页面，再在这里启动 CarPlay。声音沿用 iPhone 或蓝牙。")
         } else {
             text = CWL("此车型尚未通过 CarWithin 实车验证。先让 iPhone 加入仪表 Wi-Fi，启动仪表互联页面，再在这里启动 CarPlay。声音沿用 iPhone 或蓝牙。")
         }
         if self == .feige150 {
-            text += "\n" + CWL("默认车机 192.168.1.1：画面 11111、控制 11113。11114 是官方 App 同时使用的第三条通道，当前只做端口自检，不参与投屏。车机 Wi-Fi 在退出南方智行投屏后可能仍存在，因此不要用 Wi-Fi 断开判断投屏已停止；不用时先在 CarWithin 停止。官方「南方智行」会占用车机连接，测试前先在手机上强制停止它。启动后若长时间停在「正在连接」，先点下方「端口自检」确认三个端口，再导出诊断日志。")
+            text += "\n" + CWL("默认车机 192.168.1.1：画面 11111、控制 11113。11114 是官方 App 同时使用的第三条通道，当前只做端口自检，不参与投屏。南方智行只负责连接车机 Wi-Fi，连上后即可划掉；不要用退出南方智行或 Wi-Fi 断开判断投屏已停止。不用时先在 CarWithin 停止。启动后若长时间停在「正在连接」，先点下方「端口自检」确认三个端口，再导出诊断日志。")
         }
         if self == .koveInstrument {
             text += "\n" + CWL("适用于官方凯越 App 的 Wi-Fi 仪表方案，尚未确认具体车型。先手动加入仪表 Wi-Fi，IP 与端口按仪表二维码填写；默认画面端口 11111、控制端口 11113。仅支持 JPEG 420，暂不包含蓝牙配网、二维码扫描和车把控制。测试后请导出诊断日志，并反馈车型、仪表固件及官方 App 是否能投屏。")
