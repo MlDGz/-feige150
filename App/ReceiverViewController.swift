@@ -4036,6 +4036,7 @@ final class CoffeePageController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        overrideUserInterfaceStyle = .light
         title = CWL("适配不易 自愿打赏❤️")
         view.backgroundColor = .systemGroupedBackground
 
