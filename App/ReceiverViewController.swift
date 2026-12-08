@@ -200,12 +200,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let autoRestartSwitch = UISwitch()
     /// 1.2.44 启动重置序列：每次启动先关 7000 监听与 Bonjour，停 1 秒再重开。
     private let bootResetSwitch = UISwitch()
-    private let skipLegacyWiFiSwitch = UISwitch()
-    private let emptySessionPasswordSwitch = UISwitch()
-    private let loopbackSessionAddressSwitch = UISwitch()
-    private static let skipLegacyWiFiKey = "feigeSkipLegacyWiFi"
-    private static let emptySessionPasswordKey = "feigeEmptySessionPassword"
-    private static let loopbackSessionAddressKey = "feigeLoopbackSessionAddress"
     private let performanceControl = ChoiceMenu(items: BrowserPerformance.allCases.map(\.title))
     private let showTouchesSwitch = UISwitch()
     private let carButtonSwitch = UISwitch()
@@ -1278,21 +1272,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         log(verboseLogSwitch.isOn ? CWL("详细日志已开启") : CWL("详细日志已关闭"))
     }
 
-    @objc private func skipLegacyWiFiChanged() {
-        UserDefaults.standard.set(skipLegacyWiFiSwitch.isOn, forKey: Self.skipLegacyWiFiKey)
-        log(skipLegacyWiFiSwitch.isOn ? CWL("飞戈：已启用跳过 0x5703") : CWL("飞戈：已恢复发送 0x5703"))
-    }
-
-    @objc private func emptySessionPasswordChanged() {
-        UserDefaults.standard.set(emptySessionPasswordSwitch.isOn, forKey: Self.emptySessionPasswordKey)
-        log(emptySessionPasswordSwitch.isOn ? CWL("飞戈诊断：0x4301 将使用空密码") : CWL("飞戈诊断：0x4301 将使用已保存密码"))
-    }
-
-    @objc private func loopbackSessionAddressChanged() {
-        UserDefaults.standard.set(loopbackSessionAddressSwitch.isOn, forKey: Self.loopbackSessionAddressKey)
-        log(loopbackSessionAddressSwitch.isOn ? CWL("飞戈诊断：0x4301 将使用 127.0.0.1 回连") : CWL("飞戈诊断：0x4301 将使用本机 Wi-Fi 地址回连"))
-    }
-
     @objc private func keepAliveChanged() {
         UserDefaults.standard.set(keepAliveSwitch.isOn, forKey: "backgroundKeepAlive")
         if !keepAliveSwitch.isOn { keepAlive.stop() }
@@ -2050,9 +2029,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 let reuseTransport = self.pendingTransportReuse
                 self.pendingTransportReuse = false
                 self.sameDevice.start(configuration: live, identity: identity,
-                                      skipLegacyWiFi: self.outputMode == .feige150 && self.skipLegacyWiFiSwitch.isOn,
-                                      useEmptySessionPassword: self.outputMode == .feige150 && self.emptySessionPasswordSwitch.isOn,
-                                      useLoopbackSessionAddress: self.outputMode == .feige150 && self.loopbackSessionAddressSwitch.isOn,
+                                      skipLegacyWiFi: false,
+                                      useEmptySessionPassword: false,
+                                      useLoopbackSessionAddress: false,
                                       reuseTransport: reuseTransport)
             }
             prepareExternalOutput(configuration: config)
@@ -2424,7 +2403,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         codecControl.isEnabled = value
         [sizeModeControl, iconSizeControl, performanceControl].forEach { $0.isEnabled = value }
         [autoRestartSwitch, bootResetSwitch, showTouchesSwitch, carButtonSwitch].forEach { $0.isEnabled = value }
-        [skipLegacyWiFiSwitch, emptySessionPasswordSwitch, loopbackSessionAddressSwitch].forEach { $0.isEnabled = value }
         driveControl.isEnabled = value
         bluetoothSetupSwitch.isEnabled = value
         transportProbeButton.isEnabled = value
@@ -2716,12 +2694,6 @@ extension ReceiverViewController {
         bootResetSwitch.addTarget(self, action: #selector(bootResetChanged), for: .valueChanged)
         showTouchesSwitch.isOn = defaults.bool(forKey: "showTouches")
         carButtonSwitch.isOn = defaults.object(forKey: "carButton") as? Bool ?? true
-        skipLegacyWiFiSwitch.isOn = defaults.object(forKey: Self.skipLegacyWiFiKey) as? Bool ?? false
-        skipLegacyWiFiSwitch.addTarget(self, action: #selector(skipLegacyWiFiChanged), for: .valueChanged)
-        emptySessionPasswordSwitch.isOn = defaults.object(forKey: Self.emptySessionPasswordKey) as? Bool ?? false
-        emptySessionPasswordSwitch.addTarget(self, action: #selector(emptySessionPasswordChanged), for: .valueChanged)
-        loopbackSessionAddressSwitch.isOn = defaults.object(forKey: Self.loopbackSessionAddressKey) as? Bool ?? false
-        loopbackSessionAddressSwitch.addTarget(self, action: #selector(loopbackSessionAddressChanged), for: .valueChanged)
         renderScaleControl.selectedSegmentIndex = max(0, min(2, defaults.object(forKey: "renderScaleIndex") as? Int ?? 0))
         let displayControls: [UIControl] = [resolutionControl, aspectRatioControl, sizeModeControl, frameRateControl, codecControl, iconSizeControl,
                                             renderScaleControl, customIconSizeSlider,
@@ -3099,7 +3071,8 @@ extension ReceiverViewController {
                 SettingsSection(CWL("帮助"), [
                     .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() },
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
-                    .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() }
+                    .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() },
+                    .page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in self.coffeePage() }
                 ])
             ]
         }
@@ -3940,13 +3913,6 @@ extension ReceiverViewController {
         ])
         var sections = [automatic]
         if outputMode == .feige150 {
-            sections.append(SettingsSection(CWL("飞戈无线会话"), footer: CWL("默认关闭。跳过 0x5703 用于排除旧版 Wi-Fi 配置干扰；空密码和 127.0.0.1 回连仅用于诊断 0x4301，建议每次只开启一个，测试后关闭。"), [
-                .control(CWL("跳过 0x5703"), icon: ("wifi.slash", .systemOrange), skipLegacyWiFiSwitch),
-                .control(CWL("0x4301 使用空密码"), icon: ("key.slash", .systemRed), emptySessionPasswordSwitch),
-                .control(CWL("0x4301 使用 127.0.0.1 回连"), icon: ("arrow.triangle.2.circlepath", .systemBlue), loopbackSessionAddressSwitch)
-            ]))
-        }
-        if outputMode == .feige150 {
             sections.append(SettingsSection(CWL("启动重置"), footer: CWL("默认开启。每次启动先关闭 7000 监听与 Bonjour 发布，停 1 秒后再重新打开，让 iPhone 看到「配件拔掉一秒后重新插入」，清掉它缓存的旧端点状态；随后重发 0x4301。"), [
                 .control(CWL("启动停 1 秒再重连"), icon: ("arrow.clockwise.circle.fill", .systemGreen), bootResetSwitch)
             ]))
@@ -3995,9 +3961,6 @@ extension ReceiverViewController {
                     .info(CWL("其他输出"), CWL("局域网浏览器")),
                     .info(CWL("协议"), "Erya · H.264 · 480×640 · 30 FPS")
                 ]),
-                SettingsSection([.page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in
-                    self.coffeePage()
-                }]),
                 SettingsSection(footer: CWL("MlDGz · 基于 xmz28/CarWithin 二次开发"), [])
             ]
         }
