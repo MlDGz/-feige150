@@ -10,27 +10,15 @@ enum WiFiPresetStore {
     private static let presetsKey = "wifiPresets.v1"
     private static let selectedKey = "selectedWiFiPreset"
 
-    /// Adds the factory Wi-Fi preset once without changing an existing user selection.
-    /// The password is saved through the same Keychain/encrypted fallback as user-entered
-    /// credentials and is never written to UserDefaults or the public source tree.
-    static func seedFactoryPresetIfNeeded() {
-        guard !FactoryWiFiPreset.password.isEmpty else { return }
-        let existing = presets()
-        guard !existing.contains(where: { $0.ssid == FactoryWiFiPreset.ssid }) else { return }
-        do {
-            try WiFiCredentials.save(FactoryWiFiPreset.password, for: FactoryWiFiPreset.ssid)
-        } catch {
-            return
-        }
-        var values = existing
-        values.append(WiFiPreset(ssid: FactoryWiFiPreset.ssid, channel: FactoryWiFiPreset.channel,
-                                 isOpen: FactoryWiFiPreset.isOpen))
-        persist(values)
-        if existing.isEmpty {
-            UserDefaults.standard.set(FactoryWiFiPreset.ssid, forKey: "wifiSSID")
-            UserDefaults.standard.set(Int(FactoryWiFiPreset.channel), forKey: "wifiChannel")
-            UserDefaults.standard.set(FactoryWiFiPreset.ssid, forKey: selectedKey)
-        }
+    /// 2.0.1：不再内置飞戈 Wi-Fi 预设。旧版本写入过的那条一次性清掉，连同保存的密码。
+    static func purgeLegacyFactoryPreset() {
+        let marker = "purgedLegacyFactoryPreset"
+        guard !UserDefaults.standard.bool(forKey: marker) else { return }
+        UserDefaults.standard.set(true, forKey: marker)
+        let legacySSID = "kt_ap_00B868"
+        guard presets().contains(where: { $0.ssid == legacySSID }) else { return }
+        try? WiFiCredentials.forget(legacySSID)
+        remove(legacySSID)
     }
 
     static func presets() -> [WiFiPreset] {

@@ -1083,7 +1083,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             }
         }
         wifiPathMonitor.start(queue: DispatchQueue(label: "CarWithin.wifiPath"))
-        WiFiPresetStore.seedFactoryPresetIfNeeded()
+        WiFiPresetStore.purgeLegacyFactoryPreset()
         loadIdentity()
         loadWiFiPassword()
         modeChanged()
