@@ -3070,9 +3070,9 @@ extension ReceiverViewController {
                 ]),
                 SettingsSection(CWL("帮助"), [
                     .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() },
+                    .page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in self.coffeePage() },
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
-                    .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() },
-                    .page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in self.coffeePage() }
+                    .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() }
                 ])
             ]
         }
@@ -3986,13 +3986,11 @@ extension ReceiverViewController {
         let imageView = UIImageView()
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.contentMode = .scaleAspectFit
-        imageView.isUserInteractionEnabled = true
         if let path = Bundle.main.path(forResource: named, ofType: "png") {
             imageView.image = UIImage(contentsOfFile: path)
         } else {
             imageView.image = UIImage(named: named)
         }
-        imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(showQRFullscreen(_:))))
         container.addSubview(imageView)
         NSLayoutConstraint.activate([
             imageView.topAnchor.constraint(equalTo: container.topAnchor, constant: 14),
@@ -4001,26 +3999,19 @@ extension ReceiverViewController {
             imageView.widthAnchor.constraint(equalToConstant: 220),
             imageView.heightAnchor.constraint(equalToConstant: 240)
         ])
+        container.isUserInteractionEnabled = true
+        container.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(showQRFullscreen(_:))))
         return container
     }
     @objc private func showQRFullscreen(_ gesture: UITapGestureRecognizer) {
-        guard let source = gesture.view as? UIImageView, let image = source.image else { return }
-        let controller = UIViewController()
-        controller.view.backgroundColor = .black
-        let preview = UIImageView(image: image)
-        preview.contentMode = .scaleAspectFit
-        preview.translatesAutoresizingMaskIntoConstraints = false
-        controller.view.addSubview(preview)
-        NSLayoutConstraint.activate([
-            preview.leadingAnchor.constraint(equalTo: controller.view.leadingAnchor, constant: 20),
-            preview.trailingAnchor.constraint(equalTo: controller.view.trailingAnchor, constant: -20),
-            preview.topAnchor.constraint(equalTo: controller.view.safeAreaLayoutGuide.topAnchor, constant: 20),
-            preview.bottomAnchor.constraint(equalTo: controller.view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
-        ])
-        controller.view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismissQRPreview)))
-        present(controller, animated: true)
+        guard let container = gesture.view,
+              let image = container.subviews.compactMap({ ($0 as? UIImageView)?.image }).first else { return }
+        let preview = QRPreviewController(image: image)
+        preview.modalPresentationStyle = .fullScreen
+        var presenter: UIViewController = self
+        while let next = presenter.presentedViewController { presenter = next }
+        presenter.present(preview, animated: true)
     }
-    @objc private func dismissQRPreview() { dismiss(animated: true) }
 
     private func aboutIdentityCard() -> UIView {
         let info = Bundle.main.infoDictionary ?? [:]
@@ -4133,4 +4124,31 @@ extension ReceiverViewController: PHPickerViewControllerDelegate {
             }
         }
     }
+}
+
+
+/// 2.0：收款码全屏预览，点任意位置关闭。
+private final class QRPreviewController: UIViewController {
+    private let image: UIImage
+    init(image: UIImage) {
+        self.image = image
+        super.init(nibName: nil, bundle: nil)
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .black
+        let preview = UIImageView(image: image)
+        preview.contentMode = .scaleAspectFit
+        preview.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(preview)
+        NSLayoutConstraint.activate([
+            preview.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            preview.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            preview.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
+            preview.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
+        ])
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(close)))
+    }
+    @objc private func close() { dismiss(animated: true) }
 }
