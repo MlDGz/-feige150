@@ -92,6 +92,11 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     /// 0 = follow the head unit's screen, 1 = the fixed resolution.
     private let sizeModeControl = ChoiceMenu(items: [CWL("跟随车机"), CWL("固定尺寸")])
     private let iconSizeControl = ChoiceMenu(items: ReceiverConfiguration.iconSizes.map { "\($0.title)（\($0.widthMM) mm）" } + [CWL("自定义")])
+    /// 1.2.44 画面倍率：CarPlay 按 1×/2×/3× 渲染后缩回仪表原生尺寸，倍率越高图标越小。
+    private let renderScaleControl = ChoiceMenu(items: [CWL("1× 原生"), CWL("2× 图标减半"), CWL("3× 图标三分之一")])
+    private var renderScaleFactor: Int {
+        [1, 2, 3][max(0, min(2, renderScaleControl.selectedSegmentIndex))]
+    }
     private let customIconSizeSlider = UISlider()
     private let customIconSizeValueLabel = UILabel()
     private let customIconSizeRow = UIStackView()
@@ -191,6 +196,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     /// 自动模式且从未学到尺寸时，启动前先自动探测一次（首连免重启，学到后直接用正确尺寸启动）。
 
     private let autoRestartSwitch = UISwitch()
+    /// 1.2.44 启动重置序列：每次启动先关 7000 监听与 Bonjour，停 1 秒再重开。
+    private let bootResetSwitch = UISwitch()
     private let skipLegacyWiFiSwitch = UISwitch()
     private let emptySessionPasswordSwitch = UISwitch()
     private let loopbackSessionAddressSwitch = UISwitch()
@@ -1135,6 +1142,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         updateVideoAspect()
         reloadVisibleSettings()
     }
+    /// 1.2.44 启动重置序列开关：决定启动时是否先停 1 秒再重开接收端点。
+    @objc private func bootResetChanged() {
+        UserDefaults.standard.set(bootResetSwitch.isOn, forKey: "bootResetSequence")
+        log(bootResetSwitch.isOn
+            ? CWL("启动重置已开启：每次启动关闭接收端点 1 秒后再重连")
+            : CWL("启动重置已关闭：启动时直接打开接收端点"))
+    }
     private func saveDisplaySettings() {
         let defaults = UserDefaults.standard
         defaults.set(resolutionControl.selectedSegmentIndex, forKey: "displayResolutionIndex")
@@ -1149,6 +1163,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         defaults.set(wuyangSizeField.text ?? "", forKey: "wuyangSizeCustom")
         defaults.set(selectedPerformance.rawValue, forKey: "browserPerformance")
         defaults.set(autoRestartSwitch.isOn, forKey: "autoRestart")
+        defaults.set(renderScaleControl.selectedSegmentIndex, forKey: "renderScaleIndex")
         defaults.set(showTouchesSwitch.isOn, forKey: "showTouches")
         defaults.set(carButtonSwitch.isOn, forKey: "carButton")
     }
@@ -1489,6 +1504,13 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         let plan = planDisplay(for: screen)
         config.rightHandDrive = driveControl.selectedSegmentIndex == 1
         config.width = plan.width; config.height = plan.height
+        // 1.2.44 画面倍率：按倍率提高 CarPlay 渲染分辨率，物理尺寸不变，
+        // 输出到仪表时（Erya 协商尺寸）再缩回原生像素——图标与横幅随之变小、不遮挡。
+        let scale = outputMode == .feige150 ? renderScaleFactor : 1
+        if scale > 1 {
+            config.width = plan.width * scale
+            config.height = plan.height * scale
+        }
         config.maxFPS = plan.fps; config.videoCodec = plan.codec
         config.widthPhysicalMM = plan.iconWidthMM
         config.browserPerformance = selectedPerformance
@@ -1500,6 +1522,9 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         let source = outputMode != .browser ? headUnitOutput.selectedTitle
             : followsCarScreen ? (screen.map { CWL("车机屏幕 {1}", [String(describing: $0.title)]) } ?? CWL("尚无车机屏幕，用固定分辨率")) : CWL("固定尺寸")
         log(CWL("画面计划：{1}×{2} @ {3} FPS {4}（{5}{6}）", [String(describing: plan.width), String(describing: plan.height), String(describing: plan.fps), String(describing: plan.codec.displayName), String(describing: source), String(describing: lightLevel > 0 ? CWL("，减轻档 {1}", [String(describing: lightLevel)]) : "")]))
+        if scale > 1 {
+            log(CWL("画面倍率 {1}×：CarPlay 渲染 {2}×{3}，仪表输出缩回 {4}×{5}（图标相应变小）", [String(describing: scale), String(describing: config.width), String(describing: config.height), String(describing: plan.width), String(describing: plan.height)]))
+        }
         config.browserAudio = soundOutput == .browser && config.videoOutputPort != nil && outputMode == .browser
         if outputMode == .airPlay, config.videoOutputPort != nil { config.airPlayStreamID = UUID() }
         if let profile = outputMode.zeehoProfile {
@@ -2013,8 +2038,23 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                                       reuseTransport: reuseTransport)
             }
             prepareExternalOutput(configuration: config)
-            receiver.start(configuration: config, identity: identity, preferredViewer: primaryViewer)
-            startFrameWatchdog()
+            // 1.2.44 启动重置序列：先关掉上一次的 7000 监听与 Bonjour 发布，停 1 秒再重开，
+            // 让 iPhone 看到的是「配件拔掉 → 1 秒后重新插入」，清掉它缓存的旧端点状态。
+            if bootResetSwitch.isOn {
+                receiver.stop()
+                log(CWL("启动重置：已关闭 7000 监听与 Bonjour，1 秒后重新打开"))
+                statusLabel.text = CWL("重置接收端点…（1 秒）")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                    guard let self, self.running, self.localStartupID == startupID else { return }
+                    self.log(CWL("启动重置：接收端点已重新打开，等待 iOS 回连"))
+                    self.statusLabel.text = CWL("正在启动仪表 CarPlay…")
+                    self.receiver.start(configuration: config, identity: identity, preferredViewer: self.primaryViewer)
+                    self.startFrameWatchdog()
+                }
+            } else {
+                receiver.start(configuration: config, identity: identity, preferredViewer: primaryViewer)
+                startFrameWatchdog()
+            }
             watchStartupAddress(address)
             return
         }
@@ -2365,7 +2405,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         frameRateControl.isEnabled = value
         codecControl.isEnabled = value
         [sizeModeControl, iconSizeControl, performanceControl].forEach { $0.isEnabled = value }
-        [autoRestartSwitch, showTouchesSwitch, carButtonSwitch].forEach { $0.isEnabled = value }
+        [autoRestartSwitch, bootResetSwitch, showTouchesSwitch, carButtonSwitch].forEach { $0.isEnabled = value }
         [skipLegacyWiFiSwitch, emptySessionPasswordSwitch, loopbackSessionAddressSwitch].forEach { $0.isEnabled = value }
         driveControl.isEnabled = value
         bluetoothSetupSwitch.isEnabled = value
@@ -2689,6 +2729,8 @@ extension ReceiverViewController {
         performanceControl.selectedSegmentIndex = BrowserPerformance.allCases.firstIndex(of:
             BrowserPerformance(rawValue: defaults.string(forKey: "browserPerformance") ?? "") ?? .auto) ?? 0
         autoRestartSwitch.isOn = defaults.object(forKey: "autoRestart") as? Bool ?? false
+        bootResetSwitch.isOn = defaults.object(forKey: "bootResetSequence") as? Bool ?? true
+        bootResetSwitch.addTarget(self, action: #selector(bootResetChanged), for: .valueChanged)
         showTouchesSwitch.isOn = defaults.bool(forKey: "showTouches")
         carButtonSwitch.isOn = defaults.object(forKey: "carButton") as? Bool ?? true
         skipLegacyWiFiSwitch.isOn = defaults.object(forKey: Self.skipLegacyWiFiKey) as? Bool ?? false
@@ -2697,7 +2739,9 @@ extension ReceiverViewController {
         emptySessionPasswordSwitch.addTarget(self, action: #selector(emptySessionPasswordChanged), for: .valueChanged)
         loopbackSessionAddressSwitch.isOn = defaults.object(forKey: Self.loopbackSessionAddressKey) as? Bool ?? false
         loopbackSessionAddressSwitch.addTarget(self, action: #selector(loopbackSessionAddressChanged), for: .valueChanged)
-        let displayControls: [UIControl] = [resolutionControl, aspectRatioControl, sizeModeControl, frameRateControl, codecControl, iconSizeControl, customIconSizeSlider,
+        renderScaleControl.selectedSegmentIndex = max(0, min(2, defaults.object(forKey: "renderScaleIndex") as? Int ?? 0))
+        let displayControls: [UIControl] = [resolutionControl, aspectRatioControl, sizeModeControl, frameRateControl, codecControl, iconSizeControl,
+                                            renderScaleControl, customIconSizeSlider,
                                             wuyangSizeControl, wuyangSizeField,
                                             performanceControl, autoRestartSwitch, showTouchesSwitch, carButtonSwitch]
         displayControls.forEach { $0.addTarget(self, action: #selector(displaySettingChanged), for: .valueChanged) }
@@ -3083,7 +3127,11 @@ extension ReceiverViewController {
     fileprivate func displayPage() -> SettingsPageController {
         page(CWL("画面")) { [unowned self] in
             if let profile = outputMode.motorcycleProfile {
-                return [SettingsSection(profile.title, footer: profile.instructions, [.info(CWL("仪表画面"), profile.detail)]),
+                var rows: [SettingsRow] = [.info(CWL("仪表画面"), profile.detail)]
+                if profile == .feige150 {
+                    rows.append(.control(CWL("画面倍率"), icon: ("arrow.up.left.and.arrow.down.right", .systemTeal), renderScaleControl))
+                }
+                return [SettingsSection(profile.title, footer: profile.instructions, rows),
                     iconSizeSection()]
             }
             if let cfmoto = cfmotoProfile {
@@ -3908,6 +3956,11 @@ extension ReceiverViewController {
                 .control(CWL("跳过 0x5703"), icon: ("wifi.slash", .systemOrange), skipLegacyWiFiSwitch),
                 .control(CWL("0x4301 使用空密码"), icon: ("key.slash", .systemRed), emptySessionPasswordSwitch),
                 .control(CWL("0x4301 使用 127.0.0.1 回连"), icon: ("arrow.triangle.2.circlepath", .systemBlue), loopbackSessionAddressSwitch)
+            ]))
+        }
+        if outputMode == .feige150 {
+            sections.append(SettingsSection(CWL("启动重置"), footer: CWL("默认开启。每次启动先关闭 7000 监听与 Bonjour 发布，停 1 秒后再重新打开，让 iPhone 看到「配件拔掉一秒后重新插入」，清掉它缓存的旧端点状态；随后重发 0x4301。"), [
+                .control(CWL("启动停 1 秒再重连"), icon: ("arrow.clockwise.circle.fill", .systemGreen), bootResetSwitch)
             ]))
         }
         sections.append(SettingsSection(CWL("实验性功能"), footer: CWL("检查这台 iPhone 是否允许 App 发布本机 iAP2 配件端点（本机 CarPlay 的前提）。CarPlay 运行中不能测试。"), [

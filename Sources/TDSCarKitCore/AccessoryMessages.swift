@@ -43,17 +43,18 @@ public enum AccessoryMessages {
             IAP2Parameter(id: 4, value: Data()), IAP2Parameter(id: 5, value: Data())]))
         return IAP2Message(id: 0x1d01, parameters: fields)
     }
-    public static func startSession(address: String, port: UInt16, deviceID: String, field4Value: String = "", wifi: WiFi? = nil) throws -> IAP2Message {
+    public static func startSession(address: String, port: UInt16, deviceID: String, field4Value: String = "", wifi: WiFi? = nil, additionalAddresses: [String] = []) throws -> IAP2Message {
         // sendCarPlayStartSessionManual calls appendU32TLV for parameter 2.
         // Wireless CarPlay field4 carries the receiver AirPlay public key as lowercase hex.
         // Keep the default empty for wired/local callers that do not advertise AirPlay.
         let portBytes = Data([0, 0, UInt8(truncatingIfNeeded: port >> 8), UInt8(truncatingIfNeeded: port)])
         var fields: [IAP2Parameter] = []
         if let wifi {
-            // Wireless sessions must not also advertise a wired address group. iOS 18 can
-            // treat mixed wired+wireless attributes as a wired request and never reconnect.
+            // 1.2.44：param 3 可重复出现，承载全部可用会话地址（首个是主地址，其后是同网卡备用地址）。
+            // 主地址不可达时 iOS 可以直接改用后面的地址，不必整轮丢弃会话。
+            let sessionAddresses = ([address] + additionalAddresses.filter { $0 != address }).map { string(3, $0) }
             fields.append(try group(1, [string(0, wifi.ssid), string(1, wifi.password),
-                IAP2Parameter(id: 2, value: Data([wifi.channel])), string(3, address),
+                IAP2Parameter(id: 2, value: Data([wifi.channel]))] + sessionAddresses + [
                 IAP2Parameter(id: 4, value: Data([wifi.password.isEmpty ? 0 : 2]))]))
         } else {
             fields.append(try group(0, [string(0, address)]))
