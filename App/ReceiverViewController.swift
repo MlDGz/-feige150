@@ -1741,17 +1741,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
     @objc private func detectNetwork() { refreshCurrentNetwork(requestPermission: true) }
-    /// 2.0：「读取当前 Wi-Fi」按钮常显，没权限时给明确原因并展开手动填写。
-    private func readCurrentWiFi() {
-        guard !running else { return }
-        guard canDetectWiFiName else {
-            passwordStatus.text = CWL("这个安装包没有开启读取 Wi-Fi 的权限，请手动填写名称和密码。")
-            manualWiFiSwitch.setOn(true, animated: true)
-            manualWiFiChanged()
-            return
-        }
-        refreshCurrentNetwork(requestPermission: true)
-    }
     @objc private func manualWiFiChanged() {
         UserDefaults.standard.set(manualWiFiSwitch.isOn, forKey: "manualWiFiEntry")
         reloadVisibleSettings()
@@ -3405,10 +3394,6 @@ extension ReceiverViewController {
             let saved = ssidField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             current.append(.info(CWL("当前网络"), saved.isEmpty ? CWL("未设置") : saved))
             if editable {
-                current.append(.action(CWL("读取当前 Wi-Fi"), icon: ("antenna.radiowaves.left.and.right", .systemBlue)) { [unowned self] in
-                    guard !self.running else { return }
-                    self.readCurrentWiFi()
-                })
                 current.append(.control(CWL("手动填写名称和密码"), icon: ("square.and.pencil", .systemGray), manualWiFiSwitch))
             }
             var fields: [SettingsRow] = []
