@@ -3041,11 +3041,11 @@ extension ReceiverViewController {
     private func usagePage() -> SettingsPageController {
         page(CWL("使用说明")) {
             [
-                SettingsSection(CWL("1. 先连车机 Wi-Fi"), [
-                    .guide(CWL("让 iPhone 加入车机 Wi-Fi"), icon: ("wifi", .systemBlue),
-                           CWL("iPhone 需要实际加入车机发出的 Wi-Fi，本机网段通常为 192.168.1.x；自己开热点不能代替这一步。")),
-                    .guide(CWL("选择同名预设"), icon: ("list.bullet", .systemBlue),
-                           CWL("回到 App，在「Wi-Fi 预设」选择刚连的网络。第一次用，在「Wi-Fi 与网络」添加。"))
+                SettingsSection(CWL("1. 先启动投屏，再连车机 Wi-Fi"), [
+                    .guide(CWL("先在 App 点「开始投屏」"), icon: ("play.circle.fill", .systemGreen),
+                           CWL("iPhone 还连着别的网络时，先把接收端开起来。iOS 是在加入 Wi-Fi 的那一刻去找车机的，接收端必须先就绪。")),
+                    .guide(CWL("再加入车机 Wi-Fi"), icon: ("wifi", .systemBlue),
+                           CWL("让 iPhone 加入车机发出的 Wi-Fi，本机网段通常为 192.168.1.x；自己开热点不能代替这一步。"))
                 ]),
                 SettingsSection(CWL("2. 选择输出"), [
                     .guide(CWL("飞戈 150 Pro"), icon: ("car.fill", .systemIndigo),
@@ -3054,8 +3054,8 @@ extension ReceiverViewController {
                            CWL("用于局域网验证 CarPlay、视频编码和触控；启动后在同 Wi-Fi 设备上打开首页显示的 HTTP 地址。"))
                 ]),
                 SettingsSection(CWL("3. 常见问题"), [
-                    .guide(CWL("卡在正在连接"), icon: ("arrow.clockwise", .systemOrange),
-                           CWL("核对 iPhone 连的是车机 Wi-Fi，仪表停在投屏等待页；仍连不上时关开一次 Wi-Fi 后重新启动。")),
+                    .guide(CWL("卡在正在连接"), icon: ("airplane", .systemOrange),
+                           CWL("先别停投屏。下拉控制中心开关一次飞行模式（打开，等 3 秒，再关掉），等 10 秒画面通常会自己回来。还没回来，再点「停止 CarPlay」→「开始投屏」。仍不行才重启 iPhone。")),
                     .guide(CWL("网页打不开或没有画面"), icon: ("exclamationmark.circle", .systemOrange),
                            CWL("先核对两台设备是否在同一 Wi-Fi、首页地址是否正确；浏览器验证可先使用 HTTP。")),
                     .guide(CWL("仪表没有画面"), icon: ("display", .systemPurple),
