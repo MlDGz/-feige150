@@ -81,6 +81,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let transportProbeButton = UIButton(type: .system)
     private let orientationControl = ChoiceMenu(items: [CWL("横屏"), CWL("竖屏")])
     private let wifiPathMonitor = NWPathMonitor(requiredInterfaceType: .wifi)
+    /// 2.0：Wi-Fi 名称和密码默认收起，手动填写时展开。
+    private let manualWiFiSwitch = UISwitch()
     private var networkStartupTask: Task<Void, Never>?
     private var waitingForNetwork = false
     private var networkRestartCount = 0
@@ -659,7 +661,8 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         connectionHelp.font = .preferredFont(forTextStyle: .body)
         connectionHelp.textColor = .secondaryLabel; connectionHelp.numberOfLines = 0
         receiverPicker.configuration = .bordered(); receiverPicker.showsMenuAsPrimaryAction = true
-        let heroIcon = UIImageView(image: UIImage(systemName: "car.side.fill"))
+        let heroSymbol = UIImage(systemName: "motorcycle.fill") != nil ? "motorcycle.fill" : "car.side.fill"
+        let heroIcon = UIImageView(image: UIImage(systemName: heroSymbol))
         heroIcon.tintColor = .systemBlue
         heroIcon.contentMode = .scaleAspectFit
         heroIcon.widthAnchor.constraint(equalToConstant: 48).isActive = true
@@ -1759,6 +1762,21 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
     @objc private func detectNetwork() { refreshCurrentNetwork(requestPermission: true) }
+    /// 2.0：「读取当前 Wi-Fi」按钮常显，没权限时给明确原因并展开手动填写。
+    private func readCurrentWiFi() {
+        guard !running else { return }
+        guard canDetectWiFiName else {
+            passwordStatus.text = CWL("这个安装包没有开启读取 Wi-Fi 的权限，请手动填写名称和密码。")
+            manualWiFiSwitch.setOn(true, animated: true)
+            manualWiFiChanged()
+            return
+        }
+        refreshCurrentNetwork(requestPermission: true)
+    }
+    @objc private func manualWiFiChanged() {
+        UserDefaults.standard.set(manualWiFiSwitch.isOn, forKey: "manualWiFiEntry")
+        reloadVisibleSettings()
+    }
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         guard awaitingNetworkPermission, manager.authorizationStatus != .notDetermined else { return }
         awaitingNetworkPermission = false
@@ -1766,7 +1784,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         refreshCurrentNetwork(requestPermission: true)
     }
     private func refreshCurrentNetwork(requestPermission: Bool) {
-        guard canDetectWiFiName, !running, !waitingForNetwork, !fetchingNetwork, needsNetworkDetails,
+        guard canDetectWiFiName, !running, !waitingForNetwork, !fetchingNetwork, needsNetworkDetails || requestPermission,
               requestPermission || (activeWiFiForm == nil && (ssidField.text ?? "").isEmpty) else { return }
         let authorization = locationManager.authorizationStatus
         if authorization == .notDetermined, requestPermission {
@@ -2005,7 +2023,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             if !restartingAutomatically { autoRestarts = 0; lightLevel = 0; reportedScreen = nil; primaryViewer = nil }
             configureDisplay(&config)
             do { try config.validate(requiresWiFiCredentials: requiresWiFiCredentials) } catch {
-                    log(CWL("无法启动仪表 CarPlay：{1}", [String(describing: error.localizedDescription)]))
+                    log(CWL("无法启动飞戈 CarPlay：{1}", [String(describing: error.localizedDescription)]))
                 revealSettings(); statusLabel.text = error.localizedDescription; return
             }
             liveDisplay = DisplayPlan(width: config.width, height: config.height, fps: config.maxFPS,
@@ -2021,7 +2039,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             running = true; modeControl.isEnabled = false; setEditing(false)
             startButton.setTitle(CWL("停止 CarPlay"), for: .normal)
             startButton.configuration?.image = UIImage(systemName: "stop.fill")
-            statusLabel.text = CWL("正在启动仪表 CarPlay…")
+            statusLabel.text = CWL("正在启动飞戈 CarPlay…")
             UIApplication.shared.isIdleTimerDisabled = true
             let startupID = UUID()
             localStartupID = startupID
@@ -2047,7 +2065,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
                     guard let self, self.running, self.localStartupID == startupID else { return }
                     self.log(CWL("启动重置：接收端点已重新打开，等待 iOS 回连"))
-                    self.statusLabel.text = CWL("正在启动仪表 CarPlay…")
+                    self.statusLabel.text = CWL("正在启动飞戈 CarPlay…")
                     self.receiver.start(configuration: config, identity: identity, preferredViewer: self.primaryViewer)
                     self.startFrameWatchdog()
                 }
@@ -2372,7 +2390,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             receiverPicker.setTitle(CWL("正在搜索 iPad 接收端…"), for: .normal)
             receiverBrowser.start()
         }
-        let title = remote ? CWL("连接到 iPad") : local ? CWL("仪表 CarPlay") : CWL("CarPlay 接收屏")
+        let title = remote ? CWL("连接到 iPad") : local ? CWL("飞戈 CarPlay") : CWL("CarPlay 接收屏")
         let headingText = NSMutableAttributedString(string: title)
         if local, let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
             headingText.append(NSAttributedString(string: "（\(version)）", attributes: [
@@ -2391,7 +2409,7 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         refreshVideoOutputSummary()
         startButton.isEnabled = identity != nil
         startButton.configuration?.image = UIImage(systemName: "play.fill")
-        startButton.setTitle(remote ? CWL("连接到 iPad") : local ? CWL("启动仪表 CarPlay") : CWL("启动 CarPlay 接收屏"), for: .normal)
+        startButton.setTitle(remote ? CWL("连接到 iPad") : local ? CWL("启动飞戈 CarPlay") : CWL("启动 CarPlay 接收屏"), for: .normal)
         statusLabel.text = identity == nil ? CWL("需要导入 MFi 身份") : remote ? CWL("请选择接收端") : CWL("准备就绪")
         refreshCurrentNetwork(requestPermission: false)
     }
@@ -2601,43 +2619,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     }
     @objc private func copyLog() { UIPasteboard.general.string = lines.joined(separator: "\n") }
 
-    /// 1.2.42：手动清理缓存与日志。设置、Wi-Fi 密码与车辆身份保留。
-    private func confirmClearCachesAndLogs() {
-        let controller = UIAlertController(
-            title: CWL("清理缓存与日志"),
-            message: CWL("将删除全部诊断日志（含本次记录）与图片、视频临时缓存。设置、Wi-Fi 密码与车辆身份保留。清理后日志重新开始记录，不影响正在投屏的画面。"),
-            preferredStyle: .alert)
-        controller.addAction(UIAlertAction(title: CWL("取消"), style: .cancel))
-        controller.addAction(UIAlertAction(title: CWL("清理"), style: .destructive) { [weak self] _ in
-            self?.clearCachesAndLogs()
-        })
-        var presenter: UIViewController = self
-        while let next = presenter.presentedViewController { presenter = next }
-        presenter.present(controller, animated: true)
-    }
-
-    private func clearCachesAndLogs() {
-        let manager = FileManager.default
-        var targets: [URL] = (try? manager.contentsOfDirectory(at: manager.temporaryDirectory, includingPropertiesForKeys: nil)) ?? []
-        if let caches = manager.urls(for: .cachesDirectory, in: .userDomainMask).first {
-            targets += (try? manager.contentsOfDirectory(at: caches, includingPropertiesForKeys: nil)) ?? []
-        }
-        var freed: Int64 = 0
-        for url in targets {
-            let values = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .fileSizeKey])
-            freed += Int64(values?.totalFileAllocatedSize ?? values?.fileSize ?? 0)
-            try? manager.removeItem(at: url)
-        }
-        URLCache.shared.removeAllCachedResponses()
-        LocalDiagnosticLog.clearAll { [weak self] logBytes in
-            guard let self else { return }
-            freed += logBytes
-            let size = Self.formatBytes(freed)
-            self.log(CWL("已手动清理缓存与日志，释放 {1}", [size]))
-            self.alert(CWL("清理完成"), CWL("已释放 {1}。日志已重新开始记录。", [size]))
-        }
-    }
-
     private static func formatBytes(_ bytes: Int64) -> String {
         if bytes >= 1024 * 1024 { return String(format: "%.1f MB", Double(bytes) / 1_048_576) }
         if bytes >= 1024 { return String(format: "%.0f KB", Double(bytes) / 1024) }
@@ -2729,6 +2710,8 @@ extension ReceiverViewController {
         performanceControl.selectedSegmentIndex = BrowserPerformance.allCases.firstIndex(of:
             BrowserPerformance(rawValue: defaults.string(forKey: "browserPerformance") ?? "") ?? .auto) ?? 0
         autoRestartSwitch.isOn = defaults.object(forKey: "autoRestart") as? Bool ?? false
+        manualWiFiSwitch.isOn = defaults.object(forKey: "manualWiFiEntry") as? Bool ?? false
+        manualWiFiSwitch.addTarget(self, action: #selector(manualWiFiChanged), for: .valueChanged)
         bootResetSwitch.isOn = defaults.object(forKey: "bootResetSequence") as? Bool ?? true
         bootResetSwitch.addTarget(self, action: #selector(bootResetChanged), for: .valueChanged)
         showTouchesSwitch.isOn = defaults.bool(forKey: "showTouches")
@@ -3446,19 +3429,26 @@ extension ReceiverViewController {
         let title = isAdding ? CWL("添加 Wi-Fi") : editable ? CWL("编辑 Wi-Fi") : CWL("Wi-Fi 与网络")
         let controller = page(title) { [unowned self] in
             var current: [SettingsRow] = []
-            if canDetectWiFiName && editable {
+            let saved = ssidField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            current.append(.info(CWL("当前网络"), saved.isEmpty ? CWL("未设置") : saved))
+            if editable {
                 current.append(.action(CWL("读取当前 Wi-Fi"), icon: ("antenna.radiowaves.left.and.right", .systemBlue)) { [unowned self] in
                     guard !self.running else { return }
-                    self.detectNetwork()
+                    self.readCurrentWiFi()
                 })
+                current.append(.control(CWL("手动填写名称和密码"), icon: ("square.and.pencil", .systemGray), manualWiFiSwitch))
             }
             var fields: [SettingsRow] = []
             if modeControl.selectedSegmentIndex == 0 {
                 fields.append(.field(CWL("本机 IP 地址"), ipField))
             }
+            if manualWiFiSwitch.isOn {
+                fields += [
+                    .field(CWL("Wi-Fi 名称"), ssidField),
+                    .field(CWL("密码"), passwordField, placeholder: CWL("开放网络留空"))
+                ]
+            }
             fields += [
-                .field(CWL("Wi-Fi 名称"), ssidField),
-                .field(CWL("密码"), passwordField, placeholder: CWL("开放网络留空")),
                 .control(CWL("开放网络（无密码）"), openNetworkSwitch),
                 .field(CWL("兼容信道"), channelField, placeholder: "36")
             ]
@@ -3934,8 +3924,6 @@ extension ReceiverViewController {
                         while let next = presenter.presentedViewController { presenter = next }
                         presenter.present(sheet, animated: true)
                     }
-                }, .action(CWL("清理缓存与日志"), icon: ("trash.fill", .systemRed)) { [unowned self] in
-                    self.confirmClearCachesAndLogs()
                 }])
             ]
         }
@@ -4007,10 +3995,69 @@ extension ReceiverViewController {
                     .info(CWL("其他输出"), CWL("局域网浏览器")),
                     .info(CWL("协议"), "Erya · H.264 · 480×640 · 30 FPS")
                 ]),
-                SettingsSection(footer: CWL("内置稳定无线 CarPlay 回连修复。"), [])
+                SettingsSection([.page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in
+                    self.coffeePage()
+                }]),
+                SettingsSection(footer: CWL("MlDGz · 基于 xmz28/CarWithin 二次开发"), [])
             ]
         }
     }
+
+    private func coffeePage() -> SettingsPageController {
+        page(CWL("请我喝杯咖啡")) { [unowned self] in
+            [
+                SettingsSection(CWL("微信"), [.view(self.qrCard(named: "coffee_wechat"))]),
+                SettingsSection(CWL("支付宝"), [
+                    .view(self.qrCard(named: "coffee_alipay")),
+                    .action(CWL("打开支付宝转账"), icon: ("arrow.up.right.square.fill", .systemBlue)) {
+                        guard let url = URL(string: "https://qr.alipay.com/fkx17843u6zor3az3qrw63c") else { return }
+                        UIApplication.shared.open(url)
+                    }
+                ]),
+                SettingsSection(footer: CWL("点二维码可全屏放大，方便对方扫。感谢支持。"), [])
+            ]
+        }
+    }
+    private func qrCard(named: String) -> UIView {
+        let container = UIView()
+        let imageView = UIImageView()
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        imageView.contentMode = .scaleAspectFit
+        imageView.isUserInteractionEnabled = true
+        if let path = Bundle.main.path(forResource: named, ofType: "png") {
+            imageView.image = UIImage(contentsOfFile: path)
+        } else {
+            imageView.image = UIImage(named: named)
+        }
+        imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(showQRFullscreen(_:))))
+        container.addSubview(imageView)
+        NSLayoutConstraint.activate([
+            imageView.topAnchor.constraint(equalTo: container.topAnchor, constant: 14),
+            imageView.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -14),
+            imageView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            imageView.widthAnchor.constraint(equalToConstant: 220),
+            imageView.heightAnchor.constraint(equalToConstant: 240)
+        ])
+        return container
+    }
+    @objc private func showQRFullscreen(_ gesture: UITapGestureRecognizer) {
+        guard let source = gesture.view as? UIImageView, let image = source.image else { return }
+        let controller = UIViewController()
+        controller.view.backgroundColor = .black
+        let preview = UIImageView(image: image)
+        preview.contentMode = .scaleAspectFit
+        preview.translatesAutoresizingMaskIntoConstraints = false
+        controller.view.addSubview(preview)
+        NSLayoutConstraint.activate([
+            preview.leadingAnchor.constraint(equalTo: controller.view.leadingAnchor, constant: 20),
+            preview.trailingAnchor.constraint(equalTo: controller.view.trailingAnchor, constant: -20),
+            preview.topAnchor.constraint(equalTo: controller.view.safeAreaLayoutGuide.topAnchor, constant: 20),
+            preview.bottomAnchor.constraint(equalTo: controller.view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
+        ])
+        controller.view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismissQRPreview)))
+        present(controller, animated: true)
+    }
+    @objc private func dismissQRPreview() { dismiss(animated: true) }
 
     private func aboutIdentityCard() -> UIView {
         let info = Bundle.main.infoDictionary ?? [:]
@@ -4033,7 +4080,7 @@ extension ReceiverViewController {
         name.adjustsFontForContentSizeCategory = true
         name.accessibilityTraits.insert(.header)
         let version = UILabel()
-        version.text = CWL("版本 {1}（{2}）· 自适应", [String(describing: info["CFBundleShortVersionString"] as? String ?? "-"), String(describing: info["CFBundleVersion"] as? String ?? "-")])
+        version.text = CWL("版本 {1}", [String(describing: info["CFBundleShortVersionString"] as? String ?? "-")])
         version.font = .preferredFont(forTextStyle: .subheadline)
         version.textColor = .secondaryLabel
         version.adjustsFontForContentSizeCategory = true
