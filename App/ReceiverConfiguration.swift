@@ -138,35 +138,6 @@ struct ReceiverConfiguration {
         return result
     }
 
-    /// 1.2.44：0x4301 会话地址集合。首个地址由调用方的 address 承担，这里补充同一网卡上的
-    /// 其他可用地址（多 IPv4 + IPv6 link-local），供 iOS 在首选地址不可达时改用。
-    static func localSessionAddresses(excluding address: String) -> [String] {
-        var first: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&first) == 0 else { return [] }
-        defer { freeifaddrs(first) }
-        var result: [String] = []
-        var current = first
-        while let entry = current {
-            defer { current = entry.pointee.ifa_next }
-            let name = String(cString: entry.pointee.ifa_name)
-            guard name == "en0", let addr = entry.pointee.ifa_addr,
-                  entry.pointee.ifa_flags & UInt32(IFF_UP) != 0,
-                  entry.pointee.ifa_flags & UInt32(IFF_LOOPBACK) == 0 else { continue }
-            let family = addr.pointee.sa_family
-            guard family == UInt8(AF_INET) || family == UInt8(AF_INET6) else { continue }
-            var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-            guard getnameinfo(addr, socklen_t(addr.pointee.sa_len), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 else { continue }
-            var value = String(cString: host)
-            if family == UInt8(AF_INET6) {
-                if let scope = value.firstIndex(of: "%") { value = String(value[value.startIndex..<scope]) }
-                guard value.lowercased().hasPrefix("fe80:") else { continue }
-            }
-            guard value != address, value != "127.0.0.1", !result.contains(value) else { continue }
-            result.append(value)
-        }
-        return result
-    }
-
     private static let rotateIdentityKey = "rotateCarPlayIdentityOnNextStart"
     private static let legacyDeviceIDKey = "receiverDeviceID"
     private static let deviceIDService = "local.tds.carkit.deviceid"
