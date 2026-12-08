@@ -3879,51 +3879,8 @@ extension ReceiverViewController {
         }
     }
 
-    private func coffeePage() -> SettingsPageController {
-        page(CWL("适配不易 自愿打赏❤️")) { [unowned self] in
-            [
-                SettingsSection(CWL("微信"), [.view(self.qrCard(named: "coffee_wechat"))]),
-                SettingsSection(CWL("支付宝"), [
-                    .view(self.qrCard(named: "coffee_alipay")),
-                    .action(CWL("打开支付宝转账"), icon: ("arrow.up.right.square.fill", .systemBlue)) {
-                        guard let url = URL(string: "https://qr.alipay.com/fkx17843u6zor3az3qrw63c") else { return }
-                        UIApplication.shared.open(url)
-                    }
-                ]),
-                SettingsSection(footer: CWL("点二维码可全屏放大，方便对方扫。感谢支持。"), [])
-            ]
-        }
-    }
-    private func qrCard(named: String) -> UIView {
-        let container = UIView()
-        let imageView = UIImageView()
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.contentMode = .scaleAspectFit
-        if let path = Bundle.main.path(forResource: named, ofType: "png") {
-            imageView.image = UIImage(contentsOfFile: path)
-        } else {
-            imageView.image = UIImage(named: named)
-        }
-        container.addSubview(imageView)
-        NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: container.topAnchor, constant: 14),
-            imageView.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -14),
-            imageView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
-            imageView.widthAnchor.constraint(equalToConstant: 220),
-            imageView.heightAnchor.constraint(equalToConstant: 240)
-        ])
-        container.isUserInteractionEnabled = true
-        container.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(showQRFullscreen(_:))))
-        return container
-    }
-    @objc private func showQRFullscreen(_ gesture: UITapGestureRecognizer) {
-        guard let container = gesture.view,
-              let image = container.subviews.compactMap({ ($0 as? UIImageView)?.image }).first else { return }
-        let preview = QRPreviewController(image: image)
-        preview.modalPresentationStyle = .fullScreen
-        var presenter: UIViewController = self
-        while let next = presenter.presentedViewController { presenter = next }
-        presenter.present(preview, animated: true)
+    private func coffeePage() -> UIViewController {
+        CoffeePageController()
     }
 
     private func aboutIdentityCard() -> UIView {
@@ -4064,4 +4021,164 @@ private final class QRPreviewController: UIViewController {
         view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(close)))
     }
     @objc private func close() { dismiss(animated: true) }
+}
+
+
+/// 2.0：赞赏页。顶部说明卡 + 微信/支付宝并排两张卡。
+final class CoffeePageController: UIViewController {
+    private let wechatImage = CoffeePageController.load("coffee_wechat")
+    private let alipayImage = CoffeePageController.load("coffee_alipay")
+
+    private static func load(_ name: String) -> UIImage? {
+        if let path = Bundle.main.path(forResource: name, ofType: "png") { return UIImage(contentsOfFile: path) }
+        return UIImage(named: name)
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = CWL("适配不易 自愿打赏❤️")
+        view.backgroundColor = .systemGroupedBackground
+
+        let scroll = UIScrollView()
+        scroll.alwaysBounceVertical = true
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scroll)
+
+        let content = UIStackView()
+        content.axis = .vertical
+        content.spacing = 16
+        content.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(content)
+
+        NSLayoutConstraint.activate([
+            scroll.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            content.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 16),
+            content.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor, constant: 16),
+            content.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor, constant: -16),
+            content.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -24),
+            content.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor, constant: -32)
+        ])
+
+        content.addArrangedSubview(messageCard())
+
+        let row = UIStackView(arrangedSubviews: [
+            codeCard(title: CWL("微信赞赏"), image: wechatImage,
+                     tint: UIColor(red: 0.03, green: 0.76, blue: 0.38, alpha: 1),
+                     actionTitle: CWL("保存赞赏码"), symbol: "square.and.arrow.down",
+                     action: #selector(saveWeChat)),
+            codeCard(title: CWL("支付宝"), image: alipayImage,
+                     tint: UIColor(red: 0.09, green: 0.47, blue: 1.0, alpha: 1),
+                     actionTitle: CWL("打开支付宝"), symbol: "arrow.up.right",
+                     action: #selector(openAlipay))
+        ])
+        row.axis = .horizontal
+        row.spacing = 12
+        row.distribution = .fillEqually
+        row.alignment = .top
+        content.addArrangedSubview(row)
+    }
+
+    private func messageCard() -> UIView {
+        let card = UIView()
+        card.backgroundColor = .secondarySystemGroupedBackground
+        card.layer.cornerRadius = 16
+        card.layer.cornerCurve = .continuous
+        let title = UILabel()
+        title.text = CWL("感谢你对开发与维护的支持")
+        title.font = .preferredFont(forTextStyle: .headline)
+        title.adjustsFontForContentSizeCategory = true
+        title.numberOfLines = 0
+        let subtitle = UILabel()
+        subtitle.text = CWL("赞赏完全自愿，感谢每一份心意。")
+        subtitle.font = .preferredFont(forTextStyle: .subheadline)
+        subtitle.textColor = .secondaryLabel
+        subtitle.numberOfLines = 0
+        subtitle.adjustsFontForContentSizeCategory = true
+        let stack = UIStackView(arrangedSubviews: [title, subtitle])
+        stack.axis = .vertical
+        stack.spacing = 6
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        card.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 16),
+            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 16),
+            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -16),
+            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -16)
+        ])
+        return card
+    }
+
+    private func codeCard(title: String, image: UIImage?, tint: UIColor, actionTitle: String,
+                          symbol: String, action: Selector) -> UIView {
+        let card = UIView()
+        card.backgroundColor = .secondarySystemGroupedBackground
+        card.layer.cornerRadius = 16
+        card.layer.cornerCurve = .continuous
+        let label = UILabel()
+        label.text = title
+        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.textAlignment = .center
+        label.adjustsFontForContentSizeCategory = true
+        let qr = UIImageView(image: image)
+        qr.contentMode = .scaleAspectFit
+        qr.backgroundColor = .white
+        qr.layer.cornerRadius = 12
+        qr.layer.cornerCurve = .continuous
+        qr.clipsToBounds = true
+        qr.isUserInteractionEnabled = true
+        qr.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(previewTapped(_:))))
+        qr.translatesAutoresizingMaskIntoConstraints = false
+        qr.heightAnchor.constraint(equalTo: qr.widthAnchor).isActive = true
+        let button = UIButton(type: .system)
+        var config = UIButton.Configuration.filled()
+        config.title = actionTitle
+        config.image = UIImage(systemName: symbol)
+        config.imagePadding = 6
+        config.baseBackgroundColor = tint
+        config.baseForegroundColor = .white
+        config.cornerStyle = .medium
+        button.configuration = config
+        button.addTarget(self, action: action, for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.heightAnchor.constraint(equalToConstant: 40).isActive = true
+        let stack = UIStackView(arrangedSubviews: [label, qr, button])
+        stack.axis = .vertical
+        stack.spacing = 10
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        card.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 14),
+            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 14),
+            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -14),
+            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -14)
+        ])
+        return card
+    }
+
+    @objc private func previewTapped(_ gesture: UITapGestureRecognizer) {
+        guard let view = gesture.view as? UIImageView, let image = view.image else { return }
+        let preview = QRPreviewController(image: image)
+        preview.modalPresentationStyle = .fullScreen
+        present(preview, animated: true)
+    }
+
+    @objc private func saveWeChat() {
+        guard let image = wechatImage else { return }
+        UIImageWriteToSavedPhotosAlbum(image, self, #selector(saved(_:didFinishSavingWithError:contextInfo:)), nil)
+    }
+
+    @objc private func saved(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
+        let message = error == nil ? CWL("已保存到相册。") : CWL("保存失败：{1}", [String(describing: error?.localizedDescription ?? "")])
+        let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: CWL("好"), style: .default))
+        present(alert, animated: true)
+    }
+
+    @objc private func openAlipay() {
+        guard let url = URL(string: "https://qr.alipay.com/fkx17843u6zor3az3qrw63c") else { return }
+        UIApplication.shared.open(url)
+    }
 }
