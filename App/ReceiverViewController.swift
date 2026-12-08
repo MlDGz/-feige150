@@ -81,8 +81,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
     private let transportProbeButton = UIButton(type: .system)
     private let orientationControl = ChoiceMenu(items: [CWL("横屏"), CWL("竖屏")])
     private let wifiPathMonitor = NWPathMonitor(requiredInterfaceType: .wifi)
-    /// 2.0：Wi-Fi 名称和密码默认收起，手动填写时展开。
-    private let manualWiFiSwitch = UISwitch()
     private var networkStartupTask: Task<Void, Never>?
     private var waitingForNetwork = false
     private var networkRestartCount = 0
@@ -1741,10 +1739,6 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
     @objc private func detectNetwork() { refreshCurrentNetwork(requestPermission: true) }
-    @objc private func manualWiFiChanged() {
-        UserDefaults.standard.set(manualWiFiSwitch.isOn, forKey: "manualWiFiEntry")
-        reloadVisibleSettings()
-    }
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         guard awaitingNetworkPermission, manager.authorizationStatus != .notDetermined else { return }
         awaitingNetworkPermission = false
@@ -2677,8 +2671,6 @@ extension ReceiverViewController {
         performanceControl.selectedSegmentIndex = BrowserPerformance.allCases.firstIndex(of:
             BrowserPerformance(rawValue: defaults.string(forKey: "browserPerformance") ?? "") ?? .auto) ?? 0
         autoRestartSwitch.isOn = defaults.object(forKey: "autoRestart") as? Bool ?? false
-        manualWiFiSwitch.isOn = defaults.object(forKey: "manualWiFiEntry") as? Bool ?? false
-        manualWiFiSwitch.addTarget(self, action: #selector(manualWiFiChanged), for: .valueChanged)
         bootResetSwitch.isOn = defaults.object(forKey: "bootResetSequence") as? Bool ?? true
         bootResetSwitch.addTarget(self, action: #selector(bootResetChanged), for: .valueChanged)
         showTouchesSwitch.isOn = defaults.bool(forKey: "showTouches")
@@ -3393,20 +3385,13 @@ extension ReceiverViewController {
             var current: [SettingsRow] = []
             let saved = ssidField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             current.append(.info(CWL("当前网络"), saved.isEmpty ? CWL("未设置") : saved))
-            if editable {
-                current.append(.control(CWL("手动填写名称和密码"), icon: ("square.and.pencil", .systemGray), manualWiFiSwitch))
-            }
             var fields: [SettingsRow] = []
             if modeControl.selectedSegmentIndex == 0 {
                 fields.append(.field(CWL("本机 IP 地址"), ipField))
             }
-            if manualWiFiSwitch.isOn {
-                fields += [
-                    .field(CWL("Wi-Fi 名称"), ssidField),
-                    .field(CWL("密码"), passwordField, placeholder: CWL("开放网络留空"))
-                ]
-            }
             fields += [
+                .field(CWL("Wi-Fi 名称"), ssidField),
+                .field(CWL("密码"), passwordField, placeholder: CWL("开放网络留空")),
                 .control(CWL("开放网络（无密码）"), openNetworkSwitch),
                 .field(CWL("兼容信道"), channelField, placeholder: "36")
             ]
