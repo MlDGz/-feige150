@@ -32,6 +32,21 @@ enum LocalDiagnosticLog {
             } catch { /* Diagnostics must not stop a projection session. */ }
         }
     }
+    /// 删除全部诊断日志（含当天记录），返回释放的字节数。清理后日志从零重新记录。
+    static func clearAll(_ completion: @escaping (Int64) -> Void) {
+        queue.async {
+            var freed: Int64 = 0
+            for name in ["previous.log", "current.log"] {
+                let file = directory.appendingPathComponent(name)
+                if let size = (try? file.resourceValues(forKeys: [.fileSizeKey]))?.fileSize {
+                    freed += Int64(size)
+                }
+                try? FileManager.default.removeItem(at: file)
+            }
+            DispatchQueue.main.async { completion(freed) }
+        }
+    }
+
     static func export(_ completion: @escaping (URL?) -> Void) {
         queue.async {
             let content = ["previous.log", "current.log"].compactMap { try? Data(contentsOf: directory.appendingPathComponent($0)) }.reduce(Data(), +)

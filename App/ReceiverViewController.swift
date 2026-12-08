@@ -2560,6 +2560,49 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
         }
     }
     @objc private func copyLog() { UIPasteboard.general.string = lines.joined(separator: "\n") }
+
+    /// 1.2.42：手动清理缓存与日志。设置、Wi-Fi 密码与车辆身份保留。
+    private func confirmClearCachesAndLogs() {
+        let controller = UIAlertController(
+            title: CWL("清理缓存与日志"),
+            message: CWL("将删除全部诊断日志（含本次记录）与图片、视频临时缓存。设置、Wi-Fi 密码与车辆身份保留。清理后日志重新开始记录，不影响正在投屏的画面。"),
+            preferredStyle: .alert)
+        controller.addAction(UIAlertAction(title: CWL("取消"), style: .cancel))
+        controller.addAction(UIAlertAction(title: CWL("清理"), style: .destructive) { [weak self] _ in
+            self?.clearCachesAndLogs()
+        })
+        var presenter: UIViewController = self
+        while let next = presenter.presentedViewController { presenter = next }
+        presenter.present(controller, animated: true)
+    }
+
+    private func clearCachesAndLogs() {
+        let manager = FileManager.default
+        var targets: [URL] = (try? manager.contentsOfDirectory(at: manager.temporaryDirectory, includingPropertiesForKeys: nil)) ?? []
+        if let caches = manager.urls(for: .cachesDirectory, in: .userDomainMask).first {
+            targets += (try? manager.contentsOfDirectory(at: caches, includingPropertiesForKeys: nil)) ?? []
+        }
+        var freed: Int64 = 0
+        for url in targets {
+            let values = try? url.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .fileSizeKey])
+            freed += Int64(values?.totalFileAllocatedSize ?? values?.fileSize ?? 0)
+            try? manager.removeItem(at: url)
+        }
+        URLCache.shared.removeAllCachedResponses()
+        LocalDiagnosticLog.clearAll { [weak self] logBytes in
+            guard let self else { return }
+            freed += logBytes
+            let size = Self.formatBytes(freed)
+            self.log(CWL("已手动清理缓存与日志，释放 {1}", [size]))
+            self.alert(CWL("清理完成"), CWL("已释放 {1}。日志已重新开始记录。", [size]))
+        }
+    }
+
+    private static func formatBytes(_ bytes: Int64) -> String {
+        if bytes >= 1024 * 1024 { return String(format: "%.1f MB", Double(bytes) / 1_048_576) }
+        if bytes >= 1024 { return String(format: "%.0f KB", Double(bytes) / 1024) }
+        return "\(bytes) B"
+    }
     private func log(_ message: String) {
         let timestamp = DateFormatter.localizedString(from: Date(), dateStyle: .none, timeStyle: .medium)
         lines.append("\(timestamp)  \(message)")
@@ -3843,6 +3886,8 @@ extension ReceiverViewController {
                         while let next = presenter.presentedViewController { presenter = next }
                         presenter.present(sheet, animated: true)
                     }
+                }, .action(CWL("清理缓存与日志"), icon: ("trash.fill", .systemRed)) { [unowned self] in
+                    self.confirmClearCachesAndLogs()
                 }])
             ]
         }
