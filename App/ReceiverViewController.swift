@@ -3000,7 +3000,7 @@ extension ReceiverViewController {
                 ]),
                 SettingsSection(CWL("帮助"), [
                     .page(CWL("使用说明"), icon: ("book.fill", .systemOrange)) { [unowned self] in self.usagePage() },
-                    .page(CWL("请我喝杯咖啡"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in self.coffeePage() },
+                    .page(CWL("适配不易 自愿打赏❤️"), icon: ("cup.and.saucer.fill", .systemBrown)) { [unowned self] in self.coffeePage() },
                     .page(CWL("诊断与实验"), icon: ("stethoscope", .systemTeal)) { [unowned self] in self.diagnosticsPage() },
                     .page(CWL("关于"), icon: ("info.circle.fill", .systemGray)) { [unowned self] in self.aboutPage() }
                 ])
@@ -3880,7 +3880,7 @@ extension ReceiverViewController {
     }
 
     private func coffeePage() -> SettingsPageController {
-        page(CWL("请我喝杯咖啡")) { [unowned self] in
+        page(CWL("适配不易 自愿打赏❤️")) { [unowned self] in
             [
                 SettingsSection(CWL("微信"), [.view(self.qrCard(named: "coffee_wechat"))]),
                 SettingsSection(CWL("支付宝"), [
