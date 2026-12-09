@@ -492,8 +492,6 @@ final class ReceiverViewController: UIViewController {
     private var airPlayItemObservation: NSKeyValueObservation?
     private var airPlayHealthTimer: Timer?
     private var airPlayLastVideoAt: TimeInterval?
-    // 1.2.41 帧看门狗：长时间收不到 CarPlay 新画面时判定 iOS 会话卡死并自动恢复（限 2 次）。
-    private var frameWatchdogTimer: Timer?
     private var instrumentLastVideoAt: TimeInterval?
     private var airPlayWaitingSince: TimeInterval?
     private var airPlaySourceWasStale = false
@@ -2027,11 +2025,9 @@ final class ReceiverViewController: UIViewController {
                     self.log(CWL("启动重置：接收端点已重新打开，等待 iOS 回连"))
                     self.statusLabel.text = CWL("正在启动飞戈 CarPlay…")
                     self.receiver.start(configuration: config, identity: identity, preferredViewer: self.primaryViewer)
-                    self.startFrameWatchdog()
                 }
             } else {
                 receiver.start(configuration: config, identity: identity, preferredViewer: primaryViewer)
-                startFrameWatchdog()
             }
             watchStartupAddress(address)
             return
@@ -2106,30 +2102,6 @@ final class ReceiverViewController: UIViewController {
         }
         guard currentAddress != activeAddress else { return }
         recoverFromInstrumentDisconnect(reason: CWL("Wi-Fi 地址从 {1} 变为 {2}", [activeAddress, currentAddress]))
-    }
-
-    // 1.2.41 帧看门狗：出画后长时间收不到新画面，判定 iOS 会话卡死，走“断开即摘”恢复（限 2 次）。
-    private func startFrameWatchdog() {
-        frameWatchdogTimer?.invalidate()
-        instrumentLastVideoAt = ProcessInfo.processInfo.systemUptime
-        frameWatchdogTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
-            self?.frameWatchdogTick()
-        }
-    }
-
-    private func frameWatchdogTick() {
-        guard running, outputMode == .feige150 else { return }
-        let now = ProcessInfo.processInfo.systemUptime
-        // 后台挂起期间计时器与帧回调都可能停摆，回前台以当前时间为基线，避免误判。
-        guard UIApplication.shared.applicationState == .active else {
-            instrumentLastVideoAt = now; return
-        }
-        // 2.0：静止画面时 iPhone 可能十几秒都不发新帧，收到 /feedback 也会刷新时间；
-        // 只有连反馈都停了 60 秒，才认为会话真的卡死。
-        guard displayedVideo, let last = instrumentLastVideoAt, now - last > 60 else { return }
-        instrumentLastVideoAt = now
-        log(CWL("帧看门狗：{1} 秒未收到新画面，判定 CarPlay 会话卡死，自动恢复", [String(Int(now - last))]))
-        recoverFromInstrumentDisconnect(reason: CWL("帧看门狗：{1} 秒未收到新画面", [String(Int(now - last))]))
     }
 
     private func recoverFromInstrumentDisconnect(reason: String) {
@@ -2223,7 +2195,6 @@ final class ReceiverViewController: UIViewController {
         airPlayTimeObservation = nil
         airPlayHealthTimer?.invalidate(); airPlayHealthTimer = nil
         airPlayLastVideoAt = nil; airPlayWaitingSince = nil
-        frameWatchdogTimer?.invalidate(); frameWatchdogTimer = nil
         instrumentLastVideoAt = nil
         airPlaySourceWasStale = false
         airPlayPlayer?.pause()
