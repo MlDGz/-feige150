@@ -88,9 +88,21 @@ final class ReceiverViewController: UIViewController {
     private let sizeModeControl = ChoiceMenu(items: [CWL("跟随车机"), CWL("固定尺寸")])
     private let iconSizeControl = ChoiceMenu(items: ReceiverConfiguration.iconSizes.map { "\($0.title)（\($0.widthMM) mm）" } + [CWL("自定义")])
     /// 1.2.44 画面倍率：CarPlay 按 1×/2×/3× 渲染后缩回仪表原生尺寸，倍率越高图标越小。
-    private let renderScaleControl = ChoiceMenu(items: [CWL("1× 原生"), CWL("2× 图标减半"), CWL("3× 图标三分之一")])
-    private var renderScaleFactor: Int {
-        [1, 2, 3][max(0, min(2, renderScaleControl.selectedSegmentIndex))]
+    private let renderScaleControl = ChoiceMenu(items: [CWL("1×"), CWL("1.5×"), CWL("2×"), CWL("自定义")])
+    private var renderScaleFactor: Double {
+        switch renderScaleControl.selectedSegmentIndex {
+        case 0: return 1
+        case 1: return 1.5
+        case 2: return 2
+        default: return min(3, max(1, renderScaleCustom))
+        }
+    }
+    private var renderScaleCustom: Double {
+        get {
+            let value = UserDefaults.standard.double(forKey: "renderScaleCustom")
+            return value > 0 ? value : 1.5
+        }
+        set { UserDefaults.standard.set(newValue, forKey: "renderScaleCustom") }
     }
     private let customIconSizeSlider = UISlider()
     private let customIconSizeValueLabel = UILabel()
@@ -1125,6 +1137,38 @@ final class ReceiverViewController: UIViewController {
             return true
         } catch { passwordStatus.text = CWL("保存 Wi-Fi 预设失败：{1}", [String(describing: error.localizedDescription)]); return false }
     }
+    @objc private func renderScaleChanged() {
+        guard !running else { return }
+        if renderScaleControl.selectedSegmentIndex == 3 {
+            presentCustomScalePrompt()
+        } else {
+            saveDisplaySettings()
+            updateVideoAspect()
+        }
+        reloadVisibleSettings()
+    }
+    private func presentCustomScalePrompt() {
+        var presenter: UIViewController = self
+        while let next = presenter.presentedViewController { presenter = next }
+        let alert = UIAlertController(title: CWL("自定义倍率"), message: CWL("输入 1 到 3 之间的数字，例如 1.5。"), preferredStyle: .alert)
+        alert.addTextField { field in
+            field.keyboardType = .decimalPad
+            field.text = String(format: "%.1f", self.renderScaleCustom)
+        }
+        alert.addAction(UIAlertAction(title: CWL("取消"), style: .cancel) { [weak self] _ in
+            self?.reloadVisibleSettings()
+        })
+        alert.addAction(UIAlertAction(title: CWL("确定"), style: .default) { [weak self, weak alert] _ in
+            guard let self else { return }
+            let text = alert?.textFields?.first?.text ?? ""
+            let value = min(3, max(1, Double(text) ?? self.renderScaleCustom))
+            self.renderScaleCustom = value
+            self.saveDisplaySettings()
+            self.updateVideoAspect()
+            self.reloadVisibleSettings()
+        })
+        presenter.present(alert, animated: true)
+    }
     @objc private func displaySettingChanged() {
         guard !running else { return }
         saveDisplaySettings()
@@ -1482,8 +1526,8 @@ final class ReceiverViewController: UIViewController {
         // 输出到仪表时（Erya 协商尺寸）再缩回原生像素——图标与横幅随之变小、不遮挡。
         let scale = outputMode == .feige150 ? renderScaleFactor : 1
         if scale > 1 {
-            config.width = plan.width * scale
-            config.height = plan.height * scale
+            config.width = Int((Double(plan.width) * scale).rounded())
+            config.height = Int((Double(plan.height) * scale).rounded())
         }
         config.maxFPS = plan.fps; config.videoCodec = plan.codec
         config.widthPhysicalMM = plan.iconWidthMM
@@ -2624,9 +2668,16 @@ extension ReceiverViewController {
         bootResetSwitch.addTarget(self, action: #selector(bootResetChanged), for: .valueChanged)
         showTouchesSwitch.isOn = defaults.bool(forKey: "showTouches")
         carButtonSwitch.isOn = defaults.object(forKey: "carButton") as? Bool ?? true
-        renderScaleControl.selectedSegmentIndex = max(0, min(2, defaults.object(forKey: "renderScaleIndex") as? Int ?? 0))
+        if !defaults.bool(forKey: "renderScaleIndexMigrated2") {
+            let legacy = defaults.object(forKey: "renderScaleIndex") as? Int ?? 0
+            // 旧索引 0=1×、1=2×、2=3×；新索引 0=1×、1=1.5×、2=2×。2× 及 3× 都归到新的 2×。
+            defaults.set(legacy >= 1 ? 2 : 0, forKey: "renderScaleIndex")
+            defaults.set(true, forKey: "renderScaleIndexMigrated2")
+        }
+        renderScaleControl.selectedSegmentIndex = max(0, min(3, defaults.object(forKey: "renderScaleIndex") as? Int ?? 0))
+        renderScaleControl.addTarget(self, action: #selector(renderScaleChanged), for: .valueChanged)
         let displayControls: [UIControl] = [resolutionControl, aspectRatioControl, sizeModeControl, frameRateControl, codecControl, iconSizeControl,
-                                            renderScaleControl, customIconSizeSlider,
+                                            customIconSizeSlider,
                                             wuyangSizeControl, wuyangSizeField,
                                             performanceControl, autoRestartSwitch, showTouchesSwitch, carButtonSwitch]
         displayControls.forEach { $0.addTarget(self, action: #selector(displaySettingChanged), for: .valueChanged) }
