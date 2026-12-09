@@ -88,6 +88,8 @@ final class NativeReceiver {
     var onLog: ((String) -> Void)?
     var onListening: ((UInt16) -> Void)?
     var onControlConnected: (() -> Void)?
+    /// 2.0：每次收到 POST /feedback 时回调，用来判断 iPhone 侧会话是否还活着。
+    var onFeedback: (() -> Void)?
     var onVideo: ((Data, VideoCodec) -> Void)?
     var onAirPlayReady: ((UUID) -> Void)?
     var onVideoOutputState: ((String) -> Void)?
@@ -655,6 +657,7 @@ final class NativeReceiver {
             log(CWL("已生成 MFiSAP 响应，正在等待 iPhone 接受"))
             return RTSPResponse(body: body)
         case ("POST", "/feedback"):
+            onFeedback?()
             if let feedback = try state.media?.feedback() {
                 return RTSPResponse(body: feedback, contentType: "application/x-apple-binary-plist")
             }

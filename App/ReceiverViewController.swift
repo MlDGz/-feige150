@@ -904,6 +904,10 @@ final class ReceiverViewController: UIViewController {
         ])
         receiver.onLog = { [weak self] in self?.log($0) }; bluetooth.onLog = { [weak self] in self?.log($0) }
         receiver.onControlConnected = { [weak self] in self?.sameDevice.didConnectControl() }
+        receiver.onFeedback = { [weak self] in
+            guard let self else { return }
+            self.instrumentLastVideoAt = ProcessInfo.processInfo.systemUptime
+        }
         receiver.onVideo = { [weak self] data, codec in
             guard let self, self.running else { return }
             self.instrumentLastVideoAt = ProcessInfo.processInfo.systemUptime
@@ -2120,7 +2124,9 @@ final class ReceiverViewController: UIViewController {
         guard UIApplication.shared.applicationState == .active else {
             instrumentLastVideoAt = now; return
         }
-        guard displayedVideo, let last = instrumentLastVideoAt, now - last > 10 else { return }
+        // 2.0：静止画面时 iPhone 可能十几秒都不发新帧，收到 /feedback 也会刷新时间；
+        // 只有连反馈都停了 60 秒，才认为会话真的卡死。
+        guard displayedVideo, let last = instrumentLastVideoAt, now - last > 60 else { return }
         instrumentLastVideoAt = now
         log(CWL("帧看门狗：{1} 秒未收到新画面，判定 CarPlay 会话卡死，自动恢复", [String(Int(now - last))]))
         recoverFromInstrumentDisconnect(reason: CWL("帧看门狗：{1} 秒未收到新画面", [String(Int(now - last))]))
