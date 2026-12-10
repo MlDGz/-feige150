@@ -398,15 +398,34 @@ final class MotorcycleOutput {
             }
         }
 
+        /// 2.0：缩放目标缓冲改为固定池轮转。原先每帧 CVPixelBufferCreate 一块 1.2 MB 的
+        /// BGRA IOSurface，30 FPS 就是每秒 36 MB 反复申请释放，iOS 侧回收不及时会把
+        /// videocodecd 的 IOSurface 池撑爆（实机诊断里到过 3.9 GB），最终整机内存耗尽被 Jetsam。
+        private var scaledPool: [CVPixelBuffer] = []
+        private var scaledPoolIndex = 0
+
         private func fittedImage(_ image: CVPixelBuffer) throws -> CVPixelBuffer {
             let width = encodeWidth, height = encodeHeight
             if CVPixelBufferGetWidth(image) == width, CVPixelBufferGetHeight(image) == height { return image }
-            var buffer: CVPixelBuffer?
-            let status = CVPixelBufferCreate(kCFAllocatorDefault, width, height, kCVPixelFormatType_32BGRA,
-                                             [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &buffer)
-            guard status == kCVReturnSuccess, let buffer else {
-                throw ConfigurationError("无法分配\(profile.title)缩放画面（\(status)）")
+            if scaledPool.isEmpty
+                || CVPixelBufferGetWidth(scaledPool[0]) != width
+                || CVPixelBufferGetHeight(scaledPool[0]) != height {
+                scaledPool.removeAll()
+                for _ in 0..<2 {
+                    var made: CVPixelBuffer?
+                    let status = CVPixelBufferCreate(kCFAllocatorDefault, width, height, kCVPixelFormatType_32BGRA,
+                                                     [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &made)
+                    guard status == kCVReturnSuccess, let created = made else {
+                        scaledPool.removeAll()
+                        throw ConfigurationError("无法分配\(profile.title)缩放画面（\(status)）")
+                    }
+                    scaledPool.append(created)
+                }
+                scaledPoolIndex = 0
             }
+            // 编码在本队列上同步完成后才复用，两块轮转足够，不会覆盖正在编码的帧。
+            let buffer = scaledPool[scaledPoolIndex]
+            scaledPoolIndex = (scaledPoolIndex + 1) % scaledPool.count
             let source = CIImage(cvPixelBuffer: image)
             let scale = min(CGFloat(width) / source.extent.width, CGFloat(height) / source.extent.height)
             let scaled = source.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
@@ -435,6 +454,7 @@ final class MotorcycleOutput {
         }
 
         func close() {
+            scaledPool.removeAll(); scaledPoolIndex = 0
             lock.withLock { acceptingFrames = false }
             erya?.close(); yunmo?.close(); thinker?.close(); shouqu?.close()
             decoder?.invalidate()
