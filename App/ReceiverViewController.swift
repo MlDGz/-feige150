@@ -2587,7 +2587,10 @@ final class ReceiverViewController: UIViewController {
         let cap = DiagnosticLog.verbose ? 1000 : 200
         if lines.count > cap { lines.removeFirst(lines.count - cap) }
         if logView.window != nil {
+            // 2.0：追加日志时，只有原本停在底部才跟随滚动，手动上翻查看历史不会被拽回来。
+            let atBottom = logView.contentOffset.y + logView.bounds.height >= logView.contentSize.height - 60
             logView.text = lines.joined(separator: "\n")
+            if atBottom { scrollLogToBottom() }
         }
         LocalDiagnosticLog.append("\(timestamp)  \(message)")
         NSLog("[CarWithin] %@", message)
@@ -3869,8 +3872,17 @@ extension ReceiverViewController {
         logView.constraints.filter { $0.firstAttribute == .height }.forEach { $0.constant = 380 }
         controller.onAppear = { [unowned self] in
             self.logView.text = self.lines.joined(separator: "\n")
+            self.logView.layoutIfNeeded()
+            DispatchQueue.main.async { [unowned self] in self.scrollLogToBottom() }
         }
         return controller
+    }
+
+    /// 2.0：把日志视图滚到最后一条（含打开页面时定位到最新）。
+    private func scrollLogToBottom() {
+        let length = (logView.text as NSString).length
+        guard length > 0 else { return }
+        logView.scrollRangeToVisible(NSRange(location: length, length: 0))
     }
 
     private func experimentSections() -> [SettingsSection] {
