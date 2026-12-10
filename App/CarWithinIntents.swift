@@ -13,8 +13,16 @@ enum CarWithinShortcutCommand: String {
 }
 
 struct StartCarPlayIntent: AppIntent {
-    static var title: LocalizedStringResource = "启动飞戈投屏"
-    static var description: IntentDescription = IntentDescription("启动 CarWithin 的 CarPlay 接收，并向飞戈仪表投屏。")
+    static var title: LocalizedStringResource = LocalizedStringResource(
+        "intent.start.title",
+        defaultValue: "启动飞戈投屏"
+    )
+    static var description: IntentDescription = IntentDescription(
+        LocalizedStringResource(
+            "intent.start.desc",
+            defaultValue: "启动 CarWithin 的 CarPlay 接收，并向飞戈仪表投屏。"
+        )
+    )
     static var openAppWhenRun: Bool = true
 
     func perform() async throws -> some IntentResult {
@@ -29,8 +37,16 @@ struct StartCarPlayIntent: AppIntent {
 }
 
 struct StopCarPlayIntent: AppIntent {
-    static var title: LocalizedStringResource = "停止飞戈投屏"
-    static var description: IntentDescription = IntentDescription("停止 CarWithin 的 CarPlay 接收和仪表投屏。")
+    static var title: LocalizedStringResource = LocalizedStringResource(
+        "intent.stop.title",
+        defaultValue: "停止飞戈投屏"
+    )
+    static var description: IntentDescription = IntentDescription(
+        LocalizedStringResource(
+            "intent.stop.desc",
+            defaultValue: "停止 CarWithin 的 CarPlay 接收和仪表投屏。"
+        )
+    )
     static var openAppWhenRun: Bool = true
 
     func perform() async throws -> some IntentResult {
@@ -41,5 +57,30 @@ struct StopCarPlayIntent: AppIntent {
                                             object: CarWithinShortcutCommand.stop.rawValue)
         }
         return .result()
+    }
+}
+
+/// 让两个动作出现在「快捷指令」的 App 快捷指令区，并支持 Siri 直接说。
+struct CarWithinAppShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: StartCarPlayIntent(),
+            phrases: [
+                "用\(.applicationName)启动投屏",
+                "启动\(.applicationName)投屏",
+                "\(.applicationName)开始投屏"
+            ],
+            shortTitle: LocalizedStringResource("shortcut.start", defaultValue: "启动投屏"),
+            systemImageName: "play.circle.fill"
+        )
+        AppShortcut(
+            intent: StopCarPlayIntent(),
+            phrases: [
+                "用\(.applicationName)停止投屏",
+                "\(.applicationName)关闭投屏"
+            ],
+            shortTitle: LocalizedStringResource("shortcut.stop", defaultValue: "停止投屏"),
+            systemImageName: "stop.circle.fill"
+        )
     }
 }
