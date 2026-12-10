@@ -11,6 +11,29 @@ import UniformTypeIdentifiers
 import Security
 
 final class ReceiverViewController: UIViewController {
+
+    // 2.0：内存采样。每 30 秒把自身 footprint 写进诊断日志，用于验证 IOSurface 池化效果。
+    private var memorySampleTimer: Timer?
+
+    private func startMemorySampling() {
+        memorySampleTimer?.invalidate()
+        memorySampleTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+            guard let self, self.running else { return }
+            self.log(CWL("内存占用 {1} MB", [String(self.currentFootprintMB())]))
+        }
+    }
+
+    private func currentFootprintMB() -> Int {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        guard result == KERN_SUCCESS else { return -1 }
+        return Int(info.phys_footprint / (1024 * 1024))
+    }
     private let receiver = NativeReceiver()
     private let bluetooth = BLEBootstrap()
     private let sameDevice = SameDeviceProbe()
@@ -4052,28 +4075,6 @@ private final class QRPreviewController: UIViewController {
     }
     @objc private func close() { dismiss(animated: true) }
 
-    // 2.0：内存采样。每 30 秒把自身 footprint 写进诊断日志，用于验证 IOSurface 池化效果。
-    private var memorySampleTimer: Timer?
-
-    private func startMemorySampling() {
-        memorySampleTimer?.invalidate()
-        memorySampleTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
-            guard let self, self.running else { return }
-            self.log(CWL("内存占用 {1} MB", [String(self.currentFootprintMB())]))
-        }
-    }
-
-    private func currentFootprintMB() -> Int {
-        var info = task_vm_info_data_t()
-        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
-        let result = withUnsafeMutablePointer(to: &info) {
-            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
-                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
-            }
-        }
-        guard result == KERN_SUCCESS else { return -1 }
-        return Int(info.phys_footprint / (1024 * 1024))
-    }
 }
 
 
