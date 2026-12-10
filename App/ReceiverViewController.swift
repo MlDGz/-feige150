@@ -626,6 +626,28 @@ final class ReceiverViewController: UIViewController {
         #endif
     }
 
+    /// 2.0：快捷指令 / Siri / 自动化统一入口。
+    @objc private func handleShortcutCommand(_ note: Notification) {
+        guard let command = note.object as? String else { return }
+        performShortcutCommand(command)
+    }
+
+    private func performShortcutCommand(_ command: String) {
+        switch command.lowercased() {
+        case "start":
+            guard !running, !waitingForNetwork else { return }
+            log(CWL("快捷指令：启动飞戈投屏"))
+            toggleReceiver()
+        case "stop":
+            guard running || waitingForNetwork else { return }
+            log(CWL("快捷指令：停止飞戈投屏"))
+            pendingTransportReuse = false
+            stop()
+        default:
+            break
+        }
+    }
+
     func handleAutomationURL(_ url: URL) {
         guard url.scheme?.lowercased() == "carwithin" else { return }
         let command = (url.host ?? url.lastPathComponent ?? "").lowercased()
@@ -721,6 +743,15 @@ final class ReceiverViewController: UIViewController {
         applyAppearance()
         refreshVideoOutputSummary()
         startMemorySampling()
+        NotificationCenter.default.addObserver(self, selector: #selector(handleShortcutCommand(_:)),
+                                               name: CarWithinShortcutCommand.notification, object: nil)
+        // 冷启动时命令可能早于页面注册监听，UserDefaults 里的残留在这里补执行一次。
+        if let pending = UserDefaults.standard.string(forKey: CarWithinShortcutCommand.defaultsKey) {
+            UserDefaults.standard.removeObject(forKey: CarWithinShortcutCommand.defaultsKey)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+                self?.performShortcutCommand(pending)
+            }
+        }
 
         startButton.configuration = .filled(); startButton.setTitle(CWL("启动 CarPlay"), for: .normal)
         startButton.addTarget(self, action: #selector(toggleReceiver), for: .touchUpInside)
