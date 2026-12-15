@@ -139,21 +139,21 @@ final class TailingH264Decoder {
         guard formatStatus == noErr, let description else { throw TailingH264DecoderError.format(formatStatus) }
         formatDescription = description
 
+        // 2.0(17)：要求解码器从固定大小的缓冲池出图。不指定池时软件解码器每帧新分配一块
+        // 2.4 MB 的 CGImage，30 FPS 就是 43 MB/s，直接顶到 Jetsam。
         let attributes: [CFString: Any] = [
             kCVPixelBufferPixelFormatTypeKey: kCVPixelFormatType_32BGRA,
             kCVPixelBufferIOSurfacePropertiesKey: [:] as CFDictionary,
-            kCVPixelBufferMetalCompatibilityKey: true
+            kCVPixelBufferMetalCompatibilityKey: true,
+            kCVPixelBufferPoolMinimumBufferCountKey: 3
         ]
         var record = VTDecompressionOutputCallbackRecord(
             decompressionOutputCallback: tailingDecompressionCallback,
             decompressionOutputRefCon: Unmanaged.passUnretained(callbackBox).toOpaque()
         )
-        // iOS may invalidate a hardware decoder when the phone locks. This low-resolution
-        // secondary output uses the system software decoder where the public switch exists.
-        var specification: CFDictionary?
-        if #available(iOS 17.0, macOS 10.9, *) {
-            specification = [kVTVideoDecoderSpecification_EnableHardwareAcceleratedVideoDecoder: false] as CFDictionary
-        }
+        // 2.0(17)：改用硬件解码。原先强制 CPU 软件解码，输出不进 IOSurface 池，是内存暴涨的主因。
+        // 硬件解码器在锁屏或系统媒体服务重置时可能失效，上层已按 waitingForIDR 重建会话，能自愈。
+        let specification: CFDictionary? = nil
         var created: VTDecompressionSession?
         let sessionStatus = VTDecompressionSessionCreate(
             allocator: kCFAllocatorDefault,

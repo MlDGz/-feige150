@@ -406,7 +406,10 @@ final class MotorcycleOutput {
 
         private func fittedImage(_ image: CVPixelBuffer) throws -> CVPixelBuffer {
             let width = encodeWidth, height = encodeHeight
-            if CVPixelBufferGetWidth(image) == width, CVPixelBufferGetHeight(image) == height { return image }
+            // 2.0(17)：源尺寸与目标尺寸相同时也不能把解码输出直接交给编码器。
+            // 编码器会异步持有这块 CGImage 直到本帧编完，而它是解码器分配的、不会回到缓冲池；
+            // 480×640 CGImage = 1.2 MB，30 FPS 就是每秒 36 MB 无人回收，实机诊断里涨到过 6.5 GB。
+            // 统一渲染进我们自己的两块轮转池，编码器只碰池里的缓冲，解码输出当帧即可释放。
             if scaledPool.isEmpty
                 || CVPixelBufferGetWidth(scaledPool[0]) != width
                 || CVPixelBufferGetHeight(scaledPool[0]) != height {
