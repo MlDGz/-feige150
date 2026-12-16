@@ -1,3 +1,4 @@
+import Accelerate
 import CoreImage
 import Foundation
 import ImageIO
@@ -319,6 +320,7 @@ final class MotorcycleOutput {
         }
 
         private func decode(_ data: Data, keyframe: Bool) {
+            autoreleasepool {
             do {
                 var picture: [Data] = []
                 for unit in try AnnexB.units(in: data) {
@@ -361,9 +363,11 @@ final class MotorcycleOutput {
                 logCodecFailure("解码", error)
                 requestKeyframe()
             }
+            }
         }
 
         private func encode(_ image: CVPixelBuffer, at now: Double, forceKeyframe: Bool) -> H264EncodedFrame? {
+            return autoreleasepool {
             do {
                 if encoder == nil {
                     guard now - lastCodecFailure >= 0.5 else { return nil }
@@ -396,6 +400,7 @@ final class MotorcycleOutput {
                 logCodecFailure("编码", error)
                 return nil
             }
+            }
         }
 
         /// 2.0：缩放目标缓冲改为固定池轮转。原先每帧 CVPixelBufferCreate 一块 1.2 MB 的
@@ -406,10 +411,6 @@ final class MotorcycleOutput {
 
         private func fittedImage(_ image: CVPixelBuffer) throws -> CVPixelBuffer {
             let width = encodeWidth, height = encodeHeight
-            // 2.0(17)：源尺寸与目标尺寸相同时也不能把解码输出直接交给编码器。
-            // 编码器会异步持有这块 CGImage 直到本帧编完，而它是解码器分配的、不会回到缓冲池；
-            // 480×640 CGImage = 1.2 MB，30 FPS 就是每秒 36 MB 无人回收，实机诊断里涨到过 6.5 GB。
-            // 统一渲染进我们自己的两块轮转池，编码器只碰池里的缓冲，解码输出当帧即可释放。
             if scaledPool.isEmpty
                 || CVPixelBufferGetWidth(scaledPool[0]) != width
                 || CVPixelBufferGetHeight(scaledPool[0]) != height {
@@ -429,15 +430,44 @@ final class MotorcycleOutput {
             // 编码在本队列上同步完成后才复用，两块轮转足够，不会覆盖正在编码的帧。
             let buffer = scaledPool[scaledPoolIndex]
             scaledPoolIndex = (scaledPoolIndex + 1) % scaledPool.count
-            let source = CIImage(cvPixelBuffer: image)
-            let scale = min(CGFloat(width) / source.extent.width, CGFloat(height) / source.extent.height)
-            let scaled = source.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
-            let positioned = scaled.transformed(by: CGAffineTransform(
-                translationX: (CGFloat(width) - scaled.extent.width) / 2,
-                y: (CGFloat(height) - scaled.extent.height) / 2))
-            let bounds = CGRect(x: 0, y: 0, width: width, height: height)
-            compositor.render(positioned.composited(over: CIImage(color: .black)).cropped(to: bounds),
-                              to: buffer, bounds: bounds, colorSpace: CGColorSpaceCreateDeviceRGB())
+
+            // 2.0(18)：彻底移除热路径里的 CoreImage。实测 1.4×（每帧都走 CI 缩放）时内存
+            // 每秒涨 40 MB，1×（帧直通、不走 CI）时 5 分钟才涨 300 MB；且解码不出新画的那
+            // 一分钟内存几乎不动（1200 帧只涨 40 MB）。改用 Accelerate/vImage 直接在像素
+            // 缓冲上缩放：纯 C 接口，不经过 ObjC/CIContext，没有中间纹理、没有自动释放对象。
+            CVPixelBufferLockBaseAddress(image, .readOnly)
+            CVPixelBufferLockBaseAddress(buffer, [])
+            defer {
+                CVPixelBufferUnlockBaseAddress(buffer, [])
+                CVPixelBufferUnlockBaseAddress(image, .readOnly)
+            }
+            guard let srcBase = CVPixelBufferGetBaseAddress(image),
+                  let dstBase = CVPixelBufferGetBaseAddress(buffer) else {
+                throw ConfigurationError("\(profile.title)画面缓冲不可用")
+            }
+            let srcWidth = CVPixelBufferGetWidth(image), srcHeight = CVPixelBufferGetHeight(image)
+            let srcRow = CVPixelBufferGetBytesPerRow(image), dstRow = CVPixelBufferGetBytesPerRow(buffer)
+
+            if srcWidth == width, srcHeight == height {
+                let copyBytes = min(srcRow, dstRow)
+                for row in 0..<height {
+                    memcpy(dstBase + row * dstRow, srcBase + row * srcRow, copyBytes)
+                }
+                return buffer
+            }
+            for row in 0..<height { memset(dstBase + row * dstRow, 0, dstRow) }
+            let scale = min(Double(width) / Double(srcWidth), Double(height) / Double(srcHeight))
+            let scaledWidth = max(1, min(width, Int((Double(srcWidth) * scale).rounded())))
+            let scaledHeight = max(1, min(height, Int((Double(srcHeight) * scale).rounded())))
+            let x0 = (width - scaledWidth) / 2, y0 = (height - scaledHeight) / 2
+            var source = vImage_Buffer(data: srcBase, height: vImagePixelCount(srcHeight),
+                                       width: vImagePixelCount(srcWidth), rowBytes: srcRow)
+            var target = vImage_Buffer(data: dstBase + y0 * dstRow + x0 * 4, height: vImagePixelCount(scaledHeight),
+                                       width: vImagePixelCount(scaledWidth), rowBytes: dstRow)
+            let status = vImageScale_ARGB8888(&source, &target, nil, vImage_Flags(kvImageHighQualityResampling))
+            guard status == kvImageNoError else {
+                throw ConfigurationError("\(profile.title)缩放画面失败（\(status)）")
+            }
             return buffer
         }
 
