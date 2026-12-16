@@ -433,6 +433,14 @@ final class ReceiverViewController: UIViewController {
     private var probingBeforeStart = false
     /// 本次启动已经尝试过自动探测（无论成败），避免探测失败后立即重试造成递归。
     private var probeSkipped = false
+    /// 飞戈：仪表实际屏幕尺寸（Erya 握手回报）。不同年款尺寸不同，作为 CarPlay 渲染基准，再乘画面倍率。
+    private var feigeLearnedPanel: (width: Int, height: Int)?
+    /// 飞戈：启动前尺寸探测进行中（防重入）。
+    private var feigeProbing = false
+    /// 本次启动已探测过（成功或失败），避免探测回调再次起探测循环。
+    private var feigeProbeSkipped = false
+    /// 飞戈画面尺寸缓存所用的仪表地址（与 NativeReceiver 实际连接的目标一致）。
+    private var feigePanelAddress = ""
     private let headUnitOutput = ChoiceMenu(items: HeadUnitOutput.visibleModes.map(\.title))
     private enum HeadUnitOutput: Int {
         // Persisted in headUnitOutputV2. Append new modes after existing values.
@@ -1013,6 +1021,24 @@ final class ReceiverViewController: UIViewController {
             guard let self, self.running, self.outputMode.motorcycleProfile != nil else { return }
             self.updateMotorcycleStatus(message)
         }
+        receiver.onMotorcycleSizeUpdate = { [weak self] width, height in
+            DispatchQueue.main.async {
+                guard let self, self.running, self.outputMode == .feige150 else { return }
+                let w = width - width % 2, h = height - height % 2
+                guard w >= 64, h >= 64 else { return }
+                FeigePanelSize.record(width: w, height: h, for: self.feigePanelAddress)
+                let previous = self.feigeLearnedPanel ?? (width: 480, height: 640)
+                guard previous.width != w || previous.height != h else { return }
+                self.feigeLearnedPanel = (w, h)
+                self.log(CWL("仪表实际屏幕尺寸 {1}×{2} 与本次渲染基准 {3}×{4} 不同：已记住新尺寸，断开重连一次后即可完全匹配",
+                             [String(describing: w), String(describing: h), String(describing: previous.width), String(describing: previous.height)]))
+                guard self.presentedViewController == nil else { return }
+                // 与上游五羊/春风一致：CarPlay 的渲染尺寸在启动那一刻固定，会话中途无法更改。
+                self.alert(CWL("仪表屏幕尺寸已更新"),
+                           CWL("仪表上报 {1}×{2}，本次启动按 {3}×{4} 渲染，画面会缩放。\n\n断开重连一次后即可完全匹配（无黑边）。",
+                               [String(describing: w), String(describing: h), String(describing: previous.width), String(describing: previous.height)]))
+            }
+        }
         receiver.onCfmotoState = { [weak self] message in
             guard let self, self.running, self.outputMode.cfmoto else { return }
             self.updateCfmotoStatus(message)
@@ -1268,6 +1294,10 @@ final class ReceiverViewController: UIViewController {
     private func planDisplay(for screen: CarScreen?) -> DisplayPlan {
         if let profile = outputMode.motorcycleProfile {
             let icon = selectedIconWidthMM
+            // 飞戈：不同年款仪表屏幕尺寸不同，优先用仪表握手回报的尺寸做基准（没有则回退 480×640）。
+            if profile == .feige150, let panel = feigeLearnedPanel {
+                return DisplayPlan(width: panel.width, height: panel.height, fps: 30, codec: .h264, iconWidthMM: icon)
+            }
             return DisplayPlan(width: profile.width, height: profile.height, fps: 30, codec: .h264, iconWidthMM: icon)
         }
         if let cfmoto = cfmotoProfile {
@@ -1594,6 +1624,9 @@ final class ReceiverViewController: UIViewController {
         if carButtonSwitch.isOn {
             config.oemIconPNG = customVehicleIcon ?? Self.carButtonIcon
             config.oemIconLabel = String((nameField.text ?? "").prefix(12)).isEmpty ? "CarWithin" : String((nameField.text ?? "").prefix(12))
+        }
+        if outputMode == .feige150, let panel = feigeLearnedPanel {
+            log(CWL("仪表屏幕尺寸 {1}×{2}（画面自适应基准）", [String(describing: panel.width), String(describing: panel.height)]))
         }
         let source = outputMode != .browser ? headUnitOutput.selectedTitle
             : followsCarScreen ? (screen.map { CWL("车机屏幕 {1}", [String(describing: $0.title)]) } ?? CWL("尚无车机屏幕，用固定分辨率")) : CWL("固定尺寸")
@@ -2022,6 +2055,44 @@ final class ReceiverViewController: UIViewController {
                 waitForLocalNetwork(waitingForVehicle: false)
                 return
             }
+            // 飞戈画面自适应：不同年款（23/24/25）仪表屏幕尺寸不同，Erya 握手 OK 参数回报实际宽×高。
+            // 启动前先探测一次并记住（按车机地址缓存），作为 CarPlay 渲染基准，避免写死 480×640 出黑边。
+            if outputMode == .feige150 {
+                if feigeProbing { return }
+                let target = feigeInstrumentTarget(local: address)
+                feigePanelAddress = target
+                if let learned = FeigePanelSize.learned(for: target) {
+                    feigeLearnedPanel = (learned.width, learned.height)
+                } else if feigeProbeSkipped {
+                    feigeLearnedPanel = nil
+                    log(CWL("未取到仪表屏幕尺寸，按默认 480×640 启动"))
+                } else {
+                    feigeProbing = true
+                    statusLabel.text = CWL("正在读取仪表屏幕尺寸…")
+                    let videoPort = UInt16(eryaVideoPortField.text ?? "") ?? 11111
+                    let controlPort = UInt16(eryaControlPortField.text ?? "") ?? 11113
+                    log(CWL("启动前探测仪表屏幕尺寸：{1} → {2}（端口 {3}/{4}）", [String(describing: address), String(describing: target), String(describing: videoPort), String(describing: controlPort)]))
+                    DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                        let size = EryaConnection.probeSize(local: address, target: target,
+                            videoPort: videoPort, controlPort: controlPort)
+                        DispatchQueue.main.async {
+                            guard let self else { return }
+                            self.feigeProbing = false
+                            self.feigeProbeSkipped = true
+                            if let size {
+                                FeigePanelSize.record(width: size.width, height: size.height, for: target)
+                                self.feigeLearnedPanel = (size.width, size.height)
+                                self.log(CWL("仪表屏幕尺寸 {1}×{2}（来自仪表握手，已记住）", [String(describing: size.width), String(describing: size.height)]))
+                            } else {
+                                self.feigeLearnedPanel = nil
+                                self.log(CWL("仪表屏幕尺寸探测未成功，回退 480×640 启动（不影响投屏）"))
+                            }
+                            self.toggleReceiver()
+                        }
+                    }
+                    return
+                }
+            }
             let airPlaySession: AirPlayCredentials
             do {
                 airPlaySession = try AirPlayCredentials.refreshSessionTrust()
@@ -2122,6 +2193,13 @@ final class ReceiverViewController: UIViewController {
 
     private var localCarPlayAddress: String? {
         return outputMode.usesInstrumentWiFi ? ReceiverConfiguration.wifiIPv4Address() : browserAddress
+    }
+
+    /// 飞戈仪表地址：留空时与 NativeReceiver 一致（网关 → 默认 192.168.1.1）。
+    private func feigeInstrumentTarget(local: String) -> String {
+        let typed = (motorcycleAddressField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if !typed.isEmpty { return typed }
+        return PxcConnection.gateway(for: local) ?? outputMode.motorcycleProfile?.defaultAddress ?? "192.168.1.1"
     }
 
     private func refreshNetworkAddresses() {
@@ -2237,6 +2315,8 @@ final class ReceiverViewController: UIViewController {
     private func stop(keepVehicleNavigation: Bool = false, preserveTransport: Bool = false) {
         // 用户主动停止后，允许下次启动重新尝试自动探测。
         probeSkipped = false
+        feigeProbeSkipped = false
+        feigeProbing = false
         instrumentAutoStartGeneration = UUID()
         instrumentAutoStartSuppressed = instrumentAutoStartEndpoint()?.key
         localStartupID = nil

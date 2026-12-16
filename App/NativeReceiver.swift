@@ -65,6 +65,8 @@ final class NativeReceiver {
     private let ninebot = NinebotOutput()
     var onNinebotState: ((String) -> Void)?
     var onMotorcycleState: ((String) -> Void)?
+    /// 仪表握手协商出的画面尺寸 (宽, 高)，在后台线程回调。
+    var onMotorcycleSizeUpdate: ((Int, Int) -> Void)?
     private let motorcycle = MotorcycleOutput(name: "motorcycle")
     private let motorcyclePXC = CfmotoOutput(name: "motorcycle-pxc")
     private let cfmoto5 = CfmotoOutput(name: "cfmoto5")
@@ -194,6 +196,9 @@ final class NativeReceiver {
                         onState: state, onLog: log, requestKeyframe: keyframe,
                         onFailure: { [weak self] message in
                             DispatchQueue.main.async { self?.onOutputFailure?(message) }
+                        },
+                        onNegotiatedSize: { [weak self] width, height in
+                            self?.onMotorcycleSizeUpdate?(width, height)
                         })
                 }
             }

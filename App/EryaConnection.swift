@@ -17,14 +17,24 @@ final class EryaConnection: @unchecked Sendable {
     private let log: (String) -> Void
     init(log: @escaping (String) -> Void) { self.log = log }
 
-    func start(local: String, target: String, videoPort: UInt16 = 11111, controlPort: UInt16 = 11113) throws -> (Int, Int) {
+    /// 只做一次握手读取仪表协商的屏幕分辨率然后断开（不发画面），用于启动 CarPlay 前确定渲染基准。
+    /// 不同年款飞戈仪表尺寸不同（23/24/25 款），写死 480×640 会让尺寸不一致的仪表出现黑边。
+    static func probeSize(local: String, target: String, videoPort: UInt16, controlPort: UInt16) -> (width: Int, height: Int)? {
+        let probe = EryaConnection(log: { _ in })
+        defer { probe.close() }
+        guard let size = try? probe.start(local: local, target: target, videoPort: videoPort, controlPort: controlPort, attempts: 4),
+              size.0 >= 64, size.1 >= 64 else { return nil }
+        return (size.0 - size.0 % 2, size.1 - size.1 % 2)
+    }
+
+    func start(local: String, target: String, videoPort: UInt16 = 11111, controlPort: UInt16 = 11113, attempts: Int = 16) throws -> (Int, Int) {
         do {
             let c = try connect(local: local, target: target, port: controlPort, isControl: true)
             DispatchQueue.global(qos: .utility).async { [self] in receiveControl(c) }
             let v = try connect(local: local, target: target, port: videoPort, isControl: false)
             condition.lock(); began = ProcessInfo.processInfo.systemUptime; lastReply = began; condition.unlock()
             DispatchQueue.global(qos: .userInitiated).async { [self] in receiveVideo(v) }
-            for attempt in 1...16 {
+            for attempt in 1...max(1, attempts) {
                 try v.write(EryaProtocol.start())
                 log("Erya start request \(attempt); awaiting OK parameters")
                 condition.lock()

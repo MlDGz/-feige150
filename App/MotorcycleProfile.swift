@@ -47,7 +47,7 @@ enum MotorcycleProfile: String, CaseIterable {
     var detail: String {
         switch transport {
         case .erya:
-            if self == .feige150 { return CWL("Erya · H.264 · 480×640 · TCP 11111 / 11113") }
+            if self == .feige150 { return CWL("Erya · H.264 · 画面跟随仪表尺寸 · TCP 11111 / 11113") }
             return CWL("Erya · JPEG · 目标 10 FPS · 尺寸由仪表协商")
         case .shouqu: return CWL("480×208 · JPEG · 目标 5 FPS · 仪表逐帧拉取")
         case .easyConn: return CWL("EasyConn / PXC · H.264 · 尺寸由仪表协商")
@@ -81,5 +81,36 @@ enum MotorcycleProfile: String, CaseIterable {
     }
     var pxcProfile: CfmotoProfile {
         .init(width: width, height: height, fps: 30, bitrate: 3_500_000, label: title, discoversEasyConn: true)
+    }
+}
+
+/// 飞戈仪表实际屏幕尺寸（Erya 握手 OK 参数回报的宽×高）。
+/// 23/24/25 款仪表尺寸不同：首次启动前探测一次并按车机地址记住，
+/// 作为 CarPlay 渲染基准（再乘画面倍率），避免写死 480×640 在尺寸不同的仪表上缩放留黑边。
+enum FeigePanelSize {
+    private static let key = "feigePanelSize.v1"
+
+    static func learned(for address: String) -> (width: Int, height: Int)? {
+        guard !address.isEmpty,
+              let table = UserDefaults.standard.dictionary(forKey: key) as? [String: String],
+              let raw = table[address] else { return nil }
+        let parts = raw.split(separator: "x").compactMap { Int($0) }
+        guard parts.count == 2, parts[0] >= 64, parts[1] >= 64,
+              parts[0] % 2 == 0, parts[1] % 2 == 0 else { return nil }
+        return (parts[0], parts[1])
+    }
+
+    static func record(width: Int, height: Int, for address: String) {
+        guard !address.isEmpty else { return }
+        let w = width - width % 2, h = height - height % 2
+        guard w >= 64, h >= 64 else { return }
+        var table = (UserDefaults.standard.dictionary(forKey: key) as? [String: String]) ?? [:]
+        guard table[address] != "\(w)x\(h)" else { return }
+        table[address] = "\(w)x\(h)"
+        UserDefaults.standard.set(table, forKey: key)
+    }
+
+    static func clear() {
+        UserDefaults.standard.removeObject(forKey: key)
     }
 }

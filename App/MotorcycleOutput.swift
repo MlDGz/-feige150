@@ -17,11 +17,13 @@ final class MotorcycleOutput {
     func start(localAddress: String, targetAddress: String, device: UUID?, profile: MotorcycleProfile,
                eryaVideoPort: UInt16 = 11111, eryaControlPort: UInt16 = 11113,
                onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
-               requestKeyframe: @escaping () -> Void, onFailure: @escaping (String) -> Void) {
+               requestKeyframe: @escaping () -> Void, onFailure: @escaping (String) -> Void,
+               onNegotiatedSize: ((Int, Int) -> Void)? = nil) {
         stop()
         let next = Session(queue: queue, localAddress: localAddress, targetAddress: targetAddress,
                            device: device, profile: profile, eryaVideoPort: eryaVideoPort, eryaControlPort: eryaControlPort,
-                           onState: onState, onLog: onLog, requestKeyframe: requestKeyframe, onFailure: onFailure)
+                           onState: onState, onLog: onLog, requestKeyframe: requestKeyframe, onFailure: onFailure,
+                           onNegotiatedSize: onNegotiatedSize)
         session = next
         next.start()
     }
@@ -45,6 +47,7 @@ final class MotorcycleOutput {
         let onLog: (String) -> Void
         let requestKeyframe: () -> Void
         let onFailure: (String) -> Void
+        let onNegotiatedSize: ((Int, Int) -> Void)?
         private let lock = NSLock()
         private var cancelled = false
         private var acceptingFrames = true
@@ -83,7 +86,7 @@ final class MotorcycleOutput {
 
         init(queue: DispatchQueue, localAddress: String, targetAddress: String, device: UUID?,
              profile: MotorcycleProfile, eryaVideoPort: UInt16, eryaControlPort: UInt16, onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
-             requestKeyframe: @escaping () -> Void, onFailure: @escaping (String) -> Void) {
+             requestKeyframe: @escaping () -> Void, onFailure: @escaping (String) -> Void, onNegotiatedSize: ((Int, Int) -> Void)? = nil) {
             self.queue = queue
             self.eryaVideoPort = eryaVideoPort; self.eryaControlPort = eryaControlPort
             self.erya = profile.transport == .erya ? EryaConnection(log: onLog) : nil
@@ -100,6 +103,7 @@ final class MotorcycleOutput {
             self.onLog = onLog
             self.requestKeyframe = requestKeyframe
             self.onFailure = onFailure
+            self.onNegotiatedSize = onNegotiatedSize
         }
 
         func start() {
@@ -114,6 +118,7 @@ final class MotorcycleOutput {
                     else { throw ConfigurationError(CWL("请先扫描并选择仪表蓝牙。")) }
                     guard active else { return }
                     encodeWidth = size.0; encodeHeight = size.1
+                    onNegotiatedSize?(size.0, size.1)
                     var first = true
                     var nextFrame = ProcessInfo.processInfo.systemUptime
                     var placeholderJPEG: Data?
